@@ -1,5 +1,3 @@
-# 本仓库的目录结构
-
 * `Assets/Examples/Colorless/`：示例作品《Colorless》，正常制作游戏时这个文件夹下的所有东西放在`Assets/`下
     * `Prefabs/`：这部作品的`GameController.prefab`（`GameController`是我们的一个历史遗留问题，当时的设计是用来放多个scene都要使用的东西，现在看来只要一个scene就够了）
     * `Resources/Colorless/`：这部作品的资源文件，在`Resources`下面建一个`Colorless`文件夹有利于防止资源的名字跟外面冲突

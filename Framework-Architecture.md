@@ -1,5 +1,3 @@
-# Nova的程序架构
-
 * 核心部分
     * 脚本解析（`ScriptParsing/`）
     * Lua运行时与绑定（`LuaRuntime.cs`）
