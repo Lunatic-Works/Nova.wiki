@@ -28,7 +28,7 @@
 
 * Unity中图片默认的`Max Size`是2048，如果裁剪前/后部件的尺寸更大，需要增大这个值
 * 在`Characters/TextureMerger` game object的`Character Texture Merger` component中：
-    * `Reference Size`控制合成后立绘的texture尺寸,目前所有立绘的texture尺寸为`(Reference Size / 2, Reference Size)`（TODO：以后我们可能会重写这部分，支持不同尺寸的texture）
+    * `Reference Size`控制合成后立绘的texture尺寸，目前所有立绘的texture尺寸为`(Reference Size / 2, Reference Size)`（TODO：以后我们可能会重写这部分，支持不同尺寸的texture）
     * `Pixels Per Unit`越大，合成后的立绘在texture中就会越大，太小的值会浪费texture空间，太大的值会超出texture边界
 * 在每个角色的game object的`Game Overlay Texture Changer` component中，可以设置一个`Actual Image Object`，然后用这个game object的transform来调节立绘的位置偏移量和大小
     * 如果对一个角色的整套立绘进行大幅度改动，可以在这里调节位置偏移量和大小，而不用改动脚本
