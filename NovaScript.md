@@ -50,13 +50,14 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。目前tolua#提供�
     * `text`是一个字符串，表示显示在按钮上的内容
     * `mode`是一个字符串，可以为`normal|jump|show|enable`
         * `normal`表示普通选项，此时`cond`必须省略
-        * `jump`表示如果`cond`返回`true`，就会直接跳转到目标节点，否则不显示这个选项，此时`text`必须省略
+        * `jump`表示如果`cond`返回true，就会直接跳转到目标节点，否则不显示这个选项，此时`text`必须省略
             * 如果省略`cond`，则永远会跳转
-            * 如果有多个选项是`jump`，则会按顺序测试每个`cond`，按照第一个返回`true`的来跳转
-        * `show`表示如果`cond`返回`true`，这个选项才会显示
-        * `enable`表示如果`cond`返回`true`，这个选项才能点击
+            * 如果有多个选项是`jump`，则会按顺序测试每个`cond`，按照第一个返回true的来跳转
+        * `show`表示如果`cond`返回true，这个选项才会显示
+        * `enable`表示如果`cond`返回true，这个选项才能点击
     * `cond`是一个函数，返回一个boolean
         * 如果`cond`是字符串，就会转换成return这个表达式的函数
+        * `cond`必须返回boolean，我们不会进行类型转换，因为Lua会把任何数字和字符串转换为true
     * 具体的例子可以参考`Resources/Colorless/Scenarios/test_branch.txt`
 * 设置剧情入口 `is_start(name)`
     * `name`是一个字符串，表示程序内部使用的入口名称，目前没什么用
