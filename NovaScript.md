@@ -43,16 +43,27 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。目前tolua#提供�
     * `display_name`是一个字符串，表示显示给玩家看的节点名称
     * `display_name`可省略，如果这个文件中还没有定义过`display_name`，则默认与`name`相同，否则默认为上一个`display_name`
 * 设置跳转 `jump_to(dest)`
-    * `dest`是目标节点的名称
+    * `dest`是一个字符串，表示目标节点的名称
 * 设置分支 `branch(branches)`
-    * `branches`的格式：`{{ name = ..., dest = ... }, { name = ..., dest = ... }, ...}`
+    * `branches`是一个列表，每个元素是一个table，包括`dest, text, mode, cond`
+    * `dest`是一个字符串，表示目标节点的名称
+    * `text`是一个字符串，表示显示在按钮上的内容
+    * `mode`是一个字符串，可以为`normal|jump|show|enable`
+        * `normal`表示普通选项，此时`cond`必须省略
+        * `jump`表示如果`cond`返回`true`，就会直接跳转到目标节点，否则不显示这个选项，此时`text`必须省略
+            * 如果省略`cond`，则永远会跳转
+            * 如果有多个选项是`jump`，则会按顺序测试每个`cond`，按照第一个返回`true`的来跳转
+        * `show`表示如果`cond`返回`true`，这个选项才会显示
+        * `enable`表示如果`cond`返回`true`，这个选项才能点击
+    * `cond`是一个函数，返回一个boolean
+        * 如果`cond`是字符串，就会转换成return这个表达式的函数
+    * 具体的例子可以参考`Resources/Colorless/Scenarios/test_branch.txt`
 * 设置剧情入口 `is_start(name)`
     * `name`是一个字符串，表示程序内部使用的入口名称，目前没什么用
 * 设置默认剧情入口 `is_default_start(name)`
 * 设置结局 `is_end(name)`
     * `name`是一个字符串，表示程序内部使用的结局名称，目前没什么用
 * 每个节点的开头的提前代码块必须有`label`，可以有`is_start`或`is_default_start`；结尾的提前代码块必须有`jump_to, branch, is_end`之一
-* TODO：按条件解锁剧情分支/自动跳转的功能目前还没做
 
 ## 图像 graphics.lua
 
