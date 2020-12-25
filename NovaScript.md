@@ -153,7 +153,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。目前tolua#提供�
         ```lua
         anim:action(function()
                 show(bg, 'room')
-                bgm('room')
+                play(bgm, 'room')
             end)
         ```
 * 动画无限循环 `anim:loop(func)`
