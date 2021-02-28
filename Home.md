@@ -2,7 +2,7 @@
 * [本仓库的目录结构](https://github.com/Lunatic-Works/Nova/wiki/Repo-Structure)
 ## Nova 教程及示例
 * [脚本语言](https://github.com/Lunatic-Works/Nova/wiki/NovaScript)
-* [立绘导入](https://github.com/Lunatic-Works/Nova/wiki/Standing-Import)
+* [立绘导入与角色创建](https://github.com/Lunatic-Works/Nova/wiki/Standing-Import)
 * [背景音乐导入](https://github.com/Lunatic-Works/Nova/wiki/Music-Import)
 ## Nova 标准库
 * [Nova框架的程序架构](https://github.com/Lunatic-Works/Nova/wiki/Framework-Architecture)

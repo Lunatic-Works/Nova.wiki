@@ -1,3 +1,5 @@
+# 立绘导入
+
 1. Nova的一幅立绘由许多部件组合而成，建议画师把每个角色作为一个PSD文件，每个部件画在一个图层上（TODO：按理说我们应该支持GIMP，各位小伙伴有空的话可以写一下GIMP导出图层的脚本）
 2. 用`Tools/Standings/export_psd_layers.py`导出图层，这时生成的部件周围会有大量透明区域，需要裁剪
 3. 把所有部件放到`Assets/StandingsUncropped/<角色名称>/`文件夹下
@@ -21,14 +23,28 @@
     * Sprite Mode -> Pixels Per Unit: 保持一致，一般用默认值100
     * 设置合适的压缩
 12. 点击`Generate Metadata`，就会在这个文件夹下生成一些asset，记录裁剪后的部件在原图中的偏移量（TODO：自动完成这一步）
-13. 打开`Assets/Nova/Lua/pose.lua`，在`pose`表中为每个角色定义一些pose，定义时靠右的部件在显示时靠上层
-14. 在脚本中显示立绘，如`show(ergong, 'normal')`
+
+# 角色创建
+
+1. 在Unity Editor的Hierarchy中的`Characters`下找到角色对应的game object（如`Ergong`），把它复制一份
+2. 将game object的名字改成你的角色的名字（如`Xiaoming`），这个名字不会用在脚本中，只是为了在Hierarchy中好看
+3. 在Inspector中的`Character Texture Merger` component中：
+    * 将`Lua Global Name`改成你的角色的名字（如`xiaoming`），脚本中使用的都是这个名字，注意大小写
+    * 将`Image Folder`和`Voice Folder`改成对应的文件夹
+4. 打开`Assets/Nova/Lua/pose.lua`，在`pose`表中为角色定义一些pose，定义时靠右的部件在显示时靠上层，如：
+```lua
+['xiaoming'] = {
+    ['normal'] = {'body', 'mouth_normal', 'eye_normal'},
+},
+```
+5. 在脚本中显示立绘，如`show(xiaoming, 'normal')`
 
 # 关于立绘尺寸的说明
 
-* Unity中图片默认的`Max Size`是2048，如果裁剪前/后部件的尺寸更大，需要增大这个值
+* Unity中图片默认的`Max Size`是2048，在裁剪前和裁剪后需要检查每个部件的尺寸，如果尺寸超过了这个值，就要增大这个值
+    * 否则，Unity会自动把图片缩小，我们的裁剪功能会出问题（TODO：支持在自动缩小之后裁剪）
 * 在`Characters/TextureMerger` game object的`Character Texture Merger` component中：
     * `Reference Size`控制合成后立绘的texture尺寸，目前所有立绘的texture尺寸为`(Reference Size / 2, Reference Size)`（TODO：以后我们可能会重写这部分，支持不同尺寸的texture）
     * `Pixels Per Unit`越大，合成后的立绘在texture中就会越大，太小的值会浪费texture空间，太大的值会超出texture边界
-* 在每个角色的game object的`Game Overlay Texture Changer` component中，可以设置一个`Actual Image Object`，然后用这个game object的transform来调节立绘的位置偏移量和大小
+* 在角色的game object的`Game Overlay Texture Changer` component中，可以设置一个`Actual Image Object`，然后用这个game object的transform来调节立绘的位置偏移量和大小
     * 如果对一个角色的整套立绘进行大幅度改动，可以在这里调节位置偏移量和大小，而不用改动脚本
