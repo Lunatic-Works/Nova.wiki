@@ -129,8 +129,8 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。目前tolua#提供�
 
 ## 文本框 dialogue_box.lua
 
-* 停止自动和快进模式 `stop_auto_skip()`
-* 停止快进模式 `stop_skip()`
+* 停止自动和快进模式 `stop_auto_ff()`
+* 停止快进模式 `stop_ff()`
 * 设置文本框 `set_box(pos_name, style_name, auto_new_page)`
     * `pos_name`是文本框位置预设的名称，`style_name`是文本框风格预设的名称，在`dialogue_box.lua`中设置
     * `auto_new_page`是一个boolean，`auto_new_page`为true时，如果文本框的`mode`是`append`，就会执行`new_page
