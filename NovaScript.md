@@ -12,7 +12,7 @@ Nova的脚本格式称为NovaScript，由文本、XML标记和Lua代码块组成
 
 文本中可以用`：：`或`::`分隔角色姓名和台词。（台词前后的引号`“”`不是NovaScript格式的一部分，游戏制作者可以选择其他排版习惯。）
 
-文本中可以使用TextMesh Pro提供的rich text XML标记。
+文本中可以使用TextMeshPro提供的rich text XML标记。
 
 两条对话之间由一个空行分隔。一条对话的文本可以有许多行。如果文本中需要空行，可以写一个空的XML标记`<p/>`。
 
