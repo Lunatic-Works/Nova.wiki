@@ -5,3 +5,5 @@
 5. 把`UI/MusicGalleryView` game object的`Music Gallery Controller` component的`Music List`设为这个asset
 6. 在music entry list asset中，设置音乐鉴赏界面显示的顺序
 7. 在每个music entry asset的`Display Names`中，设置每种语言下显示的名称
+
+音乐鉴赏界面中的音乐一开始是未解锁的（显示为“？？？”），在游戏中遇到之后才会解锁。在Unity Editor中调试时，在音乐鉴赏界面中按左Shift可以暂时解锁所有音乐。
