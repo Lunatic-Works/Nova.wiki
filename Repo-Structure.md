@@ -11,21 +11,22 @@
     * `StandingsUncropped/`：未裁剪的立绘部件，Nova提供了裁剪空白部分的功能
 * `Assets/Nova/`：Nova使用的文件
     * `CGInc/`：shader公用的代码
-    * `Core/`：核心部分的代码
-    * `Editor/`：在Unity Editor中使用的代码
-    * `Exceptions/`
     * `Fonts/`：字体，包括TextMeshPro使用的font asset和material preset，以及生成font asset时使用的字符集，字符集由`Tools/Resources/generate_charsets.py`生成
-    * `Generate/`：生成的代码
-    * `Lua/`
+    * `Lua/`：Lua代码
     * `Prefabs/`
     * `Resources/`
         * `Locales/`：翻译UI使用的配置文件
         * `Masks/`：转场使用的遮罩
         * `Shaders/`：转场和特效使用的shader，由`Tools/Resources/generate_shaders.py`生成
-    * `Scripts/`：前端部分的代码
     * `Settings/`：游戏设置使用的配置文件
     * `ShaderProtos/`：为了方便生成一个shader的多种版本而编写的文件
-    * `ThirdParty/`：第三方库
+    * `Sources/`：C#代码
+        * `Core/`：核心部分的代码
+        * `Editor/`：在Unity Editor中使用的代码
+        * `Exceptions/`
+        * `Generate/`：生成的C#代码
+        * `Scripts/`：前端部分的代码
+        * `ThirdParty/`：第三方包
     * `UI/`
 * `Assets/Resources/Lua/`：tolua#生成的文件
 * `Tools/`：制作游戏时提供方便的Python脚本
