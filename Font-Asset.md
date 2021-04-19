@@ -9,6 +9,6 @@ Nova使用了TextMeshPro的font asset。它与“字体（font）文件”不同
     * Atlas Resolution: 把字体全部放到一张图片上，那张图片的尺寸，一般的中文剧本可以从4096*2048开始尝试
     * Character Set: Characters from File
     * Character File: `Charset`
-4. 点击Generate Font Atlas
-5. 检查输出的Point Size是否合适，如果太小（比如小于30），就要增大Atlas Resolution，重新生成
-6. 点击Save，保存生成的font asset，默认是`Assets/Nova/Fonts/NotoSansSC-Regular SDF.asset`
+4. 点击`Generate Font Atlas`
+5. 检查输出的point size是否合适，如果太小（比如小于30），就要增大`Atlas Resolution`，重新生成
+6. 点击`Save`，保存生成的font asset，默认是`Assets/Nova/Fonts/NotoSansSC-Regular SDF.asset`

@@ -67,5 +67,5 @@
 
 * 迁移到URP
 * 改进脚本parser，支持代码块中的空行
-* 每个DialogueEntry可以有三个代码块，第一个在checkpoint之前，第二个在checkpoint之后，第三个在对话之后
+* 每条对话可以有三个代码块，第一个在checkpoint之前，第二个在checkpoint之后，第三个在对话之后
     * 比如在两段持续动画之间，第一个代码块终止之前的动画，得到一个确定的状态记录到checkpoint，第二个生成新的动画

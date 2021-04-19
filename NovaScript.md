@@ -20,7 +20,7 @@ Nova的脚本格式称为NovaScript，由文本、XML标记和Lua代码块组成
 
 延迟代码块和文本之间不应该有空行。（如果有空行，就会变成两条对话，点一下鼠标执行代码，再点一下鼠标播放文本。）节点开头的提前代码块和第一条对话之间，以及最后一条对话与结尾的提前代码块之间，也不应该有空行。
 
-（TODO：由于目前的parser是基于正则表达式的，所以代码块里面不能有空行，文本里面不能出现`<|`和`|>`。如果代码块中需要空行，可以写一行空的注释`--`。NovaScript的语法难以表示成CFG，各位小伙伴有空的话可以帮我们写一个更好的parser。）
+（TODO：由于目前的parser是基于正则表达式的，所以代码块里面不能有空行，文本里面不能出现`<|`和`|>`。如果代码块中需要空行，可以写一行空的注释`--`。下一个大版本中我们已经写了一个更好的parser。）
 
 建议在一个代码块中按以下顺序写代码：角色、背景、前景、时间轴、音乐、音效、文本框、语音、其他系统设置。
 
@@ -30,13 +30,13 @@ Nova的脚本格式称为NovaScript，由文本、XML标记和Lua代码块组成
 
 Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。目前tolua#提供的Lua版本为5.2。
 
-修改Lua文件之后，build游戏之前，需要在Unity Editor的上面的菜单中运行Lua -> Copy Lua Files to Resources。
+修改Lua文件之后，build游戏之前，需要在Unity Editor的上面的菜单中运行`Lua -> Copy Lua Files to Resources`。
 
 要把C#接口绑定到Lua，需要给class加一个`[ExportCustomType]` attribute，接下来就能给这个class中所有public的field、property和method生成Lua接口。
 
-修改C#接口之后，需要在Unity Editor的上面的菜单中运行Lua -> Clear Wrap Files。
+修改C#接口之后，需要在Unity Editor的上面的菜单中运行`Lua -> Clear Wrap Files`。
 
-在Unity Editor中运行游戏时，修改脚本之后，按R可以重新加载脚本，而不用重新运行游戏。但是由于一些缓存机制，重新加载的脚本可能会出现错误，这时需要在Unity Editor的上面的菜单中运行Nova -> Clear Save Data来清除存档。
+在Unity Editor中运行游戏时，修改脚本之后，按R可以重新加载脚本，而不用重新运行游戏。但是由于一些缓存机制，重新加载的脚本可能会出现错误，这时需要在Unity Editor的上面的菜单中运行`Nova -> Clear Save Data`来清除存档。
 
 ## 节点信息 built_in.lua
 
