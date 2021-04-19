@@ -1,3 +1,5 @@
+# NovaScript脚本语言
+
 ## 基础
 
 Nova的脚本格式称为NovaScript，由文本、XML标记和Lua代码块组成。文件后缀名一般为`.txt`（需要被Unity识别为text asset），建议用支持Lua语法高亮的编辑器来编辑。

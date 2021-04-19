@@ -1,3 +1,5 @@
+# 字体生成
+
 Nova使用了TextMeshPro的font asset。它与“字体（font）文件”不同，包含许多额外的信息。为了避免上万个中文字符占用大量空间，可以只把剧本中出现的字符打包到游戏里。如果剧本使用了新的字符，就要重新生成font asset。
 
 1. 运行`Tools/Resources/generate_charsets.py`，将剧本中出现的字符统计到`Assets/Nova/Fonts/Charset.txt`中

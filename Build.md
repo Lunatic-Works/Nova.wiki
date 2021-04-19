@@ -1,3 +1,5 @@
+# 程序打包时的注意事项
+
 1. [重新生成字体](https://github.com/Lunatic-Works/Nova/wiki/Font-Asset)
 2. 重新生成Lua绑定的接口：在Unity Editor的上面的菜单中，选择`Lua -> Clear Wrap Files`
 3. 把Lua文件复制到`Resources`文件夹：在Unity Editor的上面的菜单中，选择`Lua -> Copy Lua Files to Resources`
