@@ -9,6 +9,7 @@
     * 运行`Tools/Resources/generate_localized_list.py`，重新生成`Assets/Resources/LocalizedResourcePaths.txt`
 3. 在Unity Editor的Hierarchy中：
     * 在`NovaCreator`中，打开`NovaGameController`，把`Script Path`改成对应的文件夹
+    * 在`UI/DialogueView/DialoguePanel/Avatar`中，把`Image Folder`改成对应的文件夹
     * 在`UI/DialogueView/BranchPanel/Branch`中，把`Image Folder`改成对应的文件夹
     * 在`Sprites, Characters, Timeline, Audios, Video`等game object中修改对应的文件夹
     * 在`UI/TitleView/TitlePanel/Copyright`中修改版权信息
