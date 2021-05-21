@@ -5,6 +5,7 @@
 ## 教程示例
 
 * [立绘导入与角色创建](https://github.com/Lunatic-Works/Nova/wiki/Standing-Import)
+* [背景图片导入](https://github.com/Lunatic-Works/Nova/wiki/Image-Import)
 * [背景音乐导入](https://github.com/Lunatic-Works/Nova/wiki/Music-Import)
 * [字体生成](https://github.com/Lunatic-Works/Nova/wiki/Font-Asset)
 * [游戏命名时的注意事项](https://github.com/Lunatic-Works/Nova/wiki/Rename)

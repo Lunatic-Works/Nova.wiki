@@ -39,7 +39,6 @@
 * 退出程序时，先把窗口关掉，再在后台慢慢保存数据
     * 否则对于galgame来说可能是致命的
 * 画面左侧上下滑动调节亮度，右侧上下滑动调节音量
-* F11全屏改成所有view都能用
 * 重构`RectTransformAnimationProperty`和`OpacityAnimationProperty`，使其初始值的行为与其他AnimationProperty一致
 * 用脚本隐藏/显示对话框或改变对话框位置时，有淡入淡出
 * Restore时不一定restore所有AnimationProperty，可以让一些持续动画继续播放
@@ -62,6 +61,10 @@
 
 * 读档时应该停止语音
 * 自动模式等待时间应该用剩余时间，而不是总时间
+* 防止快捷键与更大的快捷键（如A与Shift+A）冲突
+* Unity升级到2020之后，在Project中取消选中`MusicEntry`时，`MusicEntryEditor.OnDisable()`里的`DestroyImmediate()`会导致空指针
+* 文本动画时间应该用当前页的文字数量计算
+* 翻页之后应该有文本动画
 
 # 下个大版本中已经实现的功能
 
