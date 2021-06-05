@@ -4,10 +4,13 @@
 
 ## 教程示例
 
-* [立绘导入与角色创建](https://github.com/Lunatic-Works/Nova/wiki/Standing-Import)
 * [背景图片导入](https://github.com/Lunatic-Works/Nova/wiki/Image-Import)
 * [背景音乐导入](https://github.com/Lunatic-Works/Nova/wiki/Music-Import)
-* [字体生成](https://github.com/Lunatic-Works/Nova/wiki/Font-Asset)
+* [立绘导入与角色创建](https://github.com/Lunatic-Works/Nova/wiki/Standing-Import)
+* [头像](https://github.com/Lunatic-Works/Nova/wiki/Avatar)
+* [字体](https://github.com/Lunatic-Works/Nova/wiki/Font-Asset)
++ [演出系统](https://github.com/Lunatic-Works/Nova/wiki/Choreo)
++ [翻译系统](https://github.com/Lunatic-Works/Nova/wiki/I18n)
 * [游戏命名时的注意事项](https://github.com/Lunatic-Works/Nova/wiki/Rename)
 * [程序打包时的注意事项](https://github.com/Lunatic-Works/Nova/wiki/Build)
 * [调试用的快捷键](https://github.com/Lunatic-Works/Nova/wiki/Cheat)

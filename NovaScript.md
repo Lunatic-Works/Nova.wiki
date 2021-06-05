@@ -12,7 +12,7 @@ Nova的脚本格式称为NovaScript，由文本、XML标记和Lua代码块组成
 
 一个节点中有很多“条”对话（dialogue entry）。每条对话可以包括一个延迟代码块（lazy execution block），语法为`<| ... |>`，以及一些文本。延迟代码块记录着这条对话对应的演出代码，在游戏过程中执行。
 
-文本中可以用`：：`或`::`分隔角色姓名和台词。（台词前后的引号`“”`不是NovaScript格式的一部分，游戏制作者可以选择其他排版习惯。）
+文本中可以用`：：`或`::`分隔角色姓名和台词。（台词前后的引号`“”`不是NovaScript语法的一部分，游戏制作者可以选择其他排版习惯。）
 
 文本中可以使用TextMeshPro提供的rich text XML标记。
 
@@ -22,7 +22,7 @@ Nova的脚本格式称为NovaScript，由文本、XML标记和Lua代码块组成
 
 （TODO：由于目前的parser是基于正则表达式的，所以代码块里面不能有空行，文本里面不能出现`<|`和`|>`。如果代码块中需要空行，可以写一行空的注释`--`。下一个大版本中我们已经写了一个更好的parser。）
 
-建议在一个代码块中按以下顺序写代码：角色、背景、前景、时间轴、音乐、音效、文本框、语音、其他系统设置。
+建议在一个代码块中按以下顺序写代码：角色、背景、前景、时间轴、音乐、音效、对话框、语音、其他系统设置。
 
 `Tools/Scenarios/lint.py`可以用于检查脚本的一些常见问题。
 
@@ -42,7 +42,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。目前tolua#提供�
 
 * 设置节点名称 `label(name, display_name)`
     * `name`是一个字符串，表示程序内部使用的节点名称，设置跳转时用的是这个名称
-    * `display_name`是一个字符串，表示显示给玩家看的节点名称
+    * `display_name`是一个字符串，表示显示给观众看的节点名称
     * `display_name`可省略，如果这个文件中还没有定义过`display_name`，则默认与`name`相同，否则默认为上一个`display_name`
 * 设置跳转 `jump_to(dest)`
     * `dest`是一个字符串，表示目标节点的名称
@@ -112,7 +112,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。目前tolua#提供�
 * 播放语音 `say(obj, audio_name, delay, override_auto_voice)`
     * `obj`为`CharacterController`
     * `audio_name`是语音的名称，文件位置由`CharacterController.voiceFolder`设置
-    * `delay`表示进入这条文本后延迟多少时间播放语音，以秒为单位
+    * `delay`表示进入这条对话后延迟多少时间播放语音，以秒为单位
     * `override_auto_voice`是一个boolean，表示是否暂停这条对话的自动语音
     * `delay, override_auto_voice`可省略，默认`delay`为0，`override_auto_voice`为true
 * 播放音乐 `play(obj, audio_name, volume)`
@@ -129,18 +129,18 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。目前tolua#提供�
 * 动画淡出音乐 `anim:fade_out(obj, duration)`
     * `duration`可省略，默认为1
 
-## 文本框 dialogue_box.lua
+## 对话框 dialogue_box.lua
 
 * 停止自动和快进模式 `stop_auto_ff()`
 * 停止快进模式 `stop_ff()`
-* 设置文本框 `set_box(pos_name, style_name, auto_new_page)`
-    * `pos_name`是文本框位置预设的名称，`style_name`是文本框风格预设的名称，在`dialogue_box.lua`中设置
-    * `auto_new_page`是一个boolean，`auto_new_page`为true时，如果文本框的`mode`是`append`，就会执行`new_page
+* 设置对话框 `set_box(pos_name, style_name, auto_new_page)`
+    * `pos_name`是对话框位置预设的名称，`style_name`是对话框风格预设的名称，在`dialogue_box.lua`中设置
+    * `auto_new_page`是一个boolean，`auto_new_page`为true时，如果对话框的`mode`是`append`，就会执行`new_page
     * `pos_name, style_name, auto_new_page`可省略，`pos_name, style_name`的默认值在`dialogue_box.lua`中设置，`auto_new_page`默认为true
-    * 要隐藏文本框，可以把文本框的位置移到画面外
-* 清空文本框 `new_page()`
+    * 要隐藏对话框，可以把对话框的位置移到画面外
+* 清空对话框 `new_page()`
 * 延迟文字出现 `text_delay(time)`
-* 隐藏文本框一段时间后再出现 `box_hide_show(duration, pos_name, style_name)`
+* 隐藏对话框一段时间后再出现 `box_hide_show(duration, pos_name, style_name)`
     * `duration, pos_name, style_name`可省略，默认`duration`为1
     * 如果使用自动语音，建议对语音设置相应的延时
 

@@ -12,7 +12,6 @@
 * 重构`SaveViewController`，把后端功能放到`BookmarkSaveBehaviour`
 * 重构`LogController`，把后端功能拿出来
 * 剧情分支的翻译
-* 脚本中的全局变量
 * 立绘鉴赏
 * 重写立绘合成的功能，减少内存占用，允许宽高比不同的立绘
 * 简化立绘裁剪的功能，自动生成输出文件夹和.meta文件
@@ -22,7 +21,6 @@
     * 参考：https://github.com/qiankanglai/LoopScrollRect
 * 自动存档
     * 读档/log回跳/返回标题/退出游戏/5分钟内没有存档时
-* 手机版杀后台之前自动存档，保存设置
 * 支持手柄操作
 * 自定义鼠标按键
     * 支持有很多键的鼠标
@@ -56,6 +54,8 @@
 * 打包之后支持增量更新
 * 图片和音乐的metadata需要`id`吗
 * 按R重新加载脚本时只加载当前章节
+* 给不在namespace Nova下的class生成Lua wrap files
+* 在升级到Unity 2020之后，支持SerializableDictionary
 
 # 已知的bug
 
