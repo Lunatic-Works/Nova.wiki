@@ -60,7 +60,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。目前tolua#提供�
     * `cond`是一个函数，返回一个boolean
         * 如果`cond`是字符串，就会转换成return这个表达式的函数
         * `cond`必须返回boolean，我们不会进行类型转换，因为Lua会把任何数字和字符串转换为true
-    * 具体的例子可以参考`Resources/Colorless/Scenarios/test_branch.txt`
+    * 具体的例子可以参考`Assets/Resources/Colorless/Scenarios/test_branch.txt`
 * 设置剧情入口 `is_start(name)`
     * `name`是一个字符串，表示程序内部使用的入口名称，目前没什么用
 * 设置默认剧情入口 `is_default_start(name)`
