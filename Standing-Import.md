@@ -10,6 +10,8 @@
     * `Sprite Mode -> Pixels Per Unit`：保持默认值100
     * `Advanced -> Read/Write Enabled`：`true`
     * `Advanced -> Generate Mip Maps`：`false`
+    * `Max Size`：需要大于原图的尺寸
+        * TODO：目前Unity支持的`Max Size`最大是16384，如果原图还要大，我们得想别的办法
     * `Compression`：`None`（否则会影响裁剪后图片的质量）
 5. 在Project中选中所有部件，右键点击任意部件，选择`Create -> Nova -> Uncropped Standing`，文件夹下会生成`UncroppedStanding.prefab`
 6. 双击打开这个prefab
@@ -26,6 +28,8 @@
     * `Texture Type`：`Sprite (2D and UI)`
     * `Sprite Mode`：`Single`
     * `Sprite Mode -> Pixels Per Unit`：保持默认值100
+    * `Max Size`：需要大于部件的尺寸
+        * 如果这里提示`Only textures with width/height being multiple of 4 can be compressed...`，一般是因为这里的`Max Size`或者裁剪前的`Max Size`不够大
     * `Compression`：设置合适的压缩格式
 
 # 角色创建
@@ -45,7 +49,7 @@
 
 # 关于立绘尺寸的说明
 
-* Unity中图片默认的`Max Size`是2048，在裁剪前和裁剪后需要检查每个部件的尺寸，如果尺寸超过了`Max Size`，就要增大这个值
+* 在裁剪前和裁剪后，需要检查每个部件的`Max Size`是否小于图片的实际尺寸，如果小了，就要增大`Max Size`
     * 否则，Unity会自动把图片缩小，裁剪功能会出问题（TODO：支持在自动缩小之后裁剪）
 * 在`Characters/SpriteMerger` game object的`Sprite Merger` component中：
     * `Reference Size`是用于合成立绘的render texture尺寸

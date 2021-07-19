@@ -14,7 +14,7 @@
 * 剧情分支的翻译
 * 立绘鉴赏
 * 重写立绘合成的功能，减少内存占用，允许宽高比不同的立绘
-* 简化立绘裁剪的功能，自动生成输出文件夹和.meta文件
+* 简化立绘裁剪的功能
 * 立绘裁剪支持因为max size而缩小后的图片
 * 图片鉴赏、音乐鉴赏的配置文件支持纯文本导入/导出
 * Log界面支持无限滚动
@@ -40,7 +40,6 @@
 * 重构`RectTransformAnimationProperty`和`OpacityAnimationProperty`，使其初始值的行为与其他AnimationProperty一致
 * 用脚本隐藏/显示对话框或改变对话框位置时，有淡入淡出
 * Restore时不一定restore所有AnimationProperty，可以让一些持续动画继续播放
-    * wd：容我再想一想需求是什么样的
 * 局域网内同步存档
 * 编辑存档的描述
 * 语音收藏
@@ -53,7 +52,6 @@
 * 预加载视频
 * 打包之后支持增量更新
 * 图片和音乐的metadata需要`id`吗
-* 按R重新加载脚本时只加载当前章节
 * 给不在namespace Nova下的class生成Lua wrap files
 * 在升级到Unity 2020之后，支持SerializableDictionary
 
@@ -65,7 +63,6 @@
 * Unity升级到2020之后，在Project中取消选中`MusicEntry`时，`MusicEntryEditor.OnDisable()`里的`DestroyImmediate()`会导致空指针
 * 文本动画时间应该用当前页的文字数量计算
 * 翻页之后应该有文本动画
-* 语言改变时应该刷新设置界面的快捷键页面
 
 # 下个大版本中已经实现的功能
 
