@@ -2,7 +2,7 @@
 
 ## 基础
 
-Nova的脚本格式称为NovaScript，由文本、XML标记和Lua代码块组成。文件后缀名一般为`.txt`（需要被Unity识别为text asset），建议用支持Lua语法高亮的编辑器来编辑。
+Nova的脚本格式称为NovaScript，主要由文本和Lua代码块组成。文件后缀名一般为`.txt`（需要被Unity识别为text asset），建议用支持Lua语法高亮的编辑器来编辑。
 
 脚本文件一般放在`Assets/Resources/<作品名称>/Scenarios/`文件夹下，文件位置在`GameController.prefab`中由`GameState.scriptPath`设置。
 
@@ -38,11 +38,13 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
 
 要把C#接口绑定到Lua，需要给class加一个`[ExportCustomType]` attribute，接下来就能给这个class中所有public的field、property和method生成Lua接口。
 
-修改C#接口之后，需要在Unity Editor的上面的菜单中运行`Lua -> Clear Wrap Files`。
+修改C#接口之后，需要在Unity Editor的上面的菜单中运行`Lua -> Clear Wrap Files`，然后按提示重新生成Lua绑定的接口。
 
-在Unity Editor中运行游戏时，修改脚本之后，按R可以重新加载脚本，而不用重新运行游戏。但是由于一些缓存机制，重新加载的脚本可能会出现错误，这时需要在Unity Editor的上面的菜单中运行`Nova -> Clear Save Data`来清除存档。
+在Unity Editor中运行游戏时，修改脚本之后，按R可以重新加载脚本，而不用重新运行游戏。但是由于一些缓存机制，重新加载的脚本可能会出现错误，这时需要在Unity Editor的上面的菜单中运行`Nova -> Clear Save Data`来清空存档。
 
-## 节点信息 built_in.lua
+如果一开始游戏，Unity Editor就闪退，也可以试试清空存档。
+
+## 脚本结构 script_loader.lua
 
 * 设置节点名称 `label(name, display_name)`
     * `name`是一个字符串，表示程序内部使用的节点名称，设置跳转时用的是这个名称
@@ -51,26 +53,29 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
 * 设置跳转 `jump_to(dest)`
     * `dest`是一个字符串，表示目标节点的名称
 * 设置分支 `branch(branches)`
-    * `branches`是一个列表，每个元素是一个table，包括`dest, text, mode, cond`
+    * `branches`是一个array，每个元素是一个table，它的key有`dest, text, mode, cond`
     * `dest`是一个字符串，表示目标节点的名称
-    * `text`是一个字符串，表示显示在按钮上的内容
+    * `text`是一个字符串，表示显示在按钮上的文本
     * `mode`是一个字符串，可以为`normal|jump|show|enable`
         * `normal`表示普通选项，此时`cond`必须省略
         * `jump`表示如果`cond`返回true，就会直接跳转到目标节点，否则不显示这个选项，此时`text`必须省略
-            * 如果省略`cond`，则永远会跳转
+            * 如果省略`cond`，则一定会跳转
             * 如果有多个选项是`jump`，则会按顺序测试每个`cond`，按照第一个返回true的来跳转
         * `show`表示如果`cond`返回true，这个选项才会显示
         * `enable`表示如果`cond`返回true，这个选项才能点击
-    * `cond`是一个函数，返回一个boolean
-        * 如果`cond`是字符串，就会转换成return这个表达式的函数
+    * `cond`是一个函数，没有参数，返回一个boolean
+        * 如果`cond`是字符串，就会把它parse成表达式，然后转换成返回这个表达式的函数
         * `cond`必须返回boolean，我们不会进行类型转换，因为Lua会把任何数字和字符串转换为true
     * 具体的例子可以参考`Assets/Resources/Colorless/Scenarios/test_branch.txt`
 * 设置剧情入口 `is_start(name)`
     * `name`是一个字符串，表示程序内部使用的入口名称，目前没什么用
+* 设置一开始就解锁的剧情入口 `is_unlocked_start(name)`
 * 设置默认剧情入口 `is_default_start(name)`
+    * 一个游戏中有且只有一个默认剧情入口，它算是一开始就解锁的
+    * 在标题界面点击“开始游戏”时，如果只有一个剧情入口已经解锁，就会跳过章节选择界面，直接进入游戏
 * 设置结局 `is_end(name)`
     * `name`是一个字符串，表示程序内部使用的结局名称，目前没什么用
-* 每个节点的开头的提前代码块必须有`label`，可以有`is_start`或`is_default_start`；结尾的提前代码块必须有`jump_to, branch, is_end`之一
+* 每个节点开头的提前代码块必须有`label`，可以有`is_start`等；结尾的提前代码块必须有`jump_to, branch, is_end`之一
 
 ## 图像 graphics.lua
 
@@ -85,11 +90,11 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
             * 图片文件位置由`SpriteController.imageFolder`设置
     * `coord`是图像的坐标，格式为`{x, y, scale, z, angle}`，元素均为数值
         * 坐标系：画面中心的`x, y, z`为0，向右`x`增大，向上`y`增大，向里`z`增大
-        * `angle`的正值为逆时针，范围为-180\~180
+        * `angle`的正值为逆时针，范围为-180..180
         * `scale, z, angle`可省略，默认为这个Controller之前的值
         * `scale`和`angle`可以改为三个数值的table，表示`x, y, z`分量
         * 为了方便只有2D的演出，我们没有把`z`和`x, y`放在一起
-    * `color`是与图像相乘的颜色，是一个table，包括1\~4个数值，范围为0\~1
+    * `color`是与图像相乘的颜色，是一个table，包括1..4个数值，范围为0..1
         * 1个数值：`r, g, b`均为该值，`a`为1
         * 2个数值：`r, g, b`均为第一个值，`a`为第二个值
         * 3个数值：`r, g, b`为这三个数值，`a`为1
@@ -105,7 +110,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
 
 * 播放音效 `sound(audio_name, volume, pos, use_3d)`
     * `audio_name`是音效的名称，文件位置由`SoundController.audioFolder`设置
-    * `volume`范围为0\~1
+    * `volume`范围为0..1
         * 实际的音量为脚本中的音量与设置中的音量的乘积
     * `pos`是音效的位置，格式为`{x, y, z}`
         * 音效素材一般不需要做出立体声效果，由引擎实现
@@ -123,7 +128,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
     * `obj`为`AudioController`
     * `audio_name`是音乐的名称，文件位置由`AudioController.audioFolder`设置
     * `volume`可省略，默认为0.5
-    * `AudioController`可以设为不循环播放，也可以在`ViewManager.audiosToBePausedWhenSwitchingView`中设置切换界面时暂停某些`AudioController`
+    * `AudioController`可以设为不循环播放，也可以在`ViewManager.audiosToPause`中设置切换界面时暂停某些`AudioController`，以保证声音和演出动画的同步
 * 停止音乐 `stop(obj)`
 * 改变音量 `volume(obj, value)`
 * 动画改变音量 `anim:volume(obj, value, duration)`
@@ -160,10 +165,12 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
 * `anim:stop()`可以停止一组动画
 * 持续动画开始时要调用`anim_persist_begin()`，结束时要调用`anim_persist_end()`，以处理动画系统和存档系统的一些状态
 * 可以把一些常用的动画写成函数放在`animation_presets.lua`里
+* 详见[演出系统](https://github.com/Lunatic-Works/Nova/wiki/Choreo)
 
 ## 动画高层接口 animation_high_level.lua
 
 * 动画等待 `anim:wait(duration)`
+    * `duration`以秒为单位
 * 动画等待另一组动画播放结束 `anim:wait_all(wrap_anim)`
 * 动画执行代码 `anim:action(func, ...)`
     * 如果代码只有一个函数，就把函数名和参数当作`action`的参数，比如`anim:action(show, bg, 'room')`
@@ -198,7 +205,9 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
     * `tint`一般用于短期改变颜色，`env_tint`一般用于黄昏、夜晚等效果，实际的颜色为`tint`与`env_tint`的乘积
 * 动画改变环境颜色 `anim:env_tint(obj, color, duration, easing)`
 
-TODO：动画低层接口的文档
+## 动画低层接口 animation.lua
+
+TODO
 
 ## 转场与特效 transition.lua
 
@@ -228,19 +237,52 @@ TODO：动画低层接口的文档
         * 第二类转场前半段和后半段的`times`和`properties`可以分别设置
 * 特效 `vfx(obj, shader_layer, t, properties)`
     * `shader_name`为`nil`或空字符串表示取消特效
-    * `t`对应shader的属性`_T`，范围为0\~1，0表示特效不出现，1表示特效完全出现
+    * `t`对应shader的属性`_T`，范围为0..1，0表示特效不出现，1表示特效完全出现
     * `t, properties`可省略，默认`t`为1
 * 特效动画 `anim:vfx(obj, shader_layer, start_target_t, times, properties)`
     * `start_target_t`为`{start_t, target_t}`
         * 如果`target_t`为0，动画结束后会自动取消特效
     * `times, properties`可省略，默认`times`为`{1, {1, 1}}`
+* 具体的例子可以参考`Assets/Resources/Colorless/Scenarios/test_transition.txt`
 
 ## 时间轴 timeline.lua
 
 * 显示时间轴prefab `timeline(timelime_name, time)`
     * `time`为时间轴所处的时间，以秒为单位
+    * `time`可省略，默认为0
+    * 如果prefab中没有`playableDirector`，则`time`必须省略
     * 如果prefab中有`CameraController`，main camera会切换到那个摄像机
         * 在时间轴没有移动那个摄像机时，仍然可以用脚本移动那个摄像机
 * 隐藏时间轴prefab `timeline_hide()`
 * 跳转时间轴 `timeline_seek(time)`
-* 动画播放时间轴 `timeline_play(to, duration, slope)`
+* 动画播放时间轴 `anim:timeline_play(to, duration, slope)`
+
+## 视频 video.lua
+
+* 显示视频 `video(video_name)`
+* 隐藏视频 `video_hide()`
+* 动画播放时间轴 `anim:video_play(duration)`
+    * 开始播放视频，然后进行长为`duration`的延时
+    * `duration`可省略，默认为视频的长度
+    * 从显示视频到开始播放视频之间可能会有卡顿（TODO：预加载）
+
+## 变量 variables.lua
+
+TODO
+
+* 具体的例子可以参考`Assets/Resources/Colorless/Scenarios/test_global_variable.txt`
+
+## 警告与通知 alert.lua
+
+* 显示警告 `alert(text)`
+* 显示通知 `notify(text)`
+
+## 自动语音 auto_voice.lua
+
+TODO
+
+* 具体的例子可以参考`Assets/Resources/Colorless/Scenarios/ch1.txt .. ch4.txt`
+
+## 头像 avatar.lua
+
+TODO
