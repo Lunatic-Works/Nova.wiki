@@ -23,14 +23,14 @@
 9. 在Hierarchy中选中`UncroppedStanding`，在Inspector中将`Output Directory`设为`Assets/Resources/<作品名称>/Standings/<角色名称>`
 10. 点击`Write Cropped Textures`，就会把裁剪后的部件保存到这个文件夹
     * 如果文件夹不存在，会自动创建
-11. 点击`Generate Metadata`，就会在这个文件夹下生成一些asset，记录裁剪后的部件在原图中的偏移量
-12. 在Project中选中所有裁剪后的部件，在Inspector中设置导入格式：（TODO：自动完成这一步）
+11. 在Project中选中所有裁剪后的部件，在Inspector中设置导入格式：（TODO：自动完成这一步）
     * `Texture Type`：`Sprite (2D and UI)`
     * `Sprite Mode`：`Single`
     * `Sprite Mode -> Pixels Per Unit`：保持默认值100
     * `Max Size`：需要大于部件的尺寸
         * 如果这里提示`Only textures with width/height being multiple of 4 can be compressed...`，一般是因为这里的`Max Size`或者裁剪前的`Max Size`不够大
     * `Compression`：设置合适的压缩格式
+12. 再次在Hierarchy中选中`UncroppedStanding`，点击`Generate Metadata`，就会在这个文件夹下生成一些asset，记录裁剪后的部件在原图中的偏移量
 
 # 角色创建
 
