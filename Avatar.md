@@ -16,12 +16,13 @@ Nova可以在对话框中显示头像。头像和立绘一样由许多部件组�
 9. 在Hierarchy中选中`UncroppedStanding`，在Inspector中将`Output Directory`设为`Assets/Resources/<作品名称>/Faces/<角色名称>`
 10. 点击`Write Cropped Textures`，就会把裁剪后的部件保存到这个文件夹
     * 如果文件夹不存在，会自动创建
-11. 点击`Generate Metadata`，就会在这个文件夹下生成一些asset，记录裁剪后的部件在原图中的偏移量
-12. 在Project中选中所有裁剪后的部件，在Inspector中设置导入格式：（TODO：自动完成这一步）
+11. 在Project中选中所有裁剪后的部件，在Inspector中设置导入格式：（TODO：自动完成这一步）
     * `Texture Type`：`Sprite (2D and UI)`
     * `Sprite Mode`：`Single`
     * `Sprite Mode -> Pixels Per Unit`：保持默认值100
+    * `Max Size`：需要大于部件的尺寸
     * `Compression`：设置合适的压缩格式
+12. 再次在Hierarchy中选中`UncroppedStanding`，点击`Generate Metadata`，就会在这个文件夹下生成一些asset，记录裁剪后的部件在原图中的偏移量
 13. 在Hierarchy中退出prefab，选中`UI/DialogueView/DialoguePanel/Avatar`，在Inspector的`Avatar Configs`中设置角色名称、`Character Controller`和子文件夹名称
 14. 在Hierarchy中选中`Characters/AvatarSpriteMerger`，设置与头像大小有关的参数（详见[关于立绘尺寸的说明](https://github.com/Lunatic-Works/Nova/wiki/Standing-Import)）
 15. 头像部件的组合方式（pose）与立绘是共用的，在`Assets/Nova/Lua/pose.lua`中定义
