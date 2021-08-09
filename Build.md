@@ -3,7 +3,6 @@
 这些步骤不一定每次都要做，但是最好检查一下。
 
 1. 生成Lua绑定的接口：在Unity Editor的上面的菜单中，选择`Lua -> Clear Wrap Files`，然后按提示生成文件。再选择`Lua -> Generate All`，以免漏掉某些文件
-    * 这一步是自动完成的
 2. 把Lua文件复制到`Resources`文件夹：在Unity Editor的上面的菜单中，选择`Lua -> Copy Lua Files to Resources`
     * 这一步是自动完成的
 3. [生成字体](https://github.com/Lunatic-Works/Nova/wiki/Font-Asset)
