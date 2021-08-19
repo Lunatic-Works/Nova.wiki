@@ -34,13 +34,13 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
 
 我们目前使用的Lua绑定库为[tolua#](https://github.com/topameng/tolua)，它使用的Lua语言版本为LuaJIT，与Lua 5.1完全兼容，Lua 5.2的特性只有一部分兼容。
 
-修改Lua文件之后，build游戏之前，需要在Unity Editor的上面的菜单中运行`Lua -> Copy Lua Files to Resources`。
+修改Lua文件之后，build游戏之前，需要在Unity Editor的上面的菜单中运行`Lua -> Copy Lua Files to Resources`，详见[程序打包时的注意事项](https://github.com/Lunatic-Works/Nova/wiki/Build)。
 
 要把C#接口绑定到Lua，需要给class加一个`[ExportCustomType]` attribute，接下来就能给这个class中所有public的field、property和method生成Lua接口。
 
-修改C#接口之后，需要在Unity Editor的上面的菜单中运行`Lua -> Clear Wrap Files`，然后按提示重新生成Lua绑定的接口。
+修改C#接口之后，需要在Unity Editor的上面的菜单中运行`Lua -> Clear Wrap Files`，然后按提示重新生成Lua接口。
 
-在Unity Editor中运行游戏时，修改脚本之后，按R可以重新加载脚本，而不用重新运行游戏。但是由于一些缓存机制，重新加载的脚本可能会出现错误，这时需要在Unity Editor的上面的菜单中运行`Nova -> Clear Save Data`来清空存档。
+在Unity Editor中运行游戏时，修改Lua文件或脚本之后，按R可以重新加载脚本，而不用重新运行游戏。但是由于一些缓存机制，重新加载的脚本可能会出现错误，这时需要在Unity Editor的上面的菜单中运行`Nova -> Clear Save Data`来清空存档。
 
 如果一开始游戏，Unity Editor就闪退，也可以试试清空存档。
 
@@ -56,13 +56,13 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
     * `branches`是一个array，每个元素是一个table，它的key有`dest, text, mode, cond`
     * `dest`是一个字符串，表示目标节点的名称
     * `text`是一个字符串，表示显示在按钮上的文本
-    * `mode`是一个字符串，可以为`normal|jump|show|enable`
-        * `normal`表示普通选项，此时`cond`必须省略
-        * `jump`表示如果`cond`返回true，就会直接跳转到目标节点，否则不显示这个选项，此时`text`必须省略
+    * `mode`是一个字符串，可以为`'normal'|'jump'|'show'|'enable'`
+        * `'normal'`表示普通选项，此时`cond`必须省略
+        * `'jump'`表示如果`cond`返回true，就会直接跳转到目标节点，否则不显示这个选项，此时`text`必须省略
             * 如果省略`cond`，则一定会跳转
             * 如果有多个选项是`jump`，则会按顺序测试每个`cond`，按照第一个返回true的来跳转
-        * `show`表示如果`cond`返回true，这个选项才会显示
-        * `enable`表示如果`cond`返回true，这个选项才能点击
+        * `'show'`表示如果`cond`返回true，这个选项才会显示
+        * `'enable'`表示如果`cond`返回true，这个选项才能点击
     * `cond`是一个函数，没有参数，返回一个boolean
         * 如果`cond`是字符串，就会把它parse成表达式，然后转换成返回这个表达式的函数
         * `cond`必须返回boolean，我们不会进行类型转换，因为Lua会把任何数字和字符串转换为true
@@ -113,7 +113,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
     * `volume`范围为0..1
         * 实际的音量为脚本中的音量与设置中的音量的乘积
     * `pos`是音效的位置，格式为`{x, y, z}`
-        * 音效素材一般不需要做出立体声效果，由引擎实现
+        * 音效素材一般不需要做出“在左边还是在右边”的立体声效果，而是由Unity实现
         * 但是音效一边播放一遍移动的效果可以做到素材里，比如一辆车从左开到右
     * `use_3d`是一个boolean，表示是否启用音源的3D效果，如多普勒效应和双耳相位差
         * 即使不启用3D效果，声音仍然会越近越响
@@ -127,8 +127,9 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
 * 播放音乐 `play(obj, audio_name, volume)`
     * `obj`为`AudioController`
     * `audio_name`是音乐的名称，文件位置由`AudioController.audioFolder`设置
-    * `volume`可省略，默认为0.5
-    * `AudioController`可以设为不循环播放，也可以在`ViewManager.audiosToPause`中设置切换界面时暂停某些`AudioController`，以保证声音和演出动画的同步
+    * `volume`可省略，默认为0.5（与`sound`的默认`volume`不同）
+    * `AudioController`上面的`AudioSource`可以设为不循环播放
+    * 可以在`ViewManager.audiosToPause`中设置切换界面时暂停某些`AudioController`，以保证声音和演出动画的同步
 * 停止音乐 `stop(obj)`
 * 改变音量 `volume(obj, value)`
 * 动画改变音量 `anim:volume(obj, value, duration)`
@@ -144,9 +145,10 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
 * 停止快进模式 `stop_ff()`
 * 设置对话框 `set_box(pos_name, style_name, auto_new_page)`
     * `pos_name`是对话框位置预设的名称，`style_name`是对话框风格预设的名称，在`dialogue_box.lua`中设置
-    * `auto_new_page`是一个boolean，`auto_new_page`为true时，如果对话框的`mode`是`append`，就会执行`new_page
+    * `auto_new_page`是一个boolean，`auto_new_page`为true时，如果对话框的`mode`是`append`，就会执行`new_page()`
     * `pos_name, style_name, auto_new_page`可省略，`pos_name, style_name`的默认值在`dialogue_box.lua`中设置，`auto_new_page`默认为true
     * 要隐藏对话框，可以把对话框的位置移到画面外
+    * 预设的`pos_name`中，`'full'`是全屏对话框，`'hide'`是隐藏对话框
 * 清空对话框 `new_page()`
 * 延迟文字出现 `text_delay(time)`
 * 隐藏对话框一段时间后再出现 `box_hide_show(duration, pos_name, style_name)`
