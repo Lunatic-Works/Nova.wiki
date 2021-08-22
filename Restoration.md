@@ -13,7 +13,7 @@
 ## 存档系统的底层
 
 * 每个有状态的前端组件实现`IRestorable`，它的状态表示成`IRestoreData`
-* 在`CheckpointManager`的`WriteSave()`中，每个`IRestoreData`用`BinaryFormatter`序列化成二进制流，再用`DeflateStream`加密，再写到文件
+* 在`CheckpointManager`的`WriteSave()`中，每个`IRestoreData`用`BinaryFormatter`序列化成二进制流，再用`DeflateStream`压缩，再写到文件
     * 存档的状态一般是很稀疏的，所以需要压缩
     * 目前我们没有存档加密功能
     * TODO：`BinaryFormatter`已经被微软官方deprecate了，下个大版本中我们可能会换成JSON
@@ -25,6 +25,7 @@
 * 为了支持持续动画（详见[演出系统](https://github.com/Lunatic-Works/Nova/wiki/Choreo#存档与读档)），并减小存档大小，restore entry分为两类：
     * Checkpoint完整记录各种前端组件的状态
     * Simple entry不记录这些状态，只记录上一个checkpoint的相距步数和变量hash
+        * 读档时先读取上一个checkpoint，再快进到simple entry的位置
     * 我们避免使用full/raw/real checkpoint之类的说法
 
 ## 存档系统的高层
