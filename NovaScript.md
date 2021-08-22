@@ -60,7 +60,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
         * `'normal'`表示普通选项，此时`cond`必须省略
         * `'jump'`表示如果`cond`返回true，就会直接跳转到目标节点，否则不显示这个选项，此时`text`必须省略
             * 如果省略`cond`，则一定会跳转
-            * 如果有多个选项是`jump`，则会按顺序测试每个`cond`，按照第一个返回true的来跳转
+            * 如果有多个选项是`'jump'`，则会按顺序测试每个`cond`，按照第一个返回true的来跳转
         * `'show'`表示如果`cond`返回true，这个选项才会显示
         * `'enable'`表示如果`cond`返回true，这个选项才能点击
     * `cond`是一个函数，没有参数，返回一个boolean
