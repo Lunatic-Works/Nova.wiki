@@ -20,7 +20,7 @@
 
 ## 存档系统的中层
 
-* 游戏（在后端剧情层面上）的状态由全局变量（`CheckpointManager.globalSave.data['global_variables']`）、局部变量（`GameState.variables`）、节点名称（`GameState.currentNode.name`）和对话序号（`GameState.currentIndex`）唯一确定
+* 游戏（在后端剧情层面上）的状态由全局变量（`CheckpointManager.globalSave.data["global_variables"]`）、局部变量（`GameState.variables`）、节点名称（`GameState.currentNode.name`）和对话序号（`GameState.currentIndex`）唯一确定
 * 每条对话都有一个restore entry，记录在`CheckpointManager.globalSave.savedNodes`中
 * 为了支持持续动画（详见[演出系统](https://github.com/Lunatic-Works/Nova/wiki/Choreo#存档与读档)），并减小存档大小，restore entry分为两类：
     * Checkpoint完整记录各种前端组件的状态
