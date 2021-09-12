@@ -16,7 +16,7 @@ Nova的脚本格式称为NovaScript，主要由文本和Lua代码块组成。文
 
 文本中可以使用TextMeshPro提供的rich text XML标记。
 
-两条对话之间由一个空行分隔。一条对话的文本可以有许多行。如果文本中需要空行，可以写一个空的XML标记`<p/>`。
+两条对话之间由一个空行分隔。一条对话的文本可以有许多行。如果文本中需要空行，可以写一个空的XML标记`<b></b>`。
 
 一条对话的延迟代码块和文本之间不应该有空行。（如果有空行，就会变成两条对话，点一下鼠标执行代码，再点一下鼠标播放文本。）
 
@@ -151,6 +151,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
     * 预设的`pos_name`中，`'full'`是全屏对话框，`'hide'`是隐藏对话框
 * 清空对话框 `new_page()`
 * 延迟文字出现 `text_delay(time)`
+* 设置文字动画时间 `text_duration(time)`
 * 隐藏对话框一段时间后再出现 `box_hide_show(duration, pos_name, style_name)`
     * `duration, pos_name, style_name`可省略，默认`duration`为1
     * 如果使用自动语音，建议对语音设置相应的延时

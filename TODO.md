@@ -53,7 +53,6 @@
 * 打包之后支持增量更新
 * 图片和音乐的metadata需要`id`吗
 * 给不在namespace Nova下的class生成Lua wrap files
-* 在升级到Unity 2020之后，支持SerializableDictionary
 
 # 已知的bug
 
@@ -67,6 +66,5 @@
 # 下个大版本中已经实现的功能
 
 * 迁移到URP
-* 改进脚本parser，支持代码块中的空行
 * 每条对话可以有三个代码块，第一个在checkpoint之前，第二个在checkpoint之后，第三个在对话之后
     * 比如在两段持续动画之间，第一个代码块终止之前的动画，得到一个确定的状态记录到checkpoint，第二个生成新的动画
