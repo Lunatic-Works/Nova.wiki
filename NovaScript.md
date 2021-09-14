@@ -22,8 +22,6 @@ Nova的脚本格式称为NovaScript，主要由文本和Lua代码块组成。文
 
 节点开头的提前代码块和第一条对话之间，以及最后一条对话与结尾的提前代码块之间，也不应该有空行。
 
-（TODO：由于目前的parser是基于正则表达式的，所以代码块里面不能有空行，文本里面不能出现`<|`和`|>`。如果代码块中需要空行，可以写一行空的注释`--`。下一个大版本中我们已经写了一个更好的parser。）
-
 建议在一个代码块中按以下顺序写代码：角色、背景、前景、时间轴、音乐、音效、对话框、语音、其他系统设置。
 
 `Tools/Scenarios/lint.py`可以用于检查脚本的一些常见问题。
@@ -143,6 +141,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
 
 * 停止自动和快进模式 `stop_auto_ff()`
 * 停止快进模式 `stop_ff()`
+* 跳到下一条对话 `force_step()`
 * 设置对话框 `set_box(pos_name, style_name, auto_new_page)`
     * `pos_name`是对话框位置预设的名称，`style_name`是对话框风格预设的名称，在`dialogue_box.lua`中设置
     * `auto_new_page`是一个boolean，`auto_new_page`为true时，如果对话框的`mode`是`append`，就会执行`new_page()`

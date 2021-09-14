@@ -52,7 +52,8 @@
 * 预加载视频
 * 打包之后支持增量更新
 * 图片和音乐的metadata需要`id`吗
-* 给不在namespace Nova下的class生成Lua wrap files
+* 配置asmdef
+    * 支持给不在namespace Nova下的class生成Lua wrap files
 
 # 已知的bug
 
