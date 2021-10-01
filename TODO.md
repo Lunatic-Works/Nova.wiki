@@ -54,6 +54,8 @@
 * 图片和音乐的metadata需要`id`吗
 * 配置asmdef
     * 支持给不在namespace Nova下的class生成Lua wrap files
+* 绿色安装模式，把存档和设置保存在安装文件夹下
+* 用快捷键切换语言
 
 # 已知的bug
 
