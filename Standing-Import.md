@@ -27,6 +27,7 @@
     * `Texture Type`：`Sprite (2D and UI)`
     * `Sprite Mode`：`Single`
     * `Sprite Mode -> Pixels Per Unit`：保持默认值100
+    * `Advanced -> Alpha Is Transparency`：`true`（选中时Unity会自动做alpha bleeding）
     * `Max Size`：需要大于部件的尺寸
         * 如果这里提示`Only textures with width/height being multiple of 4 can be compressed...`，一般是因为这里的`Max Size`或者裁剪前的`Max Size`不够大
     * `Compression`：设置合适的压缩格式
