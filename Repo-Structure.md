@@ -33,7 +33,7 @@
         * `Exceptions/`
         * `Generate/`：生成的代码
         * `Scripts/`：前端部分的代码
-        * `ThirdParty/`：第三方包
+        * `ThirdParty/`：第三方依赖
     * `UI/`
 * `Assets/Resources/`：
     * `Lua/`：tolua#生成的文件

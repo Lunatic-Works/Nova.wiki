@@ -21,5 +21,6 @@
 * [Nova框架的程序架构](https://github.com/Lunatic-Works/Nova/wiki/Framework-Architecture)
 * [演出系统](https://github.com/Lunatic-Works/Nova/wiki/Choreo)
 * [存档系统](https://github.com/Lunatic-Works/Nova/wiki/Restoration)
+* [关于shader的说明](https://github.com/Lunatic-Works/Nova/wiki/Shader)
 * [翻译系统](https://github.com/Lunatic-Works/Nova/wiki/I18n)
 * [TODO List](https://github.com/Lunatic-Works/Nova/wiki/TODO)

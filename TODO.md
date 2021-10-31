@@ -63,7 +63,6 @@
 * 自动模式等待时间应该用剩余时间，而不是总时间
 * 防止快捷键与更大的快捷键（如A与Shift+A）冲突
 * Unity升级到2020之后，在Project中取消选中`MusicEntry`时，`MusicEntryEditor.OnDisable()`里的`DestroyImmediate()`会导致空指针
-* 文本动画时间应该用当前页的文字数量计算
 * 翻页之后应该有文本动画
 
 # 下个大版本中已经实现的功能

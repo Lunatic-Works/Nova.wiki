@@ -11,4 +11,4 @@
 
 把Build Settings的`Compression Method`设为LZ4HC可以减小打包后的体积，但是可能会影响Steam等平台的增量更新功能。（TODO：我们需要更好的打包方式）
 
-打包之前自动完成的事情在`Assets/Nova/Editor/NovaBuildHooks.cs`中定义。
+打包之前自动完成的操作在`Assets/Nova/Editor/NovaBuildHooks.cs`中定义。
