@@ -1,13 +1,13 @@
 # 关于shader的说明
 
-Nova的转场（`trans`、`trans2`）和特效（`vfx`）是通过动态创建带有相应shader的material，添加到sprite或者camera上来实现的。
+Nova的转场（`trans`、`trans2`）和特效（`vfx`）是通过动态创建带有相应shader的material，添加到sprite或者摄像机上来实现的。
 
 ## Shader的特殊property
 
 * `_MainTex`：要显示的图像本身
     * 对于第一类转场（`trans`），`_MainTex`是转场后的图像
 * `_SubTex`：用于第一类转场，转场前的图像
-    * 把第一类转场应用到camera时，先把转场前camera拍下的图像截图，设为`_SubTex`，再把场景设置成转场后的状态，`_MainTex`就是此时camera拍下的图像
+    * 把第一类转场应用到摄像机时，先把转场前摄像机拍下的图像截图，设为`_SubTex`，再把场景设置成转场后的状态，`_MainTex`就是此时摄像机拍下的图像
 * `_SubColor`：用于第一类转场，转场前的颜色（转场后的颜色由`frag`中的`i.color`输入）
 * `_T`：控制特效的显示程度，0为完全不显示，1为完全显示
     * 对于第一类转场，`_T`从1变到0，`_T = 1`时显示`_SubTex`，`_T = 0`时显示`_MainTex`
@@ -26,7 +26,7 @@ Shader variant有如下几种：
 * Default：用于sprite，普通的shader，与背景按照alpha混合
 * Multiply：用于sprite，使背景变暗
 * Screen：用于sprite，使背景变亮
-* PP：用于camera的post processing stack，没有需要混合的背景，会根据窗口缩放调整模糊半径等参数
+* PP：用于摄像机的post processing stack，没有需要混合的背景，会根据窗口缩放调整模糊半径等参数
 
 如果shader proto的第一行是`VARIANTS: 某些variant，用英文逗号分隔`（比如`ShowSecondTexture.shaderproto`），则只会生成那些variant，否则默认生成所有variant。
 
