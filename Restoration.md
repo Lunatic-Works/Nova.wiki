@@ -13,7 +13,7 @@
 ## 存档系统的底层
 
 * 每个有状态的前端组件实现`IRestorable`，它的状态表示成`IRestoreData`
-* 在`CheckpointManager`的`WriteSave()`中，每个`IRestoreData`用`BinaryFormatter`序列化成二进制流，再用`DeflateStream`压缩，再写到文件
+* 在`CheckpointManager`的`WriteSave`中，每个`IRestoreData`用`BinaryFormatter`序列化成二进制流，再用`DeflateStream`压缩，再写到文件
     * 存档的状态一般是很稀疏的，所以需要压缩
     * 目前我们没有存档加密功能
     * TODO：`BinaryFormatter`已经被微软官方deprecate了，下个大版本中我们可能会换成JSON

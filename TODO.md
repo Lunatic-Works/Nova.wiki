@@ -47,7 +47,7 @@
 * 跳转到上一章/下一章/上个选项/下个选项
 * Live2D
 * Texture streaming
-* 实现`advancedDialogueHelper.Override()`
+* 实现`advancedDialogueHelper.Override`
 * 预加载选项图片
 * 预加载视频
 * 打包之后支持增量更新
@@ -62,8 +62,9 @@
 * 读档时应该停止语音
 * 自动模式等待时间应该用剩余时间，而不是总时间
 * 防止快捷键与更大的快捷键（如A与Shift+A）冲突
-* Unity升级到2020之后，在Project中取消选中`MusicEntry`时，`MusicEntryEditor.OnDisable()`里的`DestroyImmediate()`会导致空指针
+* Unity升级到2020之后，在Project中取消选中`MusicEntry`时，`MusicEntryEditor.OnDisable`里的`DestroyImmediate`会导致空指针
 * 翻页之后应该有文本动画
+* 对话框上面出现警告框时应该禁用快捷键
 
 # 下个大版本中已经实现的功能
 

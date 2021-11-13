@@ -65,21 +65,22 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
         * 如果`cond`是字符串，就会把它parse成表达式，然后转换成返回这个表达式的函数
         * `cond`必须返回boolean，我们不会进行类型转换，因为Lua会把任何数字和字符串转换为true
     * 具体的例子可以参考`Assets/Resources/Colorless/Scenarios/test_branch.txt`
-* 设置剧情入口 `is_start(name)`
-    * `name`是一个字符串，表示程序内部使用的入口名称，目前没什么用
-* 设置一开始就解锁的剧情入口 `is_unlocked_start(name)`
-* 设置默认剧情入口 `is_default_start(name)`
-    * 一个游戏中有且只有一个默认剧情入口，它算是一开始就解锁的
-    * 在标题界面点击“开始游戏”时，如果只有一个剧情入口已经解锁，就会跳过章节选择界面，直接进入游戏
+* 设置开始位置 `is_start(name)`
+    * `name`是一个字符串，表示程序内部使用的开始位置名称，目前没什么用
+* 设置一开始就解锁的开始位置 `is_unlocked_start(name)`
+* 设置默认开始位置 `is_default_start(name)`
+    * 一个游戏中有且只有一个默认开始位置，它是一开始就解锁的
+    * 在标题界面点击“开始游戏”时，如果只有一个开始位置已经解锁，就会跳过章节选择界面，直接进入游戏
 * 设置结局 `is_end(name)`
     * `name`是一个字符串，表示程序内部使用的结局名称，目前没什么用
 * 每个节点开头的提前代码块必须有`label`，可以有`is_start`等；结尾的提前代码块必须有`jump_to, branch, is_end`之一
+* 具体的例子可以参考`Assets/Resources/Colorless/Scenarios/tut01.txt`
 
 ## 图像 graphics.lua
 
 * 显示图像 `show(obj, image_name, coord, color, fade)`
     * `obj`可以为`CharacterController`（如`ergong`）或`SpriteController`（如`bg`）
-        * 控制器绑定到Lua的名称在Unity Editor中由`Controller.luaGlobalName`设置
+        * Controller绑定到Lua的名称在Unity Editor中由`*Controller.luaGlobalName`设置
     * `image_name`是一个字符串
         * 如果`obj`是`CharacterController`，`image_name`就是所显示的pose的名称
             * 一个pose包括多个立绘部件，在`pose.lua`中设置
@@ -89,7 +90,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
     * `coord`是图像的坐标，格式为`{x, y, scale, z, angle}`，元素均为数值
         * 坐标系：画面中心的`x, y, z`为0，向右`x`增大，向上`y`增大，向里`z`增大
         * `angle`的正值为逆时针，范围为-180..180
-        * `scale, z, angle`可省略，默认为这个Controller之前的值
+        * `scale, z, angle`可省略，默认为这个controller之前的值
         * `scale`和`angle`可以改为三个数值的table，表示`x, y, z`分量
         * 为了方便只有2D的演出，我们没有把`z`和`x, y`放在一起
     * `color`是与图像相乘的颜色，是一个table，包括1..4个数值，范围为0..1
@@ -97,12 +98,13 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
         * 2个数值：`r, g, b`均为第一个值，`a`为第二个值
         * 3个数值：`r, g, b`为这三个数值，`a`为1
         * 4个数值：`r, g, b, a`为这四个数值
-    * `fade`是一个boolean，fade为true时，如果这个Controller上有自动淡入淡出的脚本，就会进行淡入淡出
-    * `coord, color, fade`可省略，默认`coord, color`为这个Controller之前的值，`fade`为true
+    * `fade`是一个boolean，fade为true时，如果这个controller上有自动淡入淡出的脚本，就会进行淡入淡出
+    * `coord, color, fade`可省略，默认`coord, color`为这个controller之前的值，`fade`为true
     * 可以在`animation_presets.lua`中定义一些常用的`coord`和`color`
     * 可以先在Unity Editor中移动各种东西来尝试构图，再把数值写到脚本里
 * 隐藏图像 `hide(obj, fade)`
 * 设置渲染顺序 `set_render_queue(obj, to)`
+* 具体的例子可以参考`Assets/Resources/Colorless/Scenarios/tut02.txt`
 
 ## 声音 audio.lua
 
@@ -136,6 +138,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
     * `volume, duration`可省略，默认`volume`为0.5，`duration`为1
 * 动画淡出音乐 `anim:fade_out(obj, duration)`
     * `duration`可省略，默认为1
+* 具体的例子可以参考`Assets/Resources/Colorless/Scenarios/tut03.txt`
 
 ## 对话框 dialogue_box.lua
 
@@ -149,11 +152,12 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
     * 要隐藏对话框，可以把对话框的位置移到画面外
     * 预设的`pos_name`中，`'full'`是全屏对话框，`'hide'`是隐藏对话框
 * 清空对话框 `new_page()`
-* 延迟文字出现 `text_delay(time)`
-* 设置文字动画时间 `text_duration(time)`
+* 延迟文本出现 `text_delay(time)`
+* 设置文本动画时间 `text_duration(time)`
 * 隐藏对话框一段时间后再出现 `box_hide_show(duration, pos_name, style_name)`
     * `duration, pos_name, style_name`可省略，默认`duration`为1
     * 如果使用自动语音，建议对语音设置相应的延时
+* 具体的例子可以参考`Assets/Resources/Colorless/Scenarios/tut04.txt`
 
 ## 动画系统的说明
 
@@ -278,6 +282,7 @@ TODO
 
 * 显示警告 `alert(text)`
 * 显示通知 `notify(text)`
+* 具体的例子可以参考`Assets/Resources/Colorless/Scenarios/tut04.txt`
 
 ## 自动语音 auto_voice.lua
 
