@@ -1,6 +1,6 @@
 # 游戏命名时的注意事项
 
-如果你要把制作组Lunatic Works和示例作品Colorless的名字改成自己的名字，以下是需要修改的地方：（.meta文件的名字要跟着修改）
+如果你要把制作组Lunatic Works和示例作品Colorless的名字改成自己的名字，以下是需要修改的地方：（`.meta`文件的名字要跟着修改）
 
 1. 把`Assets/Resources/Colorless/`文件夹改成自己游戏的名字
     * 这是在程序中使用的名字，建议只用英文字母，不要有空格

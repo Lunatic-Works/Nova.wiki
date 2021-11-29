@@ -3,12 +3,15 @@
 目前我们对Nova的开发以自用为主，所以有的功能还不全，欢迎各位小伙伴贡献代码
 
 * 重构一些代码，消除循环依赖
-* 重新设计存档格式以支持存档升级，也许JSON会比较方便
 * 存档中的log不用存储剧本内容，只要存储剧本位置
+* 存档不用`variableHash`而用`nodeHistory`作为key，用来给流程图做准备
+* 实现`advancedDialogueHelper.Override`
 * 重构`DialogueBoxController`
     * 对话框应该是像图片和音乐一样的前端组件
     * 对话框可以不止一个
     * 即使没有对话框，也可以进行推进剧情，快进等操作
+* 给对话框加一个`CanvasGroup`，使得文字和背景可以一起变透明
+* 用脚本隐藏/显示对话框或改变对话框位置时，默认有淡入淡出
 * 重构`SaveViewController`，把后端功能放到`BookmarkSaveBehaviour`
 * 重构`LogController`，把后端功能拿出来
 * 选过的分支选项变色
@@ -38,7 +41,6 @@
     * 否则对于galgame来说可能是致命的
 * 画面左侧上下滑动调节亮度，右侧上下滑动调节音量
 * 重构`RectTransformAnimationProperty`和`OpacityAnimationProperty`，使其初始值的行为与其他AnimationProperty一致
-* 用脚本隐藏/显示对话框或改变对话框位置时，有淡入淡出
 * Restore时不一定restore所有AnimationProperty，可以让一些持续动画继续播放
 * 局域网内同步存档
 * 编辑存档的描述
@@ -47,7 +49,6 @@
 * 跳转到上一章/下一章/上个选项/下个选项
 * Live2D
 * Texture streaming
-* 实现`advancedDialogueHelper.Override`
 * 预加载选项图片
 * 预加载视频
 * 打包之后支持增量更新
@@ -59,9 +60,9 @@
 
 # 已知的bug
 
+* 防止快捷键与更大的快捷键（如A与Shift+A）冲突
 * 读档时应该停止语音
 * 自动模式等待时间应该用剩余时间，而不是总时间
-* 防止快捷键与更大的快捷键（如A与Shift+A）冲突
 * Unity升级到2020之后，在Project中取消选中`MusicEntry`时，`MusicEntryEditor.OnDisable`里的`DestroyImmediate`会导致空指针
 * 翻页之后应该有文本动画
 * 对话框上面出现警告框时应该禁用快捷键

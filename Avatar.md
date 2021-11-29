@@ -28,4 +28,5 @@ Nova可以在对话框中显示头像。头像和立绘一样由许多部件组�
 15. 头像部件的组合方式（pose）与立绘是共用的，在`Assets/Nova/Lua/pose.lua`中定义
 16. 在脚本中加入显示头像的代码，如`avatar_show('normal')`
     * 比如这条对话的角色名称是“王二宫”，就会从`Avatar Configs`中得到“王二宫”对应的`Character Controller`的`Lua Global Name`是`ergong`，然后从`pose.lua`中得到`ergong`的`normal`这个pose
-    * 如果下一条对话的角色名称不同，头像会自动改变
+    * 如果下一条对话的角色名称不同，头像会自动改变为那个角色当前设置的头像（如果那个角色当前没有头像，就是自动消失）
+    * 如果下一条对话没有角色名称不同，头像会自动消失
