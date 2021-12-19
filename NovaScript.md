@@ -64,7 +64,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
     * `cond`是一个函数，没有参数，返回一个boolean
         * 如果`cond`是字符串，就会把它parse成表达式，然后转换成返回这个表达式的函数
         * `cond`必须返回boolean，我们不会进行类型转换，因为Lua会把任何数字和字符串转换为true
-    * 具体的例子可以参考`Assets/Resources/Colorless/Scenarios/test_branch.txt`
+    * 具体的例子可以参考`Assets/Resources/Scenarios/test_branch.txt`
 * 设置开始位置 `is_start(name)`
     * `name`是一个字符串，表示程序内部使用的开始位置名称，目前没什么用
 * 设置一开始就解锁的开始位置 `is_unlocked_start(name)`
@@ -74,7 +74,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
 * 设置结局 `is_end(name)`
     * `name`是一个字符串，表示程序内部使用的结局名称，目前没什么用
 * 每个节点开头的提前代码块必须有`label`，可以有`is_start`等；结尾的提前代码块必须有`jump_to, branch, is_end`之一
-* 具体的例子可以参考`Assets/Resources/Colorless/Scenarios/tut01.txt`
+* 具体的例子可以参考`Assets/Resources/Scenarios/tut01.txt`
 
 ## 图像 graphics.lua
 
@@ -104,7 +104,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
     * 可以先在Unity Editor中移动各种东西来尝试构图，再把数值写到脚本里
 * 隐藏图像 `hide(obj, fade)`
 * 设置渲染顺序 `set_render_queue(obj, to)`
-* 具体的例子可以参考`Assets/Resources/Colorless/Scenarios/tut02.txt`
+* 具体的例子可以参考`Assets/Resources/Scenarios/tut02.txt`
 
 ## 声音 audio.lua
 
@@ -138,7 +138,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
     * `volume, duration`可省略，默认`volume`为0.5，`duration`为1
 * 动画淡出音乐 `anim:fade_out(obj, duration)`
     * `duration`可省略，默认为1
-* 具体的例子可以参考`Assets/Resources/Colorless/Scenarios/tut03.txt`
+* 具体的例子可以参考`Assets/Resources/Scenarios/tut03.txt`
 
 ## 对话框 dialogue_box.lua
 
@@ -157,7 +157,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
 * 隐藏对话框一段时间后再出现 `box_hide_show(duration, pos_name, style_name)`
     * `duration, pos_name, style_name`可省略，默认`duration`为1
     * 如果使用自动语音，建议对语音设置相应的延时
-* 具体的例子可以参考`Assets/Resources/Colorless/Scenarios/tut04.txt`
+* 具体的例子可以参考`Assets/Resources/Scenarios/tut04.txt`
 
 ## 动画系统的说明
 
@@ -249,7 +249,7 @@ TODO
     * `start_target_t`为`{start_t, target_t}`
         * 如果`target_t`为0，动画结束后会自动取消特效
     * `times, properties`可省略，默认`times`为`{1, {1, 1}}`
-* 具体的例子可以参考`Assets/Resources/Colorless/Scenarios/test_transition.txt`
+* 具体的例子可以参考`Assets/Resources/Scenarios/test_transition.txt`
 
 ## 时间轴 timeline.lua
 
@@ -276,19 +276,19 @@ TODO
 
 TODO
 
-* 具体的例子可以参考`Assets/Resources/Colorless/Scenarios/test_global_variable.txt`
+* 具体的例子可以参考`Assets/Resources/Scenarios/test_global_variable.txt`
 
 ## 警告与通知 alert.lua
 
 * 显示警告 `alert(text)`
 * 显示通知 `notify(text)`
-* 具体的例子可以参考`Assets/Resources/Colorless/Scenarios/tut04.txt`
+* 具体的例子可以参考`Assets/Resources/Scenarios/tut04.txt`
 
 ## 自动语音 auto_voice.lua
 
 TODO
 
-* 具体的例子可以参考`Assets/Resources/Colorless/Scenarios/ch1.txt .. ch4.txt`
+* 具体的例子可以参考`Assets/Resources/Scenarios/ch1.txt .. ch4.txt`
 
 ## 头像 avatar.lua
 
