@@ -23,4 +23,5 @@
 * [存档系统](https://github.com/Lunatic-Works/Nova/wiki/Restoration)
 * [关于shader的说明](https://github.com/Lunatic-Works/Nova/wiki/Shader)
 * [翻译系统](https://github.com/Lunatic-Works/Nova/wiki/I18n)
+* [在Nova中插入小游戏](https://github.com/Lunatic-Works/Nova/wiki/Mini-Game)
 * [TODO List](https://github.com/Lunatic-Works/Nova/wiki/TODO)
