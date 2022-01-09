@@ -153,7 +153,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
     * 预设的`pos_name`中，`'full'`是全屏对话框，`'hide'`是隐藏对话框
 * 清空对话框 `new_page()`
 * 延迟文本出现 `text_delay(time)`
-* 设置文本动画时间 `text_duration(time)`
+* 设置文本动画时长 `text_duration(time)`
 * 隐藏对话框一段时间后再出现 `box_hide_show(duration, pos_name, style_name)`
     * `duration, pos_name, style_name`可省略，默认`duration`为1
     * 如果使用自动语音，建议对语音设置相应的延时
@@ -170,6 +170,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
 * `anim:_and()`可以让下一段动画与上一段动画同时开始
 * `anim:stop()`可以停止一组动画
 * 持续动画开始时要调用`anim_persist_begin()`，结束时要调用`anim_persist_end()`，以处理动画系统和存档系统的一些状态
+    * TODO：等我们的preload系统能更好地parse Lua的时候，就不用手动写`anim_persist_begin`和`anim_persist_end`了
 * 可以把一些常用的动画写成函数放在`animation_presets.lua`里
 * 详见[演出系统](https://github.com/Lunatic-Works/Nova/wiki/Choreo)
 
@@ -203,13 +204,14 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
     * `easing`为`{start_slope, target_slope}`，表示开始和结束时的速度
         * 0表示开始时从静止加速/结束时减速到静止，1表示匀速运动，可以小于0或大于1
         * 如果两者相同，可以只写一个数
-        * 如果需要更复杂的动画曲线，可以写`{func_name, args...}`，并在`easing_func_name_map`中绑定对应的`EasingFunction`，`EasingFunction`在`AnimationEntry.cs`中定义
+        * 如果需要更复杂的动画曲线，可以写`{func_name, args...}`，并在`animation.lua`中的`easing_func_name_map`里绑定`func_name`对应的`EasingFunction`，`EasingFunction`在`AnimationEntry.cs`中定义
     * `duration, easing`可省略，默认`duration`为1，`easing`为`{0, 0}`
 * 改变颜色 `tint(obj, color)`
 * 动画改变颜色 `anim:tint(obj, color, duration, easing)`
 * 改变环境颜色 `env_tint(obj, color)`
     * `tint`一般用于短期改变颜色，`env_tint`一般用于黄昏、夜晚等效果，实际的颜色为`tint`与`env_tint`的乘积
 * 动画改变环境颜色 `anim:env_tint(obj, color, duration, easing)`
+* 具体的例子可以参考`Assets/Resources/Scenarios/tut05.txt`
 
 ## 动画低层接口 animation.lua
 
@@ -239,7 +241,7 @@ TODO
     * 改变背景一般不会直接用`show`，总是用转场；但是改变立绘时默认有一个渐变，一般不需要转场
 * 第二类转场 `anim:trans2(obj, image_name, shader_layer, times, properties, times2, properties2, color2)`
     * 两类转场的区别：
-        * 第一类转场同时显示两张图片；第二类转场一次只显示一张图片，先把第一张图片隐藏，再让第二张图片出现
+        * 第一类转场同时显示转场前后的两张图片；第二类转场一次只显示一张图片，先让前一张图片消失，再让后一张图片出现
         * 第二类转场前半段和后半段的`times`和`properties`可以分别设置
 * 特效 `vfx(obj, shader_layer, t, properties)`
     * `shader_name`为`nil`或空字符串表示取消特效
@@ -249,12 +251,12 @@ TODO
     * `start_target_t`为`{start_t, target_t}`
         * 如果`target_t`为0，动画结束后会自动取消特效
     * `times, properties`可省略，默认`times`为`{1, {1, 1}}`
-* 具体的例子可以参考`Assets/Resources/Scenarios/test_transition.txt`
+* 具体的例子可以参考`Assets/Resources/Scenarios/tut06.txt`
 
 ## 时间轴 timeline.lua
 
 * 显示时间轴prefab `timeline(timelime_name, time)`
-    * `time`为时间轴所处的时间，以秒为单位
+    * `time`为时间轴所处的时刻，以秒为单位
     * `time`可省略，默认为0
     * 如果prefab中没有`playableDirector`，则`time`必须省略
     * 如果prefab中有`CameraController`，main camera会切换到那个摄像机
@@ -270,12 +272,15 @@ TODO
 * 动画播放时间轴 `anim:video_play(duration)`
     * 开始播放视频，然后进行长为`duration`的延时
     * `duration`可省略，默认为视频的长度
-    * 从显示视频到开始播放视频之间可能会有卡顿（TODO：预加载）
+    * 从显示视频到开始播放视频之间可能会有卡顿（TODO：我们要考虑一下怎么预加载）
+* 具体的例子可以参考`Assets/Resources/Scenarios/test_video.txt`
 
 ## 变量 variables.lua
 
-TODO
-
+* 在Lua脚本中，`v_`开头的全局变量为Nova的变量，会保存在存档里
+* `gv_`开头的全局变量为Nova的全局变量，会保存在全局存档里，不会在读档或回跳时重置
+* 变量的类型可以是boolean、number或string
+* 把变量设为`nil`就是删除这个变量
 * 具体的例子可以参考`Assets/Resources/Scenarios/test_global_variable.txt`
 
 ## 警告与通知 alert.lua
@@ -293,3 +298,5 @@ TODO
 ## 头像 avatar.lua
 
 TODO
+
+* 具体的例子可以参考`Assets/Resources/Scenarios/test_avatar.txt`
