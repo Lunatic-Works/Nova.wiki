@@ -59,6 +59,7 @@
     * 支持给不在namespace Nova下的class生成Lua wrap files
 * 绿色安装模式，把存档和设置保存在安装文件夹下
 * 用快捷键切换语言
+* 创建`UncroppedStanding`时，如果已经存在，则更新
 
 # 已知的bug
 
