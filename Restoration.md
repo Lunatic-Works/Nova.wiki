@@ -1,42 +1,48 @@
 # 存档系统
 
-（TODO：下个大版本中存档系统可能会大改）
+这篇文档对应的是`master` branch上的旧版的存档系统。我们已经发现了它的设计有一些问题，你可以换成`new_checkpoint` branch上的新版。新版的文档在[这里](https://github.com/Lunatic-Works/Nova/wiki/Restoration-New)。
 
 ## 设计目标
 
 * 保存和读取各种前端组件（图片、BGM等）的状态
-* 支持在对话中设置变量，用变量控制剧情分支，在读档时恢复变量
-* 支持随时跳转到任何一条对话，并且性能足够快（特别是文本回顾界面中的对话，以及一些重要的对话，比如每一章的开头和选项）
+* 在对话中设置变量，用变量控制剧情分支，在读档时恢复变量
+* 在小游戏中设置变量，此时变量取决于用户输入
+* 在章节选择界面和文本回顾界面中跳转到一条已经到达过的对话
+* 读档时恢复文本回顾界面的内容（这个版本的存档系统会有bug，新版已经修了）
+* 在文本回顾界面中回跳时，恢复更早的文本
 * 占用的硬盘空间足够小
 * 读写文件的速度足够快
 
-## 存档系统的底层
+## 序列化
 
 * 每个有状态的前端组件实现`IRestorable`，它的状态表示成`IRestoreData`
 * 在`CheckpointManager.WriteSave`中，每个`IRestoreData`用`BinaryFormatter`序列化成二进制流，再用`DeflateStream`压缩，再写到文件
     * 存档的状态一般是很稀疏的，所以需要压缩
-    * 目前我们没有存档加密功能
-    * TODO：`BinaryFormatter`已经被微软官方deprecate了，以后我们可能会换成JSON
+    * 我们没有提供存档加密功能，因为代码是开源的，如果需要加密请自行解决
+    * TODO：`BinaryFormatter`已经被微软官方deprecate了，以后我们可能会换成JSON或者其他格式
 
-## 存档系统的中层
+## 保存游戏状态
 
-* 游戏（在后端剧情层面上）的状态由全局变量（`CheckpointManager.globalSave.data["global_variables"]`）、局部变量（`GameState.variables`）、节点名称（`GameState.currentNode.name`）和对话序号（`GameState.currentIndex`）唯一确定
-    * 游戏的状态与分支选项无关，如果两个选项从同一个节点跳转到同一个节点，它们不会造成不同的状态
-* 每条对话都有一个restore entry，保存这条对话的代码块运行*之前*所有前端组件的状态，记录在`CheckpointManager.globalSave.savedNodes`中
+* 需要存档的状态（checkpoint）由全局变量（`CheckpointManager.globalSave.data["global_variables"]`）、（局部）变量（`GameState.variables`）、节点名称（`GameState.currentNode.name`）和对话序号（`GameState.currentIndex`）唯一确定
+    * Checkpoint与分支选项无关，如果两个选项从同一个旧节点跳转到同一个新节点，它们不会造成不同的状态
+* 每条对话都有一个`GameStateRestoreEntry`，保存这条对话的（default stage的）代码块运行*之前*所有前端组件的状态，记录在`CheckpointManager.globalSave.savedNodes`中
     * 读档时，先恢复目标对话的状态，再运行目标对话的代码块
-* 为了支持持续动画（详见[演出系统](https://github.com/Lunatic-Works/Nova/wiki/Choreo#存档与读档)），并减小存档大小，restore entry分为两类：
-    * Checkpoint完整记录各种前端组件的状态
-    * Simple entry不记录这些状态，只记录上一个checkpoint的相距步数和变量hash
-        * 读档时先读取上一个checkpoint，再快进到simple entry的位置
+* 为了支持持续动画（详见[演出系统](https://github.com/Lunatic-Works/Nova/wiki/Choreo#存档与读档)），并减少存档占用的空间，`GameStateRestoreEntry`分为两类：
+    * `GameStateCheckpoint`完整记录所有前端组件的状态
+    * `GameStateSimpleEntry`不记录这些状态，只记录上一个`GameStateCheckpoint`的相距步数
+        * 读档时先读取上一个`GameStateCheckpoint`，再快进到`GameStateSimpleEntry`的位置
     * 我们避免使用full/raw/real checkpoint之类的说法
+* 快进时，如果之前到达过一条对话，无论现在的变量如何，这条对话都视为已读
+    * `CheckpointManager`有方法`GetReachedForAnyVariables(string nodeName, int dialogueIndex)`
 
-## 存档系统的高层
+## 书签
 
-* 存档/读档界面中的每个存档称为`Bookmark`，记录一条对话的变量hash、节点名称和对话序号，提供这些信息就能跳转到那条对话
-* 自动存档/快速存档与手动存档的格式是一样的
+* 存档/读档界面中的每个存档称为书签（`Bookmark`），记录一条对话的变量hash、节点名称和对话序号
+    * 读档时，提供这些信息就能恢复checkpoint
+* 自动存档、快速存档与手动存档的格式是一样的
 
 ## 文本回顾界面
 
-* Log界面中的每条对话（log entry）记录那条对话的变量hash、节点名称和对话序号，提供这些信息就能跳转到那条对话
-* 为了在读档时恢复log，每个checkpoint中保存上一个checkpoint到它之前的所有log entry的状态
-    * TODO：理论上log界面不需要状态，我们也不需要把剧本的内容保存到存档里，可以直接通过`FlowChartTree`来恢复log
+* Log界面中的每个`InitParams`记录一条对话的变量hash、节点名称和对话序号
+    * 回跳时，提供这些信息就能跳转到那条对话
+* 为了在读档时恢复log，每个checkpoint中保存上一个checkpoint到它*之前*的所有`InitParams`
