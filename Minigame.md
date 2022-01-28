@@ -19,6 +19,7 @@
 ## 在小游戏与Nova本体之间传递变量
 
 1. 在`ExampleMinigameController`中，用`variables.Get`和`variables.Set`读写变量，`checkpointHelper.GetGlobalVariable`和`checkpointHelper.SetGlobalVariable`读写全局变量
+    * 在Lua中读写Nova的变量/全局变量时，变量名称之前要加`v_`/`gv_`，而在C#中不用加
 2. 在小游戏前/后，在Lua中调用`__Nova.coroutineHelper:StartInterrupt()`/`StopInterrupt()`，就会让`gameState`把小游戏的结果记录在`nodeHistory`中
     * 调用`StopInterrupt`之后，不能再在同一条对话中根据小游戏结果来修改变量。建议把所有结果的结算放到小游戏的controller中
 
