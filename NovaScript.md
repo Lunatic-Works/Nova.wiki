@@ -46,7 +46,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
 
 * 设置节点名称 `label(name, display_name)`
     * `name`是一个字符串，表示程序内部使用的节点名称，设置跳转时用的是这个名称
-    * `display_name`是一个字符串，表示显示给观众看的节点名称
+    * `display_name`是一个字符串，表示显示给玩家看的节点名称
     * `display_name`可省略，如果这个文件中还没有定义过`display_name`，则默认与`name`相同，否则默认为上一个`display_name`
 * 设置跳转 `jump_to(dest)`
     * `dest`是一个字符串，表示目标节点的名称
