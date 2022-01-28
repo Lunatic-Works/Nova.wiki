@@ -1,6 +1,6 @@
 # 头像
 
-Nova可以在对话框中显示头像。头像和立绘一样由许多部件组合而成，可以从立绘中截取。
+Nova可以在对话框中显示头像。头像和立绘一样由许多部件组合而成，可以从立绘中截取。具体的例子可以参考`Assets/Resources/Scenarios/test_avatar.txt`。
 
 1. 在Unity Editor的上面的菜单中，打开`Nova -> Character Pose Composer`
 2. 在Project中打开`Assets/StandingsUncropped/<角色名称>/`文件夹，在Character Pose Composer中点击`Load Selected Folder`，选中`Uncropped`
