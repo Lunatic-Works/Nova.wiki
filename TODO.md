@@ -4,7 +4,6 @@
 
 ## 高优先级
 
-* 实现`AdvancedDialogueHelper.Override`，根据变量改变文本
 * CG支持差分
 * 图片鉴赏支持差分
 
@@ -64,6 +63,8 @@
 * 绿色安装模式，把存档和设置保存在安装文件夹下
 * 用快捷键切换语言
 * 创建`UncroppedStanding`时，如果已经存在，则更新
+* Dispose `DialogueEntry.actions`中的`LuaFunction`
+* 文本插值支持多语言
 
 ## 已知的bug
 

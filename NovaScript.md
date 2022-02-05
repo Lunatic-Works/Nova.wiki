@@ -281,7 +281,8 @@ TODO
 * `gv_`开头的全局变量为Nova的全局变量，会保存在全局存档里，不会在读档或回跳时重置
 * 变量的类型可以是boolean、number或string
 * 把变量设为`nil`就是删除这个变量
-* 具体的例子可以参考`Assets/Resources/Scenarios/test_global_variable.txt`
+* 在文本中可以用`{{变量名}}`显示number或string类型的变量
+* 具体的例子可以参考`Assets/Resources/Scenarios/test_variables.txt`、`test_global_variable.txt`和`test_string_interp.txt`
 
 ## 警告与通知 alert.lua
 

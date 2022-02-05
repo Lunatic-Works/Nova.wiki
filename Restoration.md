@@ -52,4 +52,4 @@
     * 在log界面中回跳时，提供这些信息就能恢复checkpoint
     * Log界面中的每条对话的节点历史一定是当前的节点历史的前缀，因此每个`LogParam`不用记录完整的节点历史，只要记录一个节点的名称和出现次数
 * `LogParam.displayData`记录这条对话的文本，包括所有语言的翻译，以便于随时切换语言
-    * TODO：如果用`AdvancedDialogueHelper.Override`来根据变量改变文本，`LogParam.displayData`则会记录改变后的文本
+    * 如果文本中有需要插值的变量，`LogParam.displayData`则会记录插值后的文本
