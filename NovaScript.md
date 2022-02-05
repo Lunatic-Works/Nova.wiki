@@ -282,7 +282,7 @@ TODO
 * 变量的类型可以是boolean、number或string
 * 把变量设为`nil`就是删除这个变量
 * 在文本中可以用`{{变量名}}`显示number或string类型的变量
-* 具体的例子可以参考`Assets/Resources/Scenarios/test_variables.txt`、`test_global_variable.txt`和`test_string_interp.txt`
+* 具体的例子可以参考`Assets/Resources/Scenarios/test_variables.txt`和`test_global_variable.txt`
 
 ## 警告与通知 alert.lua
 
