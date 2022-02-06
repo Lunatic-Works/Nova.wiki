@@ -74,6 +74,7 @@
 * Unity升级到2020之后，在Project中取消选中`MusicEntry`时，`MusicEntryEditor.OnDisable`里的`DestroyImmediate`会导致空指针
 * 翻页之后应该有文本动画
 * 对话框上面出现警告框时应该禁用快捷键
+* 频繁修改全局变量可能会导致存档损坏
 
 ## 下个大版本中已经实现的功能
 
