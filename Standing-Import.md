@@ -20,10 +20,10 @@
 8. 在Hierarchy中选中各个`StandingComponent`，在Inspector中检查黄色的裁剪框是否合适
     * 如果不合适，可以手动修改`Crop Rect`
     * 也可以调节`Auto Crop Padding`和`Auto Crop Alpha`，再点击`Auto Crop`重新自动裁剪
-9. 在Hierarchy中选中`UncroppedStanding`，在Inspector中将`Output Directory`设为`Assets/Resources/<作品名称>/Standings/<角色名称>`
+9. 在Hierarchy中选中`UncroppedStanding`，在Inspector中将`Output Directory`设为`Assets/Resources/Standings/<角色名称>`
 10. 点击`Write Cropped Textures`，就会把裁剪后的部件保存到这个文件夹
     * 如果文件夹不存在，会自动创建
-11. 在Project中选中所有裁剪后的部件，在Inspector中设置导入格式：（TODO：自动完成这一步）
+11. 在Project中选中所有裁剪后的部件，在Inspector中设置导入格式：
     * `Texture Type`：`Sprite (2D and UI)`
     * `Sprite Mode`：`Single`
     * `Sprite Mode -> Pixels Per Unit`：保持默认值100

@@ -1,6 +1,6 @@
 # 背景音乐导入
 
-1. 把所有背景音乐放到`Assets/Resources/<作品名称>/BGM/`文件夹下
+1. 把所有背景音乐放到`Assets/Resources/BGM/`文件夹下
 2. 在Unity Editor的Inspector中，建议将所有背景音乐的`Load Type`设为`Streaming`
 3. 在Project中打开`BGM/`文件夹，在空白处点右键，选择`Nova -> Create Music Entries for All Audio Clips`，就会生成一些music entry asset，记录音乐的显示名称和循环位置等信息
     * 如果同名的asset已经存在，就会更新里面的内容

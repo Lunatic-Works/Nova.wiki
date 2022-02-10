@@ -13,10 +13,10 @@ Nova可以在对话框中显示头像。头像和立绘一样由许多部件组�
 7. 点击`Auto Crop All`，就会计算每个部件的裁剪框
     * TODO：如果没有打开prefab，就点击`Auto Crop All`，似乎会出问题
 8. 在Hierarchy中选中各个`StandingComponent`，在Inspector中检查黄色的裁剪框是否合适
-9. 在Hierarchy中选中`UncroppedStanding`，在Inspector中将`Output Directory`设为`Assets/Resources/<作品名称>/Faces/<角色名称>`
+9. 在Hierarchy中选中`UncroppedStanding`，在Inspector中将`Output Directory`设为`Assets/Resources/Faces/<角色名称>`
 10. 点击`Write Cropped Textures`，就会把裁剪后的部件保存到这个文件夹
     * 如果文件夹不存在，会自动创建
-11. 在Project中选中所有裁剪后的部件，在Inspector中设置导入格式：（TODO：自动完成这一步）
+11. 在Project中选中所有裁剪后的部件，在Inspector中设置导入格式：
     * `Texture Type`：`Sprite (2D and UI)`
     * `Sprite Mode`：`Single`
     * `Sprite Mode -> Pixels Per Unit`：保持默认值100
