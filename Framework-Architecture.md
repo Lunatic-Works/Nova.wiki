@@ -3,9 +3,9 @@
 * 核心部分：`Assets/Nova/Sources/Core/`
     * 脚本解析：`ScriptParsing/`
     * Lua运行时与绑定：`LuaRuntime.cs`
-    * 脚本变量系统：`Variables.cs`
-    * 存档系统：`CheckpointManager.cs`、`Restoration/`
     * 游戏状态：`GameState.cs`
+    * 存档系统：`Restoration/`
+    * 脚本变量系统：`Variables.cs`
     * 资源加载与缓存：`AssetLoader.cs`
     * 动画系统：`Animation/`
     * 特效系统：`VFX/`，对shader和material的绑定
@@ -20,26 +20,26 @@
             * 立绘合成：`CompositeSpriteControllerBase.cs`、`Scripts/SpriteMerger.cs`
             * 自动淡入淡出：`Scripts/OverlayTextureChangerBase.cs`
             * 语音
+        * 头像：`AvatarController.cs`
         * 音乐：`AudioController.cs`
         * 音效：`SoundController.cs`
         * 摄像机：`CameraController.cs`
+        * Prefab加载：`PrefabLoader.cs`
         * 时间轴：`TimelineController.cs`
         * 视频：`VideoController.cs`
     * UI：`UI/`
-        * 对话框：`Views/DialogueBoxController.cs`
-            * 头像：`Dialogue/AvatarController.cs`
-        * 菜单：`Widgets/ButtonRing.cs`
+        * 对话框：`Views/DialogueBoxController.cs`、`Dialogue/`
+        * 鼠标菜单：`Widgets/ButtonRing.cs`
         * 分支选项：`BranchController.cs`
         * 文本回顾界面：`Views/LogController.cs`
         * 存档/读档界面：`Views/SaveViewController.cs`
-        * 图片鉴赏界面：`Views/ImageGalleryController.cs`
-            * 图片元数据：`ImageGallery/`
-        * 音乐鉴赏界面：`Views/MusicGalleryController.cs`
-            * 音乐元数据：`MusicGallery/`
+        * 图片鉴赏界面：`Views/ImageGalleryController.cs`、`ImageGallery/`
+        * 音乐鉴赏界面：`Views/MusicGalleryController.cs`、`MusicGallery/`
         * 设置界面：`Views/ConfigViewController.cs`
         * 章节选择界面：`Views/ChapterSelectViewController.cs`
         * 警告框：`Views/AlertController.cs`
-        * 通知框：`Views/NotificationViewController.cs`
+        * 通知框：`Views/NotificationController.cs`
+        * UI动画：`Transition/`
         * 翻译组件：`I18n/`
     * 其他功能
         * 自动存档：`AutoSave.cs`

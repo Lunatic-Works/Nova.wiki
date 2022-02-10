@@ -28,7 +28,8 @@
     * 参考：https://github.com/qiankanglai/LoopScrollRect
 * 自动存档
     * 读档/log回跳/返回标题/退出游戏/5分钟内没有存档时
-* 支持手柄操作
+* 迁移到Unity的new input system
+    * 支持手柄操作
 * 自定义鼠标按键
     * 支持有很多键的鼠标
 * 自动生成文档（包括C#和Lua）

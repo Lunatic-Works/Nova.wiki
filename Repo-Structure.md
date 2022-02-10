@@ -6,7 +6,7 @@
     * `Lua/`：Lua代码
     * `Prefabs/`：预制组件
     * `Settings/`：游戏设置使用的配置文件
-    * `ShaderProtos/`：为了方便生成一个shader的多种版本而编写的模板文件，详见[关于shader的说明](https://github.com/Lunatic-Works/Nova/wiki/Shader)
+    * `ShaderProtos/`：为了方便生成一个shader的多个变种而编写的模板文件，详见[关于shader的说明](https://github.com/Lunatic-Works/Nova/wiki/Shader)
     * `Sources/`：C#代码
         * `Core/`：核心部分
         * `Exceptions/`：异常

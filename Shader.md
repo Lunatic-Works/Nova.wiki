@@ -1,6 +1,6 @@
 # 关于shader的说明
 
-Nova的转场（`trans`、`trans2`）和特效（`vfx`）是通过动态创建带有相应shader的material，添加到sprite或者摄像机上来实现的。
+Nova的转场（`trans`、`trans2`）和特效（`vfx`）的实现方式是用`MaterialPool`动态创建带有相应shader的material，添加到sprite或者摄像机上。
 
 ## Shader的特殊property
 
@@ -24,8 +24,8 @@ Shader proto放在`Assets/Nova/ShaderProtos/`文件夹下，生成的shader放�
 
 Shader variant有如下几种：
 * Default：用于sprite，普通的shader，与背景按照alpha混合
-* Multiply：用于sprite，使背景变暗
-* Screen：用于sprite，使背景变亮
+* Multiply：用于sprite，与背景混合时变暗
+* Screen：用于sprite，与背景混合时变亮
 * PP：用于摄像机的post processing stack，没有需要混合的背景，会根据窗口缩放调整模糊半径等参数
 
 如果shader proto的第一行是`VARIANTS: 某些variant，用英文逗号分隔`（比如`ShowSecondTexture.shaderproto`），则只会生成那些variant，否则默认生成所有variant。
@@ -34,6 +34,8 @@ Shader proto中还有一些关键词会被替换，实现详见`generate_shaders
 * `$VARIANT_NAME$`：Unity的shader名称中的variant部分
 * `$VARIANT_TAGS$`：variant对应的混合模式
 * `$VARIANT_RGB$`：对于Multiply和Screen，在输出颜色之前把alpha应用到RGB通道
-* `$DEF_GSCALE$`：对于PP，定义一个变量`_GScale`，`GameRenderManager.cs`会将它设为窗口的缩放倍数
-* `$GSCALE$`：对于PP，调用`_GScale`，用于根据窗口缩放调整模糊半径等参数
+    * 对于其他variant，什么都不做
+* `$DEF_GSCALE$`：对于PP，定义一个变量`_GScale`，`GameRenderManager`会将它设为窗口的缩放倍数
+    * 对于其他variant，什么都不做
+* `$GSCALE$`：对于PP，替换为`_GScale`，用于根据窗口缩放调整模糊半径等参数
     * 对于其他variant，替换为1.0
