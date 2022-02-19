@@ -1,9 +1,11 @@
 # TODO List
 
-目前我们对Nova的开发以自用为主，所以有的功能还不全，欢迎各位小伙伴贡献代码
+目前我们对Nova的开发以自用为主，欢迎各位小伙伴贡献代码
 
 ## 高优先级
 
+* Monkey test
+* 迁移到Addressables
 * CG支持差分
 * 图片鉴赏支持差分
 
@@ -21,8 +23,7 @@
 * 选过的分支选项变色
 * 立绘鉴赏
 * 重写立绘合成的功能，减少内存占用，允许宽高比不同的立绘
-* 简化立绘裁剪的过程
-    * 支持因为max size而缩小后的图片
+* 立绘裁剪支持因为max size而缩小后的图片
 * 图片/音乐/立绘鉴赏的配置文件支持纯文本导入/导出
 * Log界面支持无限滚动
     * 参考：https://github.com/qiankanglai/LoopScrollRect
@@ -47,7 +48,7 @@
     * 否则对于galgame来说可能是致命的
 * 画面左侧上下滑动调节亮度，右侧上下滑动调节音量
 * 重构`RectTransformAnimationProperty`和`OpacityAnimationProperty`，使其初始值的行为与其他AnimationProperty一致
-* Restore时不一定restore所有AnimationProperty，可以让一些持续动画继续播放
+* 回跳时不一定停止所有动画，可以让一些持续动画继续播放
 * 局域网内同步存档
 * 编辑存档的描述
 * 语音收藏
@@ -57,7 +58,6 @@
 * Texture streaming
 * 预加载选项图片
 * 预加载视频
-* 迁移到Addressables
 * 图片和音乐的metadata需要`id`吗
 * 配置asmdef
     * 支持给不在namespace Nova下的class生成Lua wrap files

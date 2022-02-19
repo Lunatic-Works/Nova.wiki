@@ -2,7 +2,7 @@
 * `Assets/Nova/`：Nova使用的文件
     * `CGInc/`：shader公用的代码
     * `Editor/`：Unity Editor中运行的代码
-    * `Fonts/`：字体，包括TextMeshPro使用的font asset和material preset，以及生成font asset时使用的字符集，字符集由`Tools/Resources/generate_charsets.py`生成
+    * `Fonts/`：字体，包括TextMeshPro使用的font asset和material，以及生成font asset时使用的字符集，字符集由`Tools/Resources/generate_charsets.py`生成
     * `Lua/`：Lua代码
     * `Prefabs/`：预制组件
     * `Settings/`：游戏设置使用的配置文件
