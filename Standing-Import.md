@@ -50,7 +50,7 @@
 
 # 关于立绘尺寸的说明
 
-* 在裁剪前和裁剪后，需要检查每个部件的`Max Size`是否小于图片的实际尺寸，如果小了，就要增大`Max Size`
+* 在裁剪前和裁剪后，需要检查每个部件的`Max Size`是否大于图片的实际尺寸，如果不够就要增大`Max Size`
     * 否则，Unity会自动把图片缩小，裁剪功能会出问题（TODO：支持在自动缩小之后裁剪）
 * 在`Characters/SpriteMerger` game object的`Sprite Merger` component中：
     * `Reference Size`是用于合成立绘的render texture尺寸
