@@ -11,4 +11,4 @@
 6. 在Project中选中`BGMList.asset`，在Inspector中拖动`Music Entries`列表里的条目，设置音乐鉴赏界面显示的顺序
 7. 在Project中依次选中每个music entry asset，在Inspector中的`Display Names`中，设置每种语言下显示的名称
 
-音乐鉴赏界面中的音乐一开始是未解锁的，在游戏中遇到之后才会解锁。在Unity Editor中调试时，在音乐鉴赏界面中按左Shift键可以暂时解锁所有音乐。
+音乐鉴赏界面中的音乐一开始是未解锁的，在游戏中遇到之后才会解锁。在Unity Editor中调试时，在音乐鉴赏界面中按左Shift键可以暂时解锁所有音乐，详见[调试用的快捷键](https://github.com/Lunatic-Works/Nova/wiki/Cheat)。
