@@ -46,6 +46,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
 
 * 设置节点名称 `label(name, display_name)`
     * `name`是一个字符串，表示程序内部使用的节点名称，设置跳转时用的是这个名称
+    * 如果`name`以`l_`开头，这个节点名称就是定义在局部的，只能在同一个文件中使用，其他文件中可以有同名的节点
     * `display_name`是一个字符串，表示显示给玩家看的节点名称
     * `display_name`可省略，如果这个文件中还没有定义过`display_name`，则默认与`name`相同，否则默认为上一个`display_name`
 * 设置跳转 `jump_to(dest)`
@@ -269,7 +270,7 @@ TODO
 
 * 显示视频 `video(video_name)`
 * 隐藏视频 `video_hide()`
-* 动画播放时间轴 `anim:video_play(duration)`
+* 动画播放视频 `anim:video_play(duration)`
     * 开始播放视频，然后进行长为`duration`的延时
     * `duration`可省略，默认为视频的长度
     * 从显示视频到开始播放视频之间可能会有卡顿（TODO：我们要考虑一下怎么预加载）

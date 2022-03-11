@@ -37,7 +37,6 @@
 * 存档速度优化
 * 启动速度优化
     * 如果把Lua代码编译成action是瓶颈，可以异步地编译
-* 在脚本中支持局部（只有同一个文件中能访问）的节点名称
 * 在脚本中支持类似于`姓名（表情）：：台词`的语法
 * Sidechain effects（角色说话时BGM减轻），以及设置项
 * 音乐鉴赏单曲循环改成只循环loop部分
@@ -66,6 +65,7 @@
 * 创建`UncroppedStanding`时，如果已经存在，则更新
 * Dispose `DialogueEntry.actions`中的`LuaFunction`
 * 文本插值支持多语言
+* Parse脚本之后检查branch跳转到的label名称存在
 
 ## 已知的bug
 
