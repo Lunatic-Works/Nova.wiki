@@ -2,7 +2,7 @@
 
 ## 给角色设置音量
 
-1. 按[角色创建](https://github.com/Lunatic-Works/Nova/wiki/Standing-Import.md#角色创建)中的说明创建角色的game object
+1. 按[角色创建](https://github.com/Lunatic-Works/Nova/wiki/Standing-Import#角色创建)中的说明创建角色的game object
 2. 在角色的game object的`Character Controller` component中，将`Voice Folder`设成角色语音所在的文件夹
 3. 在`Audio Volume Controller` component中：
     * 如果不需要给每个角色分别设置音量，就把`secondaryConfigKeyName`留空
