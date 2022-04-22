@@ -11,6 +11,7 @@
 * [背景图片导入](https://github.com/Lunatic-Works/Nova/wiki/Image-Import)
 * [背景音乐导入](https://github.com/Lunatic-Works/Nova/wiki/Music-Import)
 * [立绘导入与角色创建](https://github.com/Lunatic-Works/Nova/wiki/Standing-Import)
+* [语音](https://github.com/Lunatic-Works/Nova/wiki/Voice)
 * [头像](https://github.com/Lunatic-Works/Nova/wiki/Avatar)
 * [字体](https://github.com/Lunatic-Works/Nova/wiki/Font-Asset)
 * [程序打包时的注意事项](https://github.com/Lunatic-Works/Nova/wiki/Build)

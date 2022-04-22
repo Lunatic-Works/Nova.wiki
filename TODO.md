@@ -65,12 +65,15 @@
 * 创建`UncroppedStanding`时，如果已经存在，则更新
 * Dispose `DialogueEntry.actions`中的`LuaFunction`
 * 文本插值支持多语言
-* Parse脚本之后检查branch跳转到的label名称存在
+* Parse脚本之后检查`jump_to`和`branch`跳转到的节点存在
+* 每个通知框单独向上移动
+* 如果关闭了某个角色的语音，就在log界面中把这个角色的语音的播放按钮设为禁用
 
 ## 已知的bug
 
 * 快捷键不应该与更大的快捷键（如A与Shift+A）冲突
 * 读档时应该停止语音
+* 切换语言时应该终止文本动画
 * 自动模式等待时间应该用剩余时间，而不是总时间
 * Unity升级到2020之后，在Project中取消选中`MusicEntry`时，`MusicEntryEditor.OnDisable`里的`DestroyImmediate`会导致空指针
 * 翻页之后应该有文本动画

@@ -12,7 +12,9 @@ Nova的脚本格式称为NovaScript，主要由文本和Lua代码块组成。文
 
 一个节点中可以有许多“条”对话（dialogue entry）。每条对话可以包括一个延迟代码块（lazy execution block），语法为`<| ... |>`，以及一些文本。延迟代码块记录着这条对话对应的演出代码，在游戏过程中执行。
 
-文本中可以用`：：`或`::`分隔角色姓名和台词。（台词前后的引号`“”`不是NovaScript语法的一部分，游戏制作者可以选择其他排版习惯。）
+文本中可以用`：：`或`::`分隔角色名称和台词。（台词前后的引号`“”`不是NovaScript语法的一部分，游戏制作者可以选择其他排版习惯。）
+
+角色名称中还可以用`//`分隔显示名称和内部名称，内部名称可以用于自动语音等功能。
 
 文本中可以使用TextMeshPro提供的rich text XML标记。
 
@@ -123,7 +125,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
     * `obj`为`CharacterController`
     * `audio_name`是语音的名称，文件位置由`CharacterController.voiceFolder`设置
     * `delay`表示进入这条对话后延迟多少时间播放语音，以秒为单位
-    * `override_auto_voice`是一个boolean，表示是否暂停这条对话的自动语音
+    * `override_auto_voice`是一个boolean，表示是否跳过这条对话的自动语音
     * `delay, override_auto_voice`可省略，默认`delay`为0，`override_auto_voice`为true
 * 播放音乐 `play(obj, audio_name, volume)`
     * `obj`为`AudioController`
@@ -293,8 +295,16 @@ TODO
 
 ## 自动语音 auto_voice.lua
 
-TODO
-
+* 开启自动语音 `auto_voice_on(name, index)`
+    * `name`是文本中的角色名称（如`'王二宫'`），而不是Lua变量名（如`ergong`）
+    * 如果文本中设置了角色的显示名称和内部名称（如`ch2.txt`中的`？？？//张浅野`），而`name`设为内部名称（`'张浅野'`），这条对话也会播放自动语音
+    * `index`是语音文件名中的编号
+* 关闭自动语音 `auto_voice_off(name)`
+* 关闭所有角色的自动语音 `auto_voice_off_all()`
+* 给这条对话的自动语音设置延时 `set_auto_voice_delay(value)`
+    * `value`以秒为单位
+* 跳过这条对话的自动语音 `auto_voice_skip()`
+    * `say`默认会跳过这条对话的自动语音
 * 具体的例子可以参考`Assets/Resources/Scenarios/ch1.txt .. ch4.txt`
 
 ## 头像 avatar.lua

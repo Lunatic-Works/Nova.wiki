@@ -11,7 +11,7 @@
     * 特效系统：`VFX/`，对shader和material的绑定
     * 设置系统：`ConfigManager.cs`
     * 翻译系统：`I18n.cs`
-    * 输入系统：`Input/`，包括快捷键功能，以后可能会用Unity的input system代替
+    * 输入与快捷键管理：`Input/`，以后可能会用Unity的input system代替
 * 前端部分：`Assets/Nova/Sources/Scripts/`
     * 演出组件：`Controllers/`
         * 图片：`SpriteController.cs`

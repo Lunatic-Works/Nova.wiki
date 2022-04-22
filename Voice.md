@@ -1,0 +1,25 @@
+# 语音
+
+## 给角色设置音量
+
+1. 按[角色创建](https://github.com/Lunatic-Works/Nova/wiki/Standing-Import.md#角色创建)中的说明创建角色的game object
+2. 在角色的game object的`Character Controller` component中，将`Voice Folder`设成角色语音所在的文件夹
+3. 在`Audio Volume Controller` component中：
+    * 如果不需要给每个角色分别设置音量，就把`secondaryConfigKeyName`留空
+    * 如果需要：
+        1. 把`secondaryConfigKeyName`改成对应的名字（如`XiaomingVoice`）
+        2. 在`Assets/Nova/Settings/Definitions.json`中增加这个设置项
+        3. 在设置界面的UI中增加这个设置项，并把`Slider` game object的`Config Float Slider` component中的`Config Key Name`改成对应的名字
+
+## 给角色设置自动语音
+
+1. 把每个角色的语音文件放在各自的文件夹里，把文件名设为语音的编号
+    * 每个角色的语音分开编号，比如王二宫的语音是`Resources/Voices/Ergong`文件夹中的`001001.ogg, 001002.ogg, ...`，张浅野的语音则是`Resources/Voices/Qianye`文件夹中的`001001.ogg, 001002.ogg, ...`
+    * 我们一般会把不同章节的语音分开编号，比如王二宫在第一章的语音是`001001.ogg, 001002.ogg, ...`，第四章的语音则是`004001.ogg, 004002.ogg, ...`
+2. 在`Characters` game object的`Auto Voice` component中，增加这个角色的自动语音配置
+    * `Character Name`是文本中的角色名称（如`王二宫`），而不是Lua变量名（如`ergong`）
+    * 如果文本中设置了角色的显示名称和内部名称（如`ch2.txt`中的`？？？//张浅野`），而`Character Name`设为内部名称（`张浅野`），这条对话也会播放自动语音
+    * `Prefix`是语音文件名中编号之前的字符串，比如文件名是`a001001.ogg, a001002.ogg, ...`，就应该把`Prefix`设为`a`
+3. 设置`Pad Width`，就是语音文件名中的编号左边补零之后的长度
+4. 在脚本每章的第一条对话中开启或关闭每个角色的自动语音，如`auto_voice_on('王二宫', 001001)`
+    * 如果所有角色很多，而每章说话的角色比较少，可以先用`auto_voice_off_all()`关闭所有角色的自动语音，再开启需要的角色

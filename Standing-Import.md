@@ -1,4 +1,6 @@
-# 立绘导入
+# 立绘导入与角色创建
+
+## 立绘导入
 
 1. Nova的一幅立绘由许多部件组合而成，建议画师把每个角色作为一个PSD文件，每个部件画在一个图层上
     * TODO：按理说我们应该支持GIMP，各位小伙伴有空的话可以写一下GIMP导出图层的脚本
@@ -33,7 +35,7 @@
     * `Compression`：设置合适的压缩格式
 12. 再次在Hierarchy中选中`UncroppedStanding`，点击`Generate Metadata`，就会在这个文件夹下生成一些asset，记录裁剪后的部件在原图中的偏移量
 
-# 角色创建
+## 角色创建
 
 1. 在Unity Editor的Hierarchy中的`Characters`下找到示例角色的game object（如`Ergong`），把它复制一份
 2. 将game object的名字改成你的角色的名字（如`Xiaoming`），这个名字不会用在脚本中，只是为了在Hierarchy中好看
@@ -48,7 +50,7 @@
 ```
 5. 在脚本中加入显示立绘的代码，如`show(xiaoming, 'normal')`
 
-# 关于立绘尺寸的说明
+## 关于立绘尺寸的说明
 
 * 在裁剪前和裁剪后，需要检查每个部件的`Max Size`是否大于图片的实际尺寸，如果不够就要增大`Max Size`
     * 否则，Unity会自动把图片缩小，裁剪功能会出问题（TODO：支持在自动缩小之后裁剪）
