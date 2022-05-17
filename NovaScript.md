@@ -166,14 +166,14 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
 
 * 一“组”动画由许多“段”动画（animation entry）组成
     * 每段对话可以接在动画的根或上一段动画后面，形成树状结构，用来定义动画的串行和并行播放
-* 演出用到的动画分为对话内动画（per dialogue animation）和持续动画（persistent animation）
+* 演出用到的动画分为对话内动画（per dialogue animation）和持续动画（holding animation）
     * 对话内动画只能在一条对话之内播放，点击鼠标时动画会停止到最终状态
     * 持续动画播放的过程可以跨越多条对话，点击鼠标时动画不会停止，必须用脚本停止
-    * 两种动画各有一个`NovaAnimation`作为“根”，名称分别为`anim`和`anim_persist`
+    * 两种动画各有一个`NovaAnimation`作为“根”，名称分别为`anim`和`anim_hold`
 * `anim:_and()`可以让下一段动画与上一段动画同时开始
 * `anim:stop()`可以停止一组动画
-* 持续动画开始时要调用`anim_persist_begin()`，结束时要调用`anim_persist_end()`，以处理动画系统和存档系统的一些状态
-    * TODO：等我们的preload系统能更好地parse Lua的时候，就不用手动写`anim_persist_begin`和`anim_persist_end`了
+* 持续动画开始时要调用`anim_hold_begin()`，结束时要调用`anim_hold_end()`，以处理动画系统和存档系统的一些状态
+    * TODO：等我们的preload系统能更好地parse Lua的时候，就不用手动写`anim_hold_begin`和`anim_hold_end`了
 * 可以把一些常用的动画写成函数放在`animation_presets.lua`里
 * 详见[演出系统](https://github.com/Lunatic-Works/Nova/wiki/Choreo)
 

@@ -12,7 +12,7 @@
 * 一段动画可以改变位置、颜色、音量等属性（`AnimationProperty`），执行各种Lua代码（action），或者只是延时
     * Nova不能避免两段动画同时修改一个属性，游戏制作者需要负责避免这种情况
     * `AnimationProperty`用一个参数`value`对这个属性的开始状态和结束状态进行插值，而`AnimationEntry.EasingFunction`用于实现非线性动画，把时刻映射到`value`
-* 演出用到的动画主要分为对话内动画（per dialogue animation）和持续动画（persistent animation），由`NovaAnimation.type`设置
+* 演出用到的动画主要分为对话内动画（per dialogue animation）和持续动画（holding animation），由`NovaAnimation.type`设置
     * 对话内动画只能在一条对话之内播放，点击鼠标时动画会终止（如果游戏设置中选中了“点击终止动画”）
     * 持续动画播放的过程可以跨越多条对话，比如一盏灯不停地闪，或者走路时背景移动。点击鼠标时动画不会停止，必须用脚本停止
 * 动画的无限循环通过尾递归实现，详见`animation_high_level.lua`中的`loop`
