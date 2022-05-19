@@ -1,6 +1,7 @@
 # 背景图片导入
 
 1. 把所有背景图片放到`Assets/Resources/Backgrounds/`文件夹下
+    * 也可以建立一些子文件夹，比如图片的路径是`Resources/Backgrounds/aaa/bbb.png`，在脚本中就要用`show(bg, 'aaa/bbb')`显示图片
 2. 在Unity Editor的Project中选中所有背景图片，在Inspector中将`Texture Type`设为`Sprite (2D and UI)`，并设置合适的压缩格式
     * 检查每张图的`Max Size`是否大于原图的尺寸，如果不够就要增大`Max Size`
 3. 在Project中选中一些图片，在任意一张图片上点右键，选择`Create -> Nova -> Image Group`，就会生成一个image group asset，记录图片的显示名称和缩略图裁剪框等信息
