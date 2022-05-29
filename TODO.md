@@ -19,7 +19,8 @@
     * 把上面的立绘合成的功能做完之后，可以用同样的方法处理CG
     * 还要把这个功能加到图片鉴赏里
 * 用texture streaming来加载图片，减少内存占用
-* 支持Live2D
+* 支持Live2D/E-mote
+    * 有人知道有什么开源的框架可以用吗，比如Project AZUSA
 
 ### UI/UX
 
