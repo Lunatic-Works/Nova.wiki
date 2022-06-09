@@ -12,7 +12,10 @@
 ### 图形
 
 * 重写立绘合成的功能
-    * 我们有一个需求：比如角色的脸和眼睛分成两个图层，而角色消失的时候有一段变透明的动画，那么需要先把脸和眼睛blend成一张图，再设成半透明，再blend到背景上。否则，如果先把半透明的脸blend到背景上，再把半透明的眼睛blend上去，看起来就会出问题
+    * 我们有一个需求：比如角色的脸和头发分成两个图层，而角色消失的时候有一段变透明的动画，那么需要先把脸和头发blend成一张图，再设成半透明，再blend到背景上
+        ![立绘合成的正确效果](https://github.com/Lunatic-Works/Nova/wiki/img/standing_blend_correct.png)
+    * 否则，如果先把半透明的脸blend到背景上，再把半透明的头发blend上去，就会出问题，头顶上本来应该被头发挡住的部分露出来了
+        ![立绘合成的错误效果](https://github.com/Lunatic-Works/Nova/wiki/img/standing_blend_wrong.png)
     * 目前的实现需要给每个角色开一张render texture，会占用几十M的内存，而且由于render texture的大小是固定的，这个角色的每张立绘必须画在一个宽高比固定的矩形上。应该有办法避免这个render texture
     * 如果可能，让立绘支持vfx，甚至post processing stack
 * CG支持差分
