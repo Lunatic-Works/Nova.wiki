@@ -16,7 +16,7 @@
         ![立绘合成的正确效果](https://github.com/Lunatic-Works/Nova/wiki/img/standing_blend_correct.png)
     * 否则，如果先把半透明的脸blend到背景上，再把半透明的头发blend上去，就会出问题，头顶上本来应该被头发挡住的部分露出来了
         ![立绘合成的错误效果](https://github.com/Lunatic-Works/Nova/wiki/img/standing_blend_wrong.png)
-    * 目前的实现需要给每个角色开一张render texture，会占用几十M的内存，而且由于render texture的大小是固定的，这个角色的每张立绘必须画在一个宽高比固定的矩形上。应该有办法避免这个render texture
+    * 目前的实现需要给每个角色开一张render texture，会占用几十M的内存，而且由于render texture的大小是固定的，这个角色的每张立绘必须画在一个宽高比固定的矩形上。我们希望避免这个render texture，或者把它的大小限制为屏幕的大小
     * 如果可能，让立绘支持vfx，甚至post processing stack
 * CG支持差分
     * 把上面的立绘合成的功能做完之后，可以用同样的方法处理CG
