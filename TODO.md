@@ -2,6 +2,10 @@
 
 目前我们对Nova的开发以自用为主，欢迎各位小伙伴贡献代码
 
+有什么想做的可以直接开一个issue，做完了可以直接开一个PR
+
+读代码的时候遇到任何问题也可以开一个issue
+
 ## 适合新加入的小伙伴做的
 
 ### 底层
@@ -11,26 +15,12 @@
 
 ### 图形
 
-* 重写立绘合成的功能
-    * 我们有一个需求：比如角色的脸和头发分成两个图层，而角色消失的时候有一段变透明的动画，那么需要先把脸和头发blend成一张图，再设成半透明，再blend到背景上
-        ![立绘合成的正确效果](https://github.com/Lunatic-Works/Nova/wiki/img/standing_blend_correct.png)
-    * 否则，如果先把半透明的脸blend到背景上，再把半透明的头发blend上去，就会出问题，头顶上本来应该被头发挡住的部分露出来了
-        ![立绘合成的错误效果](https://github.com/Lunatic-Works/Nova/wiki/img/standing_blend_wrong.png)
-    * 目前的实现需要给每个角色开一张render texture，会占用几十M的内存，而且由于render texture的大小是固定的，这个角色的每张立绘必须画在一个宽高比固定的矩形上。我们希望避免这个render texture，或者把它的大小限制为屏幕的大小
-    * 如果可能，让立绘支持vfx，甚至post processing stack
-* CG支持差分
-    * 把上面的立绘合成的功能做完之后，可以用同样的方法处理CG
-    * 还要把这个功能加到图片鉴赏里
 * 用texture streaming来加载图片，减少内存占用
 * 支持Live2D/E-mote
     * 有人知道有什么开源的框架可以用吗，比如Project AZUSA
 
 ### UI/UX
 
-* 迁移到Unity的new input system
-    * 支持用方向键操作所有UI
-    * 支持手柄操作
-    * 如果用户的鼠标有很多键，支持把那些键作为快捷键
 * 支持复合快捷键
     * 比如一个功能的快捷键是`Shift+A`，另一个功能是`A`，那么用户只按下`A`时，应该触发第二个功能，而不触发第一个功能
     * 偷懒的实现可以是：如果用户把一个功能的快捷键设成`A`，就把所有其他功能中的`Ctrl/Win/Alt/Shift+A`删掉
@@ -71,7 +61,7 @@
 * 优化退出游戏的速度
     * 先把窗口关掉/黑屏，再在后台保存数据，否则对于galgame来说可能是致命的
 * 在脚本中支持类似于`姓名（表情）：：台词`的语法
-* 角色说话时BGM减轻（Sidechain）
+* 角色说话时BGM减轻（sidechain）
     * 设置界面中加一项
 * 音乐鉴赏单曲循环改成只循环loop部分
 * 画面左侧上下滑动调节亮度，右侧上下滑动调节音量
@@ -108,6 +98,20 @@
     * 参考：https://github.com/qiankanglai/LoopScrollRect
 * 自动存档
     * 读档/log回跳/返回标题/退出游戏/5分钟内没有存档时
+* 重写立绘合成的功能
+    * 我们有一个需求：比如角色的脸和头发分成两个图层，而角色消失的时候有一段变透明的动画，那么需要先把脸和头发blend成一张图，再设成半透明，再blend到背景上
+        ![立绘合成的正确效果](https://github.com/Lunatic-Works/Nova/wiki/img/standing_blend_correct.png)
+    * 否则，如果先把半透明的脸blend到背景上，再把半透明的头发blend上去，就会出问题，头顶上本来应该被头发挡住的部分露出来了
+        ![立绘合成的错误效果](https://github.com/Lunatic-Works/Nova/wiki/img/standing_blend_wrong.png)
+    * 目前的实现需要给每个角色开一张render texture，会占用几十M的内存，而且由于render texture的大小是固定的，这个角色的每张立绘必须画在一个宽高比固定的矩形上。我们希望避免这个render texture，或者把它的大小限制为屏幕的大小
+    * 如果可能，让立绘支持vfx，甚至post processing stack
+* CG支持差分
+    * 把上面的立绘合成的功能做完之后，可以用同样的方法处理CG
+    * 还要把这个功能加到图片鉴赏里
+* 迁移到Unity的new input system
+    * 支持用方向键操作所有UI
+    * 支持手柄操作
+    * 如果用户的鼠标有很多键，支持把那些键作为快捷键
 
 ## 下个大版本中已经实现的
 
