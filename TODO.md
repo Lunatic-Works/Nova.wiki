@@ -90,25 +90,17 @@
 
 * Monkey test
 * 优化存档速度和体积
+    * 用JSON来序列化存档
+    * 存档时只序列化新增部分
+    * 读档时按需读取
+    * 存档时删除不会再被读取的对话，以防止随机数造成大量分支
 * Log界面支持无限滚动
     * 参考：https://github.com/qiankanglai/LoopScrollRect
 * 自动存档
     * 读档/log回跳/返回标题/退出游戏/5分钟内没有存档时
-* 重写立绘合成的功能
-    * 我们有一个需求：比如角色的脸和头发分成两个图层，而角色消失的时候有一段变透明的动画，那么需要先把脸和头发blend成一张图，再设成半透明，再blend到背景上
-        ![立绘合成的正确效果](https://github.com/Lunatic-Works/Nova/wiki/img/standing_blend_correct.png)
-    * 否则，如果先把半透明的脸blend到背景上，再把半透明的头发blend上去，就会出问题，头顶上本来应该被头发挡住的部分露出来了
-        ![立绘合成的错误效果](https://github.com/Lunatic-Works/Nova/wiki/img/standing_blend_wrong.png)
-    * 目前的实现需要给每个角色开一张render texture，会占用几十M的内存，而且由于render texture的大小是固定的，这个角色的每张立绘必须画在一个宽高比固定的矩形上。我们希望避免这个render texture，或者把它的大小限制为屏幕的大小
-    * 如果可能，让立绘支持vfx，甚至post processing stack
 * CG支持差分
-    * 把上面的立绘合成的功能做完之后，可以用同样的方法处理CG
     * 还要把这个功能加到图片鉴赏里
-* 迁移到Input System
-    * 支持用方向键操作所有UI
-    * 支持手柄操作
-    * 如果用户的鼠标有很多键，支持把那些键作为快捷键
-* 迁移到URP
+* 支持用方向键操作所有UI
 
 ## 已经实现但是还没写文档的
 
