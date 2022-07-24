@@ -4,6 +4,7 @@
     * 脚本解析：`ScriptParsing/`
     * Lua运行时与绑定：`LuaRuntime.cs`
     * 游戏状态：`GameState.cs`
+    * 一条对话之内的状态：`DialogueState.cs`
     * 存档系统：`Restoration/`
     * 脚本变量系统：`Variables.cs`
     * 资源加载与缓存：`AssetLoader.cs`
@@ -11,15 +12,11 @@
     * 特效系统：`VFX/`，对shader和material的绑定
     * 设置系统：`ConfigManager.cs`
     * 翻译系统：`I18n.cs`
-    * 输入与快捷键管理：`Input/`，以后可能会用Unity的input system代替
+    * 输入与快捷键管理：`Input/`
 * 前端部分：`Assets/Nova/Sources/Scripts/`
     * 演出组件：`Controllers/`
         * 图片：`SpriteController.cs`
-        * 角色：`CharacterController.cs`
-            * 立绘部件裁剪与元数据：`Scripts/StandingUtils/`
-            * 立绘合成：`CompositeSpriteControllerBase.cs`、`Scripts/SpriteMerger.cs`
-            * 自动淡入淡出：`Scripts/OverlayTextureChangerBase.cs`
-            * 语音
+        * 角色：`GameCharacterController.cs`
         * 头像：`AvatarController.cs`
         * 音乐：`AudioController.cs`
         * 音效：`SoundController.cs`
@@ -27,9 +24,11 @@
         * Prefab加载：`PrefabLoader.cs`
         * 时间轴：`TimelineController.cs`
         * 视频：`VideoController.cs`
+    * 立绘合成：`Graphics/`
+    * 立绘裁剪：`StandingUtils/`
     * UI：`UI/`
         * 对话框：`Views/DialogueBoxController.cs`、`Dialogue/`
-        * 鼠标菜单：`Widgets/ButtonRing.cs`
+        * 鼠标菜单：`ButtonRing/`
         * 分支选项：`BranchController.cs`
         * 文本回顾界面：`Views/LogController.cs`
         * 存档/读档界面：`Views/SaveViewController.cs`

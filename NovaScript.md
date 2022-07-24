@@ -32,7 +32,7 @@ Nova的脚本格式称为NovaScript，主要由文本和Lua代码块组成。文
 
 Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
 
-我们目前使用的Lua绑定库为[tolua#](https://github.com/topameng/tolua)，它使用的Lua语言版本为LuaJIT，与Lua 5.1完全兼容，Lua 5.2的特性只有一部分兼容。
+我们目前使用的Lua绑定库为[ToLua#](https://github.com/topameng/tolua)，它使用的Lua语言版本为LuaJIT，与Lua 5.1完全兼容，Lua 5.2的特性只有一部分兼容。
 
 修改Lua文件之后，build游戏之前，需要在Unity Editor的上面的菜单中运行`Lua -> Copy Lua Files to Resources`，详见[程序打包时的注意事项](https://github.com/Lunatic-Works/Nova/wiki/Build)。
 
@@ -82,10 +82,10 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
 ## 图像 graphics.lua
 
 * 显示图像 `show(obj, image_name, coord, color, fade)`
-    * `obj`可以为`CharacterController`（如`ergong`）或`SpriteController`（如`bg`）
+    * `obj`可以为`GameCharacterController`（如`ergong`）或`SpriteController`（如`bg`）
         * Controller绑定到Lua的名称在Unity Editor中由`*Controller.luaGlobalName`设置
     * `image_name`是一个字符串
-        * 如果`obj`是`CharacterController`，`image_name`就是所显示的pose的名称
+        * 如果`obj`是`GameCharacterController`，`image_name`就是所显示的pose的名称
             * 一个pose包括多个立绘部件，在`pose.lua`中设置
         * 如果`obj`是`SpriteController`，`image_name`就是所显示的图片的名称，如`'room'`
             * 图片名称不需要后缀名，应避免名称相同而后缀名不同的素材
@@ -122,8 +122,8 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
         * 即使不启用3D效果，声音仍然会越近越响
     * `volume, pos, use_3d`可省略，默认`volume`为1，`position`为摄像机的位置，`use_3d`为false
 * 播放语音 `say(obj, audio_name, delay, override_auto_voice)`
-    * `obj`为`CharacterController`
-    * `audio_name`是语音的名称，文件位置由`CharacterController.voiceFolder`设置
+    * `obj`为`GameCharacterController`
+    * `audio_name`是语音的名称，文件位置由`GameCharacterController.voiceFolder`设置
     * `delay`表示进入这条对话后延迟多少时间播放语音，以秒为单位
     * `override_auto_voice`是一个boolean，表示是否跳过这条对话的自动语音
     * `delay, override_auto_voice`可省略，默认`delay`为0，`override_auto_voice`为true

@@ -23,7 +23,7 @@
     * `Foregrounds/`：前景图片
     * `LocalizedResources/`：其他语言版本的资源文件
     * `LocalizedStrings/`：翻译UI文本使用的配置文件
-    * `Lua/`：tolua#生成的文件
+    * `Lua/`：ToLua#生成的文件
     * `Masks/`：转场使用的遮罩
     * `Scenarios/`：剧情脚本
     * `Shaders/`：转场和特效使用的shader，由`Tools/Resources/generate_shaders.py`生成
