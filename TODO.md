@@ -72,7 +72,6 @@
 * 紧 急 回 避
 * 配置asmdef
     * 支持给不在namespace Nova下的class生成Lua wrap files
-* 创建`UncroppedStanding`时，如果已经存在，则更新
 * Dispose `DialogueEntry.actions`中的`LuaFunction`
 * 文本插值支持多语言
 * Parse脚本之后检查`jump_to`和`branch`跳转到的节点存在
