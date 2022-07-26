@@ -15,14 +15,14 @@
     * `Max Size`：需要大于原图的尺寸
         * TODO：目前Unity支持的`Max Size`最大是16384，如果原图还要大，我们得想别的办法
     * `Compression`：`None`（否则会影响裁剪后图片的质量）
-5. 在Project中选中所有部件，右键点击任意部件，选择`Create -> Nova -> Uncropped Standing`，文件夹下会生成`UncroppedStanding.prefab`
+5. 在Project中选中所有部件，右键点击任意部件，选择`Create -> Nova -> Uncropped Sprites`，文件夹下会生成`UncroppedSprites.prefab`
 6. 双击打开这个prefab
 7. 在Inspector中，不选`Use Capture Box`，点击`Auto Crop All`，就会计算每个部件的裁剪框
     * TODO：如果没有打开prefab，就点击`Auto Crop All`，似乎会出问题
-8. 在Hierarchy中选中各个`StandingComponent`，在Inspector中检查黄色的裁剪框是否合适
+8. 在Hierarchy中选中各个`Layer`，在Inspector中检查黄色的裁剪框是否合适
     * 如果不合适，可以手动修改`Crop Rect`
     * 也可以调节`Auto Crop Padding`和`Auto Crop Alpha`，再点击`Auto Crop`重新自动裁剪
-9. 在Hierarchy中选中`UncroppedStanding`，在Inspector中将`Output Directory`设为`Assets/Resources/Standings/<角色名称>`
+9. 在Hierarchy中选中`UncroppedSprites`，在Inspector中将`Output Directory`设为`Assets/Resources/Standings/<角色名称>`
 10. 点击`Write Cropped Textures`，就会把裁剪后的部件保存到这个文件夹
     * 如果文件夹不存在，会自动创建
 11. 在Project中选中所有裁剪后的部件，在Inspector中设置导入格式：
@@ -33,7 +33,7 @@
     * `Max Size`：需要大于部件的尺寸
         * 如果这里提示`Only textures with width/height being multiple of 4 can be compressed...`，一般是因为这里的`Max Size`或者裁剪前的`Max Size`不够大
     * `Compression`：设置合适的压缩格式
-12. 再次在Hierarchy中选中`UncroppedStanding`，点击`Generate Metadata`，就会在这个文件夹下生成一些asset，记录裁剪后的部件在原图中的偏移量
+12. 再次在Hierarchy中选中`UncroppedSprites`，点击`Generate Metadata`，就会在这个文件夹下生成一些asset，记录裁剪后的部件在原图中的偏移量
 
 ## 角色创建
 
@@ -45,7 +45,7 @@
 4. 打开`Assets/Nova/Lua/pose.lua`，在`pose`表中为角色定义一些pose，定义时靠右的部件在显示时靠上层，如：
 ```lua
 ['xiaoming'] = {
-    ['normal'] = {'body', 'mouth_normal', 'eye_normal'},
+    ['normal'] = 'body+mouth_normal+eye_normal',
 },
 ```
 5. 在脚本中加入显示立绘的代码，如`show(xiaoming, 'normal')`

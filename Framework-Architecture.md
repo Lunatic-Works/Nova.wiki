@@ -25,7 +25,7 @@
         * 时间轴：`TimelineController.cs`
         * 视频：`VideoController.cs`
     * 立绘合成：`Graphics/`
-    * 立绘裁剪：`StandingUtils/`
+    * 立绘裁剪：`StandingCropping/`
     * UI：`UI/`
         * 对话框：`Views/DialogueBoxController.cs`、`Dialogue/`
         * 鼠标菜单：`ButtonRing/`

@@ -66,6 +66,7 @@
 * 编辑存档的描述
 * 流程图
 * 跳转到上一章/下一章/上个选项/下个选项
+* 预加载头像
 * 预加载选项图片
 * 图片和音乐的metadata需要`id`吗
 * 紧 急 回 避
@@ -75,6 +76,7 @@
 * Dispose `DialogueEntry.actions`中的`LuaFunction`
 * 文本插值支持多语言
 * Parse脚本之后检查`jump_to`和`branch`跳转到的节点存在
+* 图片鉴赏中的缩略图支持多语言
 
 ## 已知的bug
 
