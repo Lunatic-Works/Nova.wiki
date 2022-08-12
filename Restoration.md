@@ -12,14 +12,12 @@
 * 变量是指一次游戏过程被存档记录在读档时恢复的数据，存档之间的变量是相互独立的，与之相对的全局变量是整个游戏过程中实时更新，存档之间共享的数据
     * 举例而言：游戏过程中选选项立flag、好感度等是变量，而几周目、是否通关过某些结局等是全局变量
 * 同一个Node内的对话脚本在绝大多数时候是可重复执行的，即相同的初始状态执行相同的脚本会得到相同的结果，例外的情况有：
-    * TODO：随机数
     * 小游戏，取决于玩家的输入
     * 这些例外情况需要调用特定函数（`GameState`.`AppendSameNode`），目前仅支持小游戏
 * 上述初始状态仅包括变量和全局变量，不包括前端组件的状态
     * 举例而言，对话不会因为图片位置或BGM发生变化，如果需要存储这些状态请放到变量或全局变量中
 * 同一个Node同一条对话的语音不会因为变量或全局变量而改变
     * 如果需要改变，可以考虑分开放到不同的Node
-    * TODO：可以考虑仿照文本在`LogEntryRestoreData`中加入语音信息，但和文本不同，很难判断语音会不会改变
 * 占用的硬盘空间足够小
 * 读写文件的速度足够快
 
@@ -30,7 +28,6 @@
 * 一个Checkpoint存储在`GameStateCheckpoint`中，`GameStateCheckpoint`由`BinaryFormatter`序列化后再用`DeflateStream`压缩
     * `BinaryFormatter`有比较大的Overhead，所以需要压缩
     * 我们没有提供存档加密功能，因为代码是开源的，如果需要加密请自行解决
-    * TODO：`BinaryFormatter`已经被微软官方deprecate了，并且效率不高，考虑换成JSON或者其他格式，目前存档文件的设计和序列化方式无关
 * 并不是每条对话都会存储Checkpoint，大部分对话在读档的时候会先恢复到之前最近的Checkpoint，然后再重新执行一遍脚本。默认情况下经过一定对话数量自动做Checkpoint，在某些时候会强制启用（NodeRecord开始，小游戏）或禁用（持续动画）Checkpoint
 * 除此之外，还有一部分存档中的内容也是用`BinaryFormatter`进行序列化的，如果更换序列化方式也会同步更换
 
@@ -53,7 +50,6 @@
         * 由于某些原因，`endDialogue`表示最后一条对话的编号+1（左闭右开），但`lastCheckpointDialogue`不+1
         * `NodeRecord`的连接关系通过child-sibling表示法存储，子女间的分歧仅由跳转到的Node和跳转时的变量决定
             * 举例而言，如果两次跳转到同一个Node且变量完全相同，即使是不同的分支，也不会记录新的`NodeRecord`
-            * TODO：存储完整的变量信息不要只存储Hash
         * `NodeRecord`由于需要更新，为定长记录
         * 同一个Node可能会产生多个`NodeRecord`，目前有两种情况会造成这个结果，这两种情况都会调用`GameState`.`AppendSameNode`增加一条新的`NodeRecord`：
             * 同一Node内的脚本需要在不同条件下产生不同的结果，比如小游戏
@@ -84,4 +80,11 @@
     * 不需要插值的文本通过`FlowChartTree`得到
     * 语音通过`ReachedDialogueData`得到
     * 出于性能考虑，需要避免反序列化太多的Checkpoint，因此在每个Checkpoint中都存储全部的`LogEntryRestoreData`，这样只需要反序列化一个Checkpoint，但相应的需要O(N^2)的存储空间
-    * TODO：使用树状数组可以降低到O(NlogN)的存储空间，但需要反序列化O(logN)个Checkpoint
+
+## TODO List
+
+* 随机数
+* `BinaryFormatter`已经被微软官方deprecate了，并且效率不高，考虑换成JSON或者其他格式，目前存档文件的设计和序列化方式无关
+* `NodeRecord`存储完整的变量信息不要只存储Hash
+* 可以考虑仿照文本在`LogEntryRestoreData`中加入需要插值的语音信息，但和文本不同，无法判断两次运行的语音会不会改变
+* `LogEntryRestoreData`使用树状数组可以降低到O(NlogN)的存储空间，但需要反序列化O(logN)个Checkpoint
