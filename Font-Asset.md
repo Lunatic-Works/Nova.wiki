@@ -8,7 +8,7 @@ Nova使用了TextMeshPro的font asset。它与“字体（font）文件”不同
     * 如果提示`Special character`，说明剧本中出现了这些特殊字符（Unicode category为C），可能造成各种问题
 2. 在Unity Editor的上面的菜单中，打开`Window -> TextMeshPro -> Font Asset Creator`
 3. 设置参数：
-    * `Source Font File`：字体文件，默认是`NotoSansSC-Regular`（有SC的那个才支持中文，Bold是粗体，Thin是细体）
+    * `Source Font File`：字体文件，默认是`NotoSansSC-Regular`（有SC的那个才支持中文，Regular是普通的字重（粗细），Bold是粗体，Thin是细体）
     * `Atlas Resolution`：把字体全部放到一张图片上，那张图片的尺寸，一般的中文剧本可以从4096 * 2048开始尝试
     * `Character Set`：`Characters from File`
     * `Character File`：`Charset`
@@ -18,9 +18,9 @@ Nova使用了TextMeshPro的font asset。它与“字体（font）文件”不同
 
 ## 更换font asset
 
-如果游戏支持多种语言，可以给每种语言设置不同的字体，比如Noto字体的简体中文、繁体中文、日文、英文等版本。更换字体时，不但要在`DialogueEntry.prefab`等地方设置，还要在主场景里的`UI` game object上的`I18nFontConfig` component里设置。如果你的游戏不需要多种语言，可以删掉不相关的语言。
+如果游戏支持多种语言，可以给每种语言设置不同的字体，比如Noto Sans字体的简体中文、繁体中文、日文、英文等版本。更换字体时，不但要在`DialogueEntry.prefab`等地方设置，还要在主场景里的`UI` game object上的`I18nFontConfig` component里设置。如果你的游戏不需要多种语言，可以删掉不用的语言。
 
-字体描边等效果可以用不同的material来实现，比如`dialogue_box.lua`中写了`text_material = 'outline'`，而`I18nFontConfig`中每种字体的`materials`里也设置了`outline`和对应的material。如果你不需要描边等效果，也可以删掉这些material。
+字体描边等效果可以用不同的material来实现，比如`dialogue_box.lua`中写了`text_material = 'outline'`，而`I18nFontConfig`中每种字体的`materials`里设置了`outline`和对应的material。如果你不需要描边等效果，也可以删掉这些material。
 
 要给自己生成的font asset创建新的material，可以在Project中找到font asset，打开图标上的小三角，在里面有一个material，选中它，点Inspector右上的齿轮图标，选择`Create Material Preset`。
 

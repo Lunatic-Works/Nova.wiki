@@ -3,13 +3,13 @@
 如果你要把制作组Lunatic Works和示例作品Colorless的名字改成自己的名字，可以在Unity Editor的Project Settings的Player中：
 
 1. 把`Company Name`和`Product Name`改成自己制作组和游戏的名字
-    * 这里填的东西不会在程序中使用，理论上支持中文、空格和各种奇怪的符号
+    * 这是在窗口标题等地方给玩家看的名字，理论上支持中文、空格和各种奇怪的符号
 2. 往下翻，把`Other Settings`中的`Bundle Identifier`改成自己制作组和游戏的名字
-    * 这是在操作系统和应用商店等程序中使用的名字，请遵守对应平台上bundle identifier的命名规范
+    * 这是在操作系统和应用商店后台等地方使用的名字，请遵守对应平台上bundle identifier的命名规范
 
-虽然Nova是开源的，但是仍然需要署名，请在你的游戏介绍或者制作人员名单之类的地方注明Lunatic Works和Nova的名字。
+虽然Nova是开源的，但是仍然需要署名，请在你的游戏介绍和制作人员名单之类的地方注明Lunatic Works和Nova的名字。
 
-如果你觉得`Assets/Resources/`文件夹里的子文件夹太多了，或者跟Unity的其他插件冲突了，可以把Nova用到的资源放到单独的子文件夹里。以下是需要修改的地方：（`.meta`文件的名字要跟着修改）
+如果你觉得`Assets/Resources/`文件夹里的子文件夹太多了，或者跟Unity的其他插件冲突了，可以把Nova用到的资源放到单独的子文件夹里。以下是需要修改的地方：（`.meta`文件要跟着移动）
 
 1. 在`Assets/Resources/`文件夹下新建一个子文件夹，比如游戏的名字
     * 这是在程序中使用的名字，建议只用英文字母，不要有空格
