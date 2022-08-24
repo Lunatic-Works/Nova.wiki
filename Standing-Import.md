@@ -42,7 +42,7 @@
 3. 在Inspector中的`Character Controller` component中：
     * 将`Lua Global Name`改成你的角色的名字（如`xiaoming`），脚本中使用的都是这个名字，注意大小写
     * 将`Image Folder`和`Voice Folder`改成对应的文件夹
-4. 打开`Assets/Nova/Lua/pose.lua`，在`pose`表中为角色定义一些pose，定义时靠右的部件在显示时靠上层，如：
+4. 打开`Assets/Nova/Lua/pose.lua`，在`pose` table中为角色定义一些pose，定义时靠右的部件在显示时靠上层，如：
 ```lua
 ['xiaoming'] = {
     ['normal'] = 'body+mouth_normal+eye_normal',
@@ -54,14 +54,5 @@
 
 * 在裁剪前和裁剪后，需要检查每个部件的`Max Size`是否大于图片的实际尺寸，如果不够就要增大`Max Size`
     * 否则，Unity会自动把图片缩小，裁剪功能会出问题（TODO：支持在自动缩小之后裁剪）
-* 在`Characters/SpriteMerger` game object的`Sprite Merger` component中：
-    * `Reference Size`是用于合成立绘的render texture尺寸
-        * 建议设为power of 2，也许有性能提升
-        * 你可以把render texture想象成一张画布，合成立绘的过程就是把部件放到画布上面，而画布的大小是有限的
-    * `Pixels Per Unit`越大，合成后的立绘在render texture中就会越大，太小的值会浪费render texture空间，太大的值会超出render texture边界
-        * 比如原图的尺寸是2400像素，裁剪后部件sprite的`Pixels Per Unit`是100，render texture的尺寸是2048像素，`SpriteMerger`的`Pixels Per Unit`就应该设为`100 / 2400 * 2048 ≈ 85`
-        * 如果`SpriteMerger`的`Pixels Per Unit`是50，合成后的立绘尺寸就只有`2400 / 100 * 50 = 1200`，render texture上的很多空间都浪费了
-        * 如果`SpriteMerger`的`Pixels Per Unit`是200，合成后的立绘尺寸就达到`2400 / 100 * 200 = 4800`，超出render texture的边界
-        * 一般所有角色可以共用一个`SpriteMerger`，如果确实难以统一尺寸，也可以创建多个
-* 在每个角色的game object的`Game Overlay Texture Changer` component中，可以设置一个`Actual Image Object`，然后用这个game object的transform来调节立绘的位置偏移量和大小
-    * 如果对一个角色的整套立绘进行大幅度改动，可以在这里调节位置偏移量和大小，而不用改动脚本，也不会影响其他角色
+* `Pixels Per Unit`越大，图片在画面中显示得就越小，一般保持默认值100即可
+    * 如果立绘显示出来的尺寸特别大或者特别小，可以检查`Pixels Per Unit`是否被改动过

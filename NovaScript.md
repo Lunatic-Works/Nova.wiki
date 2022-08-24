@@ -1,6 +1,6 @@
 # NovaScript脚本语言
 
-## 基础
+## 基本格式
 
 Nova的脚本格式称为NovaScript，主要由文本和Lua代码块组成。文件后缀名一般为`.txt`（需要被Unity识别为text asset），建议用支持Lua语法高亮的编辑器来编辑。
 
@@ -28,19 +28,19 @@ Nova的脚本格式称为NovaScript，主要由文本和Lua代码块组成。文
 
 `Tools/Scenarios/lint.py`可以用于检查脚本的一些常见问题。
 
-## Unity中的使用方法
+## Lua接口
 
-Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
+Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。修改Lua文件之后，打包游戏之前，需要在Unity Editor的上面的菜单中运行`Lua -> Copy Lua Files to Resources`，详见[游戏打包时的注意事项](https://github.com/Lunatic-Works/Nova/wiki/Build)。
 
 我们目前使用的Lua绑定库为[ToLua#](https://github.com/topameng/tolua)，它使用的Lua语言版本为LuaJIT，与Lua 5.1完全兼容，Lua 5.2的特性只有一部分兼容。
 
-修改Lua文件之后，build游戏之前，需要在Unity Editor的上面的菜单中运行`Lua -> Copy Lua Files to Resources`，详见[程序打包时的注意事项](https://github.com/Lunatic-Works/Nova/wiki/Build)。
+把C#接口绑定到Lua的方法详见[Lua接口绑定](https://github.com/Lunatic-Works/Nova/wiki/Lua-Bind)。
 
-要把C#接口绑定到Lua，需要给class加一个`[ExportCustomType]` attribute，接下来就能给这个class中所有public的field、property和method生成Lua接口。
+## 调试
 
-修改C#接口之后，需要在Unity Editor的上面的菜单中运行`Lua -> Clear Wrap Files`，然后按提示重新生成Lua接口。
+在Unity Editor中运行游戏时，修改Lua文件或脚本之后，按R可以重新加载脚本，而不用重新运行游戏。
 
-在Unity Editor中运行游戏时，修改Lua文件或脚本之后，按R可以重新加载脚本，而不用重新运行游戏。但是由于一些缓存机制，重新加载的脚本可能会出现错误，这时需要在Unity Editor的上面的菜单中运行`Nova -> Clear Save Data`来清空存档。
+但是由于一些缓存机制，重新加载的脚本可能会出现错误，这时需要在Unity Editor的上面的菜单中运行`Nova -> Clear Save Data`来清空存档。
 
 如果一开始游戏，Unity Editor就闪退，也可以试试清空存档。
 

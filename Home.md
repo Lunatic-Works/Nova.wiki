@@ -1,11 +1,8 @@
 # Nova（能叶）框架的说明文档
 
-## 简介
-
-* [本仓库的目录结构](https://github.com/Lunatic-Works/Nova/wiki/Repo-Structure)
-
 ## 使用说明
 
+* [本仓库的目录结构](https://github.com/Lunatic-Works/Nova/wiki/Repo-Structure)
 * [NovaScript脚本语言](https://github.com/Lunatic-Works/Nova/wiki/NovaScript)
 * [游戏命名时的注意事项](https://github.com/Lunatic-Works/Nova/wiki/Rename)
 * [背景图片导入](https://github.com/Lunatic-Works/Nova/wiki/Image-Import)
@@ -14,15 +11,16 @@
 * [语音](https://github.com/Lunatic-Works/Nova/wiki/Voice)
 * [头像](https://github.com/Lunatic-Works/Nova/wiki/Avatar)
 * [字体](https://github.com/Lunatic-Works/Nova/wiki/Font-Asset)
-* [程序打包时的注意事项](https://github.com/Lunatic-Works/Nova/wiki/Build)
+* [游戏打包时的注意事项](https://github.com/Lunatic-Works/Nova/wiki/Build)
 * [调试用的快捷键](https://github.com/Lunatic-Works/Nova/wiki/Cheat)
 
 ## 开发说明
 
 * [Nova框架的程序架构](https://github.com/Lunatic-Works/Nova/wiki/Framework-Architecture)
+* [Lua接口绑定](https://github.com/Lunatic-Works/Nova/wiki/Lua-Bind)
 * [演出系统](https://github.com/Lunatic-Works/Nova/wiki/Choreo)
 * [存档系统](https://github.com/Lunatic-Works/Nova/wiki/Restoration)
 * [关于shader的说明](https://github.com/Lunatic-Works/Nova/wiki/Shader)
-* [翻译系统](https://github.com/Lunatic-Works/Nova/wiki/I18n)
-* [在Nova中插入小游戏](https://github.com/Lunatic-Works/Nova/wiki/Minigame)
+* [多语言支持](https://github.com/Lunatic-Works/Nova/wiki/I18n)
+* [小游戏](https://github.com/Lunatic-Works/Nova/wiki/Minigame)
 * [TODO List](https://github.com/Lunatic-Works/Nova/wiki/TODO)

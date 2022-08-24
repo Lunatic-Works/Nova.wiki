@@ -11,7 +11,7 @@
     * 动画系统：`Animation/`
     * 特效系统：`VFX/`，对shader和material的绑定
     * 设置系统：`ConfigManager.cs`
-    * 翻译系统：`I18n.cs`
+    * 多语言支持：`I18n.cs`
     * 输入与快捷键管理：`Input/`
 * 前端部分：`Assets/Nova/Sources/Scripts/`
     * 演出组件：`Controllers/`
@@ -39,7 +39,7 @@
         * 警告框：`Views/AlertController.cs`
         * 通知框：`Views/NotificationController.cs`
         * UI动画：`Transition/`
-        * 翻译组件：`I18n/`
+        * 多语言组件：`I18n/`
     * 其他功能
         * 自动存档：`AutoSave.cs`
         * 自动语音：`AutoVoice.cs`

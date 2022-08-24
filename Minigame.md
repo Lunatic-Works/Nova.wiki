@@ -1,4 +1,4 @@
-# 在Nova中插入小游戏
+# 小游戏
 
 `minigame.lua`中的`minigame`函数封装了调用小游戏的整个流程。具体的例子可以参考`Assets/Resources/Scenarios/test_minigame.txt`。
 
