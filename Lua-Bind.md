@@ -10,7 +10,7 @@
     * 这个class中所有public的constant、field、property和method都会生成对应的Lua接口
     * 如果某个field、property或method的输入或输出的类型不是C#内置的类型，也不是自定义的标了`[ExportCustomType]`的类型，而是Unity提供的类型等等，则需要在`CustomSettings._customTypeList`中定义
 4. 在class的`Awake`中写上`LuaRuntime.Instance.BindObject("dialogueBoxController", this);`，之后在C#中创建实例时，就会把这个C# object绑定到名字叫`dialogueBoxController`的Lua object
-    * 这个Lua object默认放在`__Nova`这个table中，所以在Lua中要用`__Nova.dialogueBoxController`来获取（详见`dialogue_box.lua`）
+    * 为了避免太多的全局变量，这个Lua object默认放在`__Nova`这个table中，所以在Lua中要用`__Nova.dialogueBoxController`来获取（详见`dialogue_box.lua`）
     * 有些更加常用的class（如`SpriteController`）为了方便，写了`LuaRuntime.Instance.BindObject(luaGlobalName, this, "_G");`，就是把Lua object作为全局变量（放在`_G` table中），在Lua中可以直接写`bg`来获取这个Lua object，而不用写`__Nova`
 5. 在Lua中使用这个object
     * 用`__Nova.dialogueBoxController.rect`来调用property

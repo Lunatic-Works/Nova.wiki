@@ -52,12 +52,12 @@
 
 * Global save header：只包含一条记录（`GlobalSave`），存储存档版本、下面两条链表的metadata、全局变量等信息
     * 这些信息需要更新，由于整条链表只有一条记录，即使不是定长的也可以更新
-* Reached链表：包含2种记录
+* Reached链表：包含两种记录
     * `ReachedDialogueData`：一条已读对话的信息，包括该对话的语音信息（`voices`）、文本是否需要插值（`needInterpolate`）
         * 用于在快进时判断是否已读，以及在读档时恢复log界面
         * 这些信息是全局的，不依赖于变量
     * Reached end：一个`string`，表示一个已读结局的名称，同样是全局的
-* Checkpoint链表：包含3种记录，存储游戏历史中的所有状态
+* Checkpoint链表：包含三种记录，存储游戏历史中的所有状态
     * `NodeRecord`：表示节点历史中的一段
     * Checkpoint header：一个`int`，表示一个checkpoint对应的对话序号
         * 这是为了便于查找某条对话的上一个checkpoint，避免在遍历链表时反序列化整个checkpoint
@@ -74,10 +74,10 @@
     * 跳转到一个新的节点时，创建一个`NodeRecord`，作为当前`NodeRecord`的child
     * 在剧情分支处，跳转到不同的节点时，创建不同的`NodeRecord`
         * 如果跳转到同一个节点，即使是不同的选项，也不会创建新的`NodeRecord`
-        * TODO：这里需要`variablesHash`吗，相同的节点历史应该会产生相同的局部变量
 * 同一个节点内也可能会产生多个`NodeRecord`，目前有两种情况：
     * 一条对话的脚本可能在相同的初始状态下产生不同的结果，比如小游戏
-    * 当前`NodeRecord`所覆盖的checkpoint范围不处于链表末尾，但是需要添加新的Checkpoint
+        * 这时根据不同的`variablesHash`创建不同的`NodeRecord`
+    * 当前`NodeRecord`所覆盖的checkpoint范围不处于链表末尾，但是需要添加新的checkpoint
     * 这两种情况都会调用`GameState.AppendSameNode`增加一个新的`NodeRecord`，作为当前`NodeRecord`的child
 * 一个时刻的全部节点历史由树根到当前`NodeRecord`的路径所覆盖，`GameState.GetDialogueHistory`返回这个迭代器
 * 存档文件中的`NodeRecord`需要更新，必须保持长度不变，所以由我们手动序列化
