@@ -28,6 +28,7 @@
 
 ### 比较独立的功能
 
+* Monkey test
 * 图片/音乐鉴赏的配置文件支持纯文本导入/导出
 * 局域网内同步存档
 * 语音收藏
@@ -64,8 +65,8 @@
 * 预加载选项图片
 * 图片和音乐的metadata需要`id`吗
 * 紧 急 回 避
-* 配置asmdef
-    * 支持给不在namespace Nova下的class生成Lua wrap files
+* 支持给不在namespace Nova下的class生成Lua wrap files
+* 给ToLua#添加asmdef
 * Dispose `DialogueEntry.actions`中的`LuaFunction`
 * 文本插值支持多语言
 * Parse脚本之后检查`jump_to`和`branch`跳转到的节点存在
@@ -83,13 +84,12 @@
 * 频繁修改全局变量可能会导致存档损坏
 * 通知框的数量超出屏幕之后上面的文字显示有问题
 * iOS上ReadPixels有问题？
+* 默认中文与英文字体的字形不一致
 
 ## 已经有人在做的
 
-* Monkey test
 * 优化存档速度和体积
     * 用JSON来序列化存档
-    * 读档时按需读取
     * 存档时删除不会再被读取的对话，以防止随机数造成大量分支
 * 自动存档
     * 读档/log回跳/返回标题/退出游戏/5分钟内没有存档时
