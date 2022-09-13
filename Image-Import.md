@@ -14,7 +14,7 @@
 7. 在Project中依次选中每个image group asset：
     * 在Inspector中拖动`Images`列表里的条目，设置它们在一组中显示的顺序
     * 依次选中每个条目，在`Display Names`中设置每种语言下显示的名称（TODO：目前的UI里没有用到，可以先不管）
-    * 如果图片的宽高比不是默认值，可以调节`Snapshot Offset`和`Snapshot Scale`，设置缩略图裁剪框的大小
+    * 如果图片的宽高比不是默认值，可以调节`Snapshot Offset`和`Snapshot Scale`，设置缩略图裁剪框的尺寸
 8. 在Project中选中`ImageGroupList.asset`，在Inspector中：
     * 点击`Validate Groups`，确认所有图片的缩略图宽高比正确
     * 点击`Generate Snapshot for All Groups`，给所有图片创建缩略图
