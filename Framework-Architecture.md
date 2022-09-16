@@ -24,7 +24,8 @@
         * Prefab加载：`PrefabLoader.cs`
         * 时间轴：`TimelineController.cs`
         * 视频：`VideoController.cs`
-    * 立绘合成：`Graphics/`
+    * 渲染流程：`Graphics/`
+        * 包括立绘合成、多个摄像机的画面合成、画面缩放
     * 立绘裁剪：`StandingCropping/`
     * UI：`UI/`
         * 对话框：`Views/DialogueBoxController.cs`、`Dialogue/`
@@ -43,7 +44,5 @@
     * 其他功能
         * 自动存档：`AutoSave.cs`
         * 自动语音：`AutoVoice.cs`
-        * 摄像机遮罩：`CameraOverlayMask.cs`
-        * 画面缩放：`GameRenderManager.cs`
         * 脚本热加载：`ReloadScript.cs`
         * 文字排版：`TextProxy.cs`
