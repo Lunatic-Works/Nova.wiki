@@ -34,6 +34,6 @@
     * `Voices/`：语音，每名角色各有一个子文件夹
     * `LocalizedResourcePaths.txt`：其他语言版本资源文件的记录，由`Tools/Resources/generate_localized_paths.py`生成
 * `Assets/Scenes/`：场景，只需要一个`Main.unity`
-* `Assets/StandingsUncropped/`：未裁剪的立绘部件，详见[头像](https://github.com/Lunatic-Works/Nova/wiki/Avatar)
+* `Assets/StandingsUncropped/`：未裁剪的立绘部件，详见[立绘导入](https://github.com/Lunatic-Works/Nova/wiki/Standing-Import#立绘导入)
 * `Assets/TextMesh Pro/`：TextMeshPro使用的文件
 * `Tools/`：制作游戏时提供方便的Python脚本

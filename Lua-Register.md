@@ -1,4 +1,4 @@
-# Lua接口绑定
+# Lua接口注册
 
 要把C#接口绑定到Lua，以`DialogueBoxController`为例：
 

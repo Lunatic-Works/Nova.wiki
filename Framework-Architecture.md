@@ -2,14 +2,15 @@
 
 * 核心部分：`Assets/Nova/Sources/Core/`
     * 脚本解析：`ScriptParsing/`
-    * Lua运行时与绑定：`LuaRuntime.cs`
+    * Lua运行时：`LuaRuntime.cs`
     * 游戏状态：`GameState.cs`
     * 一条对话之内的状态：`DialogueState.cs`
     * 存档系统：`Restoration/`
     * 脚本变量系统：`Variables.cs`
     * 资源加载与缓存：`AssetLoader.cs`
     * 动画系统：`Animation/`
-    * 特效系统：`VFX/`，对shader和material的绑定
+    * 特效系统：`VFX/`
+        * 包括对shader和material的绑定
     * 设置系统：`ConfigManager.cs`
     * 多语言支持：`I18n.cs`
     * 输入与快捷键管理：`Input/`
