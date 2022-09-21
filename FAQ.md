@@ -1,0 +1,15 @@
+# 常见问题
+
+* **怎么改标题界面的背景音乐？**
+
+    在Unity Editor的Hierarchy里选中`UI/TitleView`，在Inspector中的`TitleController`中的`bgmName`和`bgmVolume`中修改。
+
+* **对话框的字体改了没用怎么办？**
+
+    我们需要给每种语言定义对应的字体（就算只有一种语言也要定义，否则要改的地方更多），以及给每种字体定义描边等效果。在Unity Editor的Hierarchy里选中`UI`，在Inspector中的`I8nFontConfig`中做相应的修改，详见[字体](https://github.com/Lunatic-Works/Nova/wiki/Font-Asset)。
+
+* **对话框的字体大小改了没用怎么办？**
+
+    在`Assets/Nova/Settings/Definitions.json`里的`FontSize`中修改，然后玩家可以在设置界面中调整。
+
+还有一些理论上不归Nova管，但是使用中可能遇到的问题，请看[关于Unity的杂七杂八的问题](https://github.com/Lunatic-Works/Nova/issues/6)与[关于Lua的杂七杂八的问题](https://github.com/Lunatic-Works/Nova/issues/5)。
