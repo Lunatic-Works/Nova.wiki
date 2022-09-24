@@ -20,4 +20,4 @@
     * 点击`Generate Snapshot for All Groups`，给所有图片创建缩略图
 9. 在Project中的`Snapshots/`文件夹下选中所有缩略图，在Inspector中将`Texture Type`设为`Sprite (2D and UI)`，并设置合适的压缩格式（TODO：自动完成这一步）
 
-图片鉴赏界面中的图片一开始是未解锁的，在游戏中遇到之后才会解锁。如果一组中的图片没有全部解锁，会用第一张已解锁的图片作为整组的缩略图。在Unity Editor中调试时，在图片鉴赏界面中按左Shift键可以暂时解锁所有图片，详见[调试用的快捷键](https://github.com/Lunatic-Works/Nova/wiki/Cheat)。
+图片鉴赏界面中的图片一开始是未解锁的，在游戏中遇到之后才会解锁。如果一组中的图片没有全部解锁，会用第一张已解锁的图片作为整组的缩略图。在Unity Editor中调试时，在图片鉴赏界面中按Ctrl键可以暂时解锁所有图片，详见[调试用的快捷键](https://github.com/Lunatic-Works/Nova/wiki/Cheat)。
