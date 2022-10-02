@@ -177,7 +177,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。修改Lua文件之�
 * 可以把一些常用的动画写成函数放在`animation_presets.lua`里
 * 详见[演出系统](https://github.com/Lunatic-Works/Nova/wiki/Choreo)
 
-## 动画高层接口 animation_high_level.lua
+## 动画 animation_high_level.lua
 
 * 动画等待 `anim:wait(duration)`
     * `duration`以秒为单位
@@ -207,7 +207,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。修改Lua文件之�
     * `easing`为`{start_slope, target_slope}`，表示开始和结束时的速度
         * 0表示开始时从静止加速/结束时减速到静止，1表示匀速运动，可以小于0或大于1
         * 如果两者相同，可以只写一个数
-        * 如果需要更复杂的动画曲线，可以写`{func_name, args...}`，并在`animation.lua`中的`easing_func_name_map`里绑定`func_name`对应的`EasingFunction`，`EasingFunction`在`AnimationEntry.cs`中定义
+        * 如果需要更复杂的动画曲线，可以写`{func_name, args...}`，并在`animation_high_level.lua`中的`easing_func_name_map`里绑定`func_name`对应的`EasingFunction`，`EasingFunction`在`AnimationEntry.cs`中定义
     * `duration, easing`可省略，默认`duration`为1，`easing`为`{0, 0}`
 * 改变颜色 `tint(obj, color)`
 * 动画改变颜色 `anim:tint(obj, color, duration, easing)`
@@ -215,10 +215,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。修改Lua文件之�
     * `tint`一般用于短期改变颜色，`env_tint`一般用于黄昏、夜晚等效果，实际的颜色为`tint`与`env_tint`的乘积
 * 动画改变环境颜色 `anim:env_tint(obj, color, duration, easing)`
 * 具体的例子可以参考`Assets/Resources/Scenarios/tut05.txt`
-
-## 动画低层接口 animation.lua
-
-TODO
+* 更低层的接口详见`animation.lua`
 
 ## 转场与特效 transition.lua
 

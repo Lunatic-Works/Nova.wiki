@@ -20,6 +20,7 @@
 * [Nova框架的程序架构](https://github.com/Lunatic-Works/Nova/wiki/Framework-Architecture)
 * [Lua接口注册](https://github.com/Lunatic-Works/Nova/wiki/Lua-Register)
 * [演出系统的设计](https://github.com/Lunatic-Works/Nova/wiki/Choreo)
+* [存档系统注册](https://github.com/Lunatic-Works/Nova/wiki/Restoration-Register)
 * [存档系统的设计](https://github.com/Lunatic-Works/Nova/wiki/Restoration)
 * [关于shader的说明](https://github.com/Lunatic-Works/Nova/wiki/Shader)
 * [多语言支持](https://github.com/Lunatic-Works/Nova/wiki/I18n)
