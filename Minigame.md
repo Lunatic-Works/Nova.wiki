@@ -27,5 +27,5 @@
 
 1. 在小游戏的controller class里写一个`Show`函数，用来显示小游戏的UI
 2. 按照[Lua接口注册](https://github.com/Lunatic-Works/Nova/wiki/Lua-Register)生成这个class的Lua接口
-5. 在Lua中调用`__Nova.小游戏名字:Show()`，就会显示小游戏的UI，代替`show(prefab_loader, prefab_name)`
-6. 你需要自己调用`minigame`函数中用到的其他东西
+3. 在Lua中调用`__Nova.小游戏名字:Show()`，就会显示小游戏的UI，代替`show(prefab_loader, prefab_name)`
+4. 你需要自己调用`minigame`函数中用到的其他东西
