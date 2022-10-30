@@ -11,7 +11,8 @@
 * [语音](https://github.com/Lunatic-Works/Nova/wiki/Voice)
 * [头像](https://github.com/Lunatic-Works/Nova/wiki/Avatar)
 * [字体](https://github.com/Lunatic-Works/Nova/wiki/Font-Asset)
-* [游戏打包时的注意事项](https://github.com/Lunatic-Works/Nova/wiki/Build)
+* [模拟测试](https://github.com/Lunatic-Works/Nova/wiki/Mock-Test)
+* [游戏打包](https://github.com/Lunatic-Works/Nova/wiki/Build)
 * [调试用的快捷键](https://github.com/Lunatic-Works/Nova/wiki/Cheat)
 * [常见问题](https://github.com/Lunatic-Works/Nova/wiki/FAQ)
 
