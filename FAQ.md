@@ -1,6 +1,6 @@
 # 常见问题
 
-* **怎么改标题界面的背景音乐？**
+* **标题界面的背景音乐怎么改？**
 
     在Unity Editor的Hierarchy里选中`UI/TitleView`，在Inspector中的`TitleController`中的`bgmName`和`bgmVolume`中修改。
 
@@ -11,5 +11,9 @@
 * **对话框的字体大小改了没用怎么办？**
 
     在`Assets/Nova/Settings/Definitions.json`里的`FontSize`中修改，然后玩家可以在设置界面中调整。
+
+* **快进时画面扭曲的特效怎么改？**
+
+    可以修改`Assets/Nova/Sources/Scripts/UI/FastForwardVFX.cs`，这个component挂在`UI`这个game object上
 
 还有一些理论上不归Nova管，但是使用中可能遇到的问题，请看[关于Unity的杂七杂八的问题](https://github.com/Lunatic-Works/Nova/issues/6)与[关于Lua的杂七杂八的问题](https://github.com/Lunatic-Works/Nova/issues/5)。
