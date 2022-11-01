@@ -3,7 +3,7 @@
 我们可以随机生成大量的玩家输入，以检查游戏中的一些问题。
 
 1. 在Unity Editor中开始游戏
-2. 在Hierarchy中选中`DebugUtils`，在Inspector中找到`Nova Mock Input` component，把它启用（选中左上角的方框）
+2. 在Hierarchy中选中`DebugUtils`，在Inspector中找到`Mock Input` component，把它启用（选中左上角的方框）
 3. Nova会开始随机进行各种操作，你可以观察Console中是否有报错信息，以及画面上的内容是否正常。目前支持的操作包括：
     * 从标题界面开始游戏
     * 前进
