@@ -9,7 +9,7 @@
 4. 生成其他语言的资源文件：运行`Tools/Resources/generate_localized_paths.py`
 5. 生成shader：运行`Tools/Resources/generate_shaders.py`
 
-Project Settings里的[`Managed Stripping Level`](https://docs.unity3d.com/Manual/ManagedCodeStripping.html)一般可以设成Low，但是不能设成Medium或以上，否则会丢掉解析JSON需要的一些代码。
+Project Settings里的[`Managed Stripping Level`](https://docs.unity3d.com/Manual/ManagedCodeStripping.html)必须设成Disabled，否则会丢掉解析JSON需要的一些代码。
 
 Build Settings里的`Compression Method`设为LZ4HC可以减小打包的体积，但是可能会影响Steam等平台的增量更新功能。（TODO：以后我们会支持Addressables）
 
