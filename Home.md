@@ -18,7 +18,7 @@
 
 ## 开发说明
 
-* [Nova框架的程序架构](https://github.com/Lunatic-Works/Nova/wiki/Framework-Architecture)
+* [Nova框架的程序架构](https://github.com/Lunatic-Works/Nova/wiki/Architecture)
 * [Lua接口注册](https://github.com/Lunatic-Works/Nova/wiki/Lua-Register)
 * [演出系统的设计](https://github.com/Lunatic-Works/Nova/wiki/Choreo)
 * [存档系统注册](https://github.com/Lunatic-Works/Nova/wiki/Restoration-Register)
