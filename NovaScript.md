@@ -68,10 +68,9 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。修改Lua文件之�
         * 如果`cond`是字符串，就会把它parse成表达式，然后转换成返回这个表达式的函数
         * `cond`必须返回boolean，我们不会进行类型转换，因为Lua会把任何数字和字符串转换为true
     * 具体的例子可以参考`Assets/Resources/Scenarios/test_branch.txt`
-* 设置开始位置 `is_start(name)`
-    * `name`是一个字符串，表示程序内部使用的开始位置名称，目前没什么用
-* 设置一开始就解锁的开始位置 `is_unlocked_start(name)`
-* 设置默认开始位置 `is_default_start(name)`
+* 设置开始位置 `is_start()`
+* 设置一开始就解锁的开始位置 `is_unlocked_start()`
+* 设置默认开始位置 `is_default_start()`
     * 一个游戏中有且只有一个默认开始位置，它是一开始就解锁的
     * 在标题界面点击“开始游戏”时，如果只有一个开始位置已经解锁，就会跳过章节选择界面，直接进入游戏
 * 设置结局 `is_end(name)`
