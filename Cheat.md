@@ -8,6 +8,7 @@
 * 在游戏中：
     * R：重新加载脚本，并且从当前章节的开头运行到当前位置
         * 脚本很多的时候重新加载会比较卡，可以在`Assets/Nova/Lua/script_loader.lua`中的`only_included_scenario_names`设置某些节点的名称，就会只加载这些节点
+        * 只有当Unity Editor的Preferences中的`Script Changes While Playing`设为`Recompile And Continue Playing`时才有用
     * ←：回到上一条对话
     * =：回到当前章节的开头
     * [：跳到上一章节的开头

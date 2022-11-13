@@ -12,7 +12,7 @@ Nova的转场（`trans`、`trans2`）和特效（`vfx`）的实现方式是用`M
 * `_T`：控制特效的显示程度，0为完全不显示，1为完全显示
     * 对于第一类转场，`_T`从1变到0，`_T = 1`时显示`_SubTex`，`_T = 0`时显示`_MainTex`
     * 对于第二类转场，先把`_T`从0变到1，再把`_MainTex`换成转场后的图像，再把`_T`从1变到0
-    * `vfx`动画一般只需要控制`_T`，如果需要分别控制各个property，可以用`vfx_free`
+    * `vfx`动画一般只需要控制`_T`，如果需要分别控制各个property，可以用`vfx_multi`
 
 ## Shader proto与shader variant
 
