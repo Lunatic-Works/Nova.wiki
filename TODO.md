@@ -13,7 +13,7 @@
 * 资源系统迁移到Addressables
     * `AssetLoader.Load`从Addressables里读东西
 * 支持加载未打包的文件，以方便制作mod
-* 动画系统迁移到(unity-tweens)[https://github.com/jeffreylanters/unity-tweens]，或者其他更合适的包（不用DOTween是因为它的开源协议与MIT协议不兼容）
+* 动画系统迁移到[unity-tweens](https://github.com/jeffreylanters/unity-tweens)，或者其他更合适的包（不用DOTween是因为它的开源协议与MIT协议不兼容）
 
 ### 图形
 
