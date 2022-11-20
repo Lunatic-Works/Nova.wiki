@@ -109,6 +109,6 @@
 ## TODO List
 
 * 完成对随机数的支持
-* 跨record压缩
+* 固实压缩一条链表内的多条记录
 * `NodeRecord`存储完整的局部变量，不要只存储hash
 * `LogEntryRestoreData`使用树状数组可以降低到O(n log n)的存储空间，但需要反序列化O(log n)个checkpoint
