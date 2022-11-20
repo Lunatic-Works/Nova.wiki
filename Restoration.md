@@ -62,7 +62,7 @@
     * Checkpoint header：一个`int`，表示一个checkpoint对应的对话序号
         * 这是为了便于查找某条对话的上一个checkpoint，避免在遍历链表时反序列化整个checkpoint
     * Checkpoint：即序列化的`GameStateCheckpoint`，和checkpoint header成对出现
-* 可能的节点历史的数量随着分支选项和小游戏结果的数量增加而指数增长，但是我们只会记录玩家遇到过的节点历史，因此在最坏情况下，存档文件的大小随着游玩时间而线性增长
+* 可能的节点历史的数量随着选项和小游戏结果的数量增加而指数增长，但是我们只会记录玩家遇到过的节点历史，因此在最坏情况下，存档文件的大小随着游玩时间而线性增长
 
 ## Node record
 

@@ -8,7 +8,7 @@ Nova的脚本格式称为NovaScript，主要由文本和Lua代码块组成。文
 
 一部作品的脚本由许多节点（node）组成。脚本可以被拆分为多个文件，一个文件中可以有多个节点。脚本解析的结果与读取文件的顺序无关。
 
-每个节点的开头和结尾处各有一个提前代码块（eager execution block），语法为`@<| ... |>`。它记录着关于节点的信息，比如每一章的标题和分支选项等等，在游戏开始之前执行。
+每个节点的开头和结尾处各有一个提前代码块（eager execution block），语法为`@<| ... |>`。它记录着关于节点的信息，比如每一章的标题和选项等等，在游戏开始之前执行。
 
 一个节点中可以有许多“条”对话（dialogue entry）。每条对话可以包括一个延迟代码块（lazy execution block），语法为`<| ... |>`，以及一些文本。延迟代码块记录着这条对话对应的演出代码，在游戏过程中执行。
 
@@ -53,7 +53,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。修改Lua文件之�
     * `display_name`可省略，如果这个文件中还没有定义过`display_name`，则默认与`name`相同，否则默认为上一个`display_name`
 * 设置跳转 `jump_to(dest)`
     * `dest`是一个字符串，表示目标节点的名称
-* 设置分支 `branch(branches)`
+* 设置剧情分支 `branch(branches)`
     * `branches`是一个array，每个元素是一个table，它的key有`dest, text, mode, cond`
     * `dest`是一个字符串，表示目标节点的名称
     * `text`是一个字符串，表示显示在按钮上的文本
@@ -70,8 +70,6 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。修改Lua文件之�
     * 具体的例子可以参考`Assets/Resources/Scenarios/test_branch.txt`
 * 设置开始节点 `is_start()`
 * 设置一开始就解锁的开始节点 `is_unlocked_start()`
-* 设置默认开始节点 `is_default_start()`
-    * 一个游戏中有且只有一个默认开始节点，它是一开始就解锁的
     * 在标题界面点击“开始游戏”时，如果只有一个开始节点已经解锁，就会跳过章节选择界面，直接进入游戏
 * 设置调试节点`is_debug()`
     * 调试节点正常情况下不会出现在章节选择界面中，当按Ctrl键解锁所有章节时才会出现
