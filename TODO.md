@@ -12,6 +12,7 @@
 
 * 资源系统迁移到Addressables
     * `AssetLoader.Load`从Addressables里读东西
+    * [linsyking/Nova-WXM](https://github.com/linsyking/Nova-WXM)实现了一部分
 * 支持加载未打包的文件，以方便制作mod
 * 动画系统迁移到[unity-tweens](https://github.com/jeffreylanters/unity-tweens)，或者其他更合适的包（不用DOTween是因为它的开源协议与MIT协议不兼容）
 * 多语言支持迁移到Unity的Localization
