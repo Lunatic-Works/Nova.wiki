@@ -102,7 +102,7 @@
 * `LogEntry`：记录一条历史对话的`nodeOffset`、`checkpointOffset`、`dialogueIndex`
     * 在log界面中回跳时，提供这些信息就能恢复该历史对话
 * `LogEntryRestoreData`：记录一条历史对话插值后的文本
-    * 不需要插值的文本通过`FlowChartTree`得到
+    * 不需要插值的文本通过`FlowChartGraph`得到
     * 每个checkpoint中存储当前log界面中全部的`LogEntryRestoreData`，这是为了避免在读档时反序列化太多的checkpoint，但相应地需要O(n^2)的存储空间
 * 历史对话中的语音通过`ReachedDialogueData`得到
 
