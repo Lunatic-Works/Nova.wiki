@@ -35,7 +35,7 @@ Shader proto中还有一些关键词会被替换，实现详见`generate_shaders
 * `$VARIANT_TAGS$`：variant对应的混合模式
 * `$VARIANT_RGB$`：对于Multiply和Screen，在输出颜色之前把alpha应用到RGB通道
     * 对于其他variant，什么都不做
-* `$DEF_GSCALE$`：对于PP，定义一个变量`_GScale`，`GameRenderManager`会将它设为窗口的缩放倍数
+* `$DEF_GSCALE$`：对于PP，定义一个变量`_GScale`，`RenderManager`会将它设为窗口的缩放倍数
     * 对于其他variant，什么都不做
 * `$GSCALE$`：对于PP，替换为`_GScale`，用于根据窗口缩放调整模糊半径等参数
     * 对于其他variant，替换为1.0

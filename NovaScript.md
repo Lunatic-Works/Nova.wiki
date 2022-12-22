@@ -4,7 +4,7 @@
 
 Nova的脚本格式称为NovaScript，主要由文本和Lua代码块组成。文件后缀名一般为`.txt`（需要被Unity识别为text asset），建议用支持Lua语法高亮的编辑器来编辑。
 
-脚本文件一般放在`Assets/Resources/Scenarios/`文件夹下，文件位置在`GameController.prefab`中由`GameState.scriptPath`设置。
+脚本文件一般放在`Assets/Resources/Scenarios/`文件夹下，文件位置在`NovaController.prefab`中由`GameState.scriptPath`设置。
 
 一部作品的脚本由许多节点（node）组成。脚本可以被拆分为多个文件，一个文件中可以有多个节点。脚本解析的结果与读取文件的顺序无关。
 

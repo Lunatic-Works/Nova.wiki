@@ -15,7 +15,7 @@
     * 这是在程序中使用的名字，建议只用英文字母，不要有空格
 2. 把`Backgrounds/`、`BGM/`、`Branches/`、`Faces/`、`Foregrounds/`、`Scenarios/`、`Sounds/`、`Standings/`、`UIImages/`、`Videos/`、`Voices/`这些文件夹移到那个子文件夹里
 3. 在Unity Editor的Hierarchy中：
-    * 在`NovaCreator`中，打开`NovaGameController`，把`Script Path`改成对应的文件夹
+    * 在`NovaCreator`中，打开`NovaController`，把`Script Path`改成对应的文件夹
     * 在`UI/DialogueView/DialoguePanel/Avatar`中，把`Image Folder`改成对应的文件夹
     * 在`UI/DialogueView/BranchPanel/Branch`中，把`Image Folder`改成对应的文件夹
     * 在`Sprites, Characters, Timeline, Audios, Video`等game object中修改对应的文件夹
