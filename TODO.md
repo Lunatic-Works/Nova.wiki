@@ -80,7 +80,6 @@
 * 预加载头像
 * 预加载选项图片
 * 图片和音乐的metadata需要`id`吗
-* Dispose `DialogueEntry.actions`中的`LuaFunction`
 * 文本插值支持多语言
 * Parse脚本之后检查`jump_to`和`branch`跳转到的节点存在
 * 图片鉴赏中的缩略图支持多语言
