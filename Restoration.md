@@ -33,7 +33,7 @@
 
 ## 存档文件的块结构
 
-* 存档文件（`global.nsav`）按固定大小分块（`CheckpointBlock`，默认为4 kB）
+* 存档文件（`global.nsav`）按固定长度分块（`CheckpointBlock`，默认为4 kB）
     * 这是为了提高存读档的速度，避免每次都把所有东西序列化一遍，而且因为文件系统的随机读写不一定靠谱，我们需要自己做分块
 * 块的更新缓存在内存中（`CheckpointSerializer.cachedBlocks`），只在特定时候回写到硬盘（`CheckpointSerializer.Flush`）
 * 块与块之间以单链表连接，一条链表表示一段连续数据
@@ -62,7 +62,7 @@
     * Checkpoint header：一个`int`，表示一个checkpoint对应的对话序号
         * 这是为了便于查找某条对话的上一个checkpoint，避免在遍历链表时反序列化整个checkpoint
     * Checkpoint：即序列化的`GameStateCheckpoint`，和checkpoint header成对出现
-* 可能的节点历史的数量随着选项和小游戏结果的数量增加而指数增长，但是我们只会记录玩家遇到过的节点历史，因此在最坏情况下，存档文件的大小随着游玩时间而线性增长
+* 可能的节点历史的数量随着选项和小游戏结果的数量增加而指数增长，但是我们只会记录玩家遇到过的节点历史，因此在最坏情况下，存档文件的体积随着游玩时间而线性增长
 
 ## Node record
 

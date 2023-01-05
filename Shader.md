@@ -27,6 +27,7 @@ Shader variant有如下几种：
 * Multiply：用于sprite，与背景混合时变暗
 * Screen：用于sprite，与背景混合时变亮
 * PP：用于摄像机的post processing stack，没有需要混合的背景，会根据窗口缩放调整模糊半径等参数
+* Premul：用于渲染流程，`_MainTex`的RGB已经与alpha相乘
 
 如果shader proto的第一行是`VARIANTS: 某些variant，用英文逗号分隔`（比如`ShowSecondTexture.shaderproto`），则只会生成那些variant，否则默认生成所有variant。
 
