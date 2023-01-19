@@ -9,7 +9,8 @@
     * 如果需要：
         1. 把`secondaryConfigKeyName`改成对应的名字（如`XiaomingVoice`）
         2. 在`Assets/Nova/Settings/Definitions.json`中增加这个设置项
-        3. 在设置界面的UI中增加这个设置项，并把`Slider` game object的`Config Float Slider` component中的`Config Key Name`改成对应的名字
+        3. 在`Assets/Resources/LocalizedStrings/ChineseSimplified.json`和其他语言的版本中增加这个设置项的翻译
+        4. 在设置界面的UI中增加这个设置项，并把`Slider` game object的`Config Float Slider` component中的`Config Key Name`改成对应的名字
 
 ## 给角色设置自动语音
 
