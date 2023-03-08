@@ -21,7 +21,7 @@
 
 * 用texture streaming来加载图片，以减少内存占用
 * 支持Live2D/E-mote
-    * 有人知道有什么开源的框架可以用吗，比如Project AZUSA
+    * 有人知道有什么开源的框架可以用吗，比如Project AZUSA或者Inochi2D
 * 在手机和低端设备上自动降低分辨率和帧率
 
 ### UI/UX
