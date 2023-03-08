@@ -2,7 +2,7 @@
 
 * **标题界面的背景音乐怎么改？**
 
-    在Unity Editor的Hierarchy里选中`UI/TitleView`，在Inspector中的`TitleController`中的`bgmName`和`bgmVolume`中修改。
+    在Unity Editor的Hierarchy里选中`UI/MainUI/TitleView`，在Inspector中的`TitleController`中的`bgmName`和`bgmVolume`中修改。
 
 * **对话框的字体改了没用怎么办？**
 

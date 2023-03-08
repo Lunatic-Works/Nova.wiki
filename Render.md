@@ -25,7 +25,9 @@
 
 ## 画面缩放
 
-* `GameCamera`和`UICamera` game object上面有`CameraRenderTarget`，每个`CameraRenderTarget`里有一个`RenderTarget`
-    * `GameCamera`拍下3D场景中的所有东西，显示到`UI/Game` game object上的`RawImage`上
-    * 然后，`UICamera`拍下UI中的所有东西（`priority`在`GameCamera`之后），它的`RenderTarget.isFinal`为true，所以`RenderTarget`会作为`RenderManager.finalTarget`
+* `GameCamera`、`UICamera`和`PostUICamera` game object上面有`CameraRenderTarget`，每个`CameraRenderTarget`里有一个`RenderTarget`
+    * `GameCamera`拍下3D场景中的所有东西，显示到`UI/MainUI/GameView/GamePanel/Game` game object上的`RawImage`上
+    * `UICamera`拍下Layer为`UI`的所有东西（`priority`在`GameCamera`之后），显示到`UI/PostUI/AfterMainUI`
+        * 同时显示到`UI/PostUI/ButtonRing/BackgroundBlur`，用于实现鼠标菜单背景模糊效果
+    * `PostUICamera`拍下Layer为`PostUI`的所有东西（`priority`在`UICamera`之后），它的`RenderTarget.isFinal`为true，所以`RenderTarget`会作为`RenderManager.finalTarget`
 * 在`RenderManager.ExecuteOnRenderImageFeature`中，通过`Nova/VFX/Final Blit`这个shader，在游戏画面周围添加margin（黑边），显示到窗口上
