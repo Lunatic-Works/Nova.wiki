@@ -65,6 +65,7 @@
 * 立绘鉴赏
 * 立绘裁剪支持因为max size而缩小后的图片
 * 在脚本中支持类似于`姓名（表情）：：台词`的语法
+* 加载BGM时自动从完整的音乐素材生成loop部分
 * 音乐鉴赏单曲循环改成只循环loop部分
 * 重构`RectTransformAnimationProperty`和`OpacityAnimationProperty`，使其初始值的行为与其他AnimationProperty一致
 * 回跳时不一定停止所有动画
