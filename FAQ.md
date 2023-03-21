@@ -8,9 +8,15 @@
 
     我们需要给每种语言定义对应的字体（就算只有一种语言也要定义，否则要改的地方更多），以及给每种字体定义描边等效果。在Unity Editor的Hierarchy里选中`UI`，在Inspector中的`I8nFontConfig`中做相应的修改，详见[字体](https://github.com/Lunatic-Works/Nova/wiki/Font-Asset)。
 
-* **对话框的字体大小改了没用怎么办？**
+* **对话框的文字大小改了没用怎么办？**
 
     在`Assets/Nova/Settings/Definitions.json`里的`FontSize`中修改，然后玩家可以在设置界面中调整。
+
+* **对话框的文字颜色改了没用怎么办？**
+
+    在`Assets/Nova/Lua/dialogue_box.lua`里的`box_style_presets`中修改。
+
+    角色姓名和台词的颜色默认是相同的，如果需要不同，可以修改`DialogueBoxController.AppendDialogue`的代码。目前里面有一句`dialogueText.AddEntry`，其中角色姓名和台词的颜色都是`nowTextColor`。
 
 * **快进时画面扭曲的特效怎么改？**
 
