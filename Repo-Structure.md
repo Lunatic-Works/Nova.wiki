@@ -11,7 +11,7 @@
     * `Sources/`：C#代码
         * `Core/`：核心部分
         * `Exceptions/`：异常
-        * `Generate/`：生成的代码
+        * `Generated/`：生成的代码
         * `Scripts/`：前端部分
         * `ThirdParty/`：第三方依赖
     * `UI/`：UI使用的文件

@@ -20,7 +20,7 @@ Nova的转场（`trans`、`trans2`）和特效（`vfx`）的实现方式是用`M
 
 Shader proto放在`Assets/Nova/ShaderProtos/`文件夹下，生成的shader放在`Assets/Nova/Resources/Shaders/`文件夹下。
 
-`generate_shaders.py`同时会parse所有shader的property，保存到`Assets/Nova/Sources/Generate/ShaderInfoDatabase.cs`和`Assets/Nova/Lua/shader_info.lua`，用于在C#和Lua代码中读取这些metadata。
+`generate_shaders.py`同时会parse所有shader的property，保存到`Assets/Nova/Sources/Generated/ShaderInfoDatabase.cs`和`Assets/Nova/Lua/shader_info.lua`，用于在C#和Lua代码中读取这些metadata。
 
 Shader variant有如下几种：
 * Default：用于sprite，普通的shader，与背景按照alpha混合
