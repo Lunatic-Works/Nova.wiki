@@ -110,7 +110,6 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。修改Lua文件之�
     * 可以在`animation_presets.lua`中定义一些常用的`coord`和`color`
     * 可以先在Unity Editor中移动各种东西来尝试构图，再把数值写到脚本里
 * 隐藏图像 `hide(obj, fade)`
-* 设置渲染顺序 `set_render_queue(obj, to)`
 * 具体的例子可以参考`Assets/Resources/Scenarios/tut02.txt`
 
 ## 声音 audio.lua
