@@ -18,7 +18,7 @@
 * `Assets/Resources/`：需要打包的资源文件
     * `Backgrounds/`：背景图片
     * `BGM/`：背景音乐
-    * `Branches/`：选项图片
+    * `Choices/`：选项图片
     * `Faces/`：头像部件，每名角色各有一个子文件夹
     * `Foregrounds/`：前景图片
     * `LocalizedResources/`：其他语言版本的资源文件

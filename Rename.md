@@ -13,11 +13,11 @@
 
 1. 在`Assets/Resources/`文件夹下新建一个子文件夹，比如游戏的名字
     * 这是在程序中使用的名字，建议只用英文字母，不要有空格
-2. 把`Backgrounds/`、`BGM/`、`Branches/`、`Faces/`、`Foregrounds/`、`Scenarios/`、`Sounds/`、`Standings/`、`UIImages/`、`Videos/`、`Voices/`这些文件夹移到那个子文件夹里
+2. 把`Backgrounds/`、`BGM/`、`Choices/`、`Faces/`、`Foregrounds/`、`Scenarios/`、`Sounds/`、`Standings/`、`UIImages/`、`Videos/`、`Voices/`这些文件夹移到那个子文件夹里
 3. 在Unity Editor的Hierarchy中：
     * 在`NovaCreator`中，打开`NovaController`，把`Script Path`改成对应的文件夹
     * 在`UI/MainUI/GameView/GamePanel/GameUI/GameUIPanel/DefaultDialogueBox/DialoguePanel/Avatar`中，把`Image Folder`改成对应的文件夹
-    * 在`UI/MainUI/GameView/GamePanel/GameUI/GameUIPanel/BranchPanel/Branch`中，把`Image Folder`改成对应的文件夹
+    * 在`UI/MainUI/GameView/GamePanel/GameUI/GameUIPanel/ChoicePanel/Choices`中，把`Image Folder`改成对应的文件夹
     * 在`Sprites, Characters, Timeline, Audios, Video`等game object中修改对应的文件夹
 4. 在Unity Editor的Project中：
     * 打开`Assets/Resources/<子文件夹>/Backgrounds`，分别选中每个image group asset，再在Inspector中分别选中每张图片，在`Resource Path`中修改对应的文件夹

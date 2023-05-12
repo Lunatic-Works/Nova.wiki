@@ -62,7 +62,7 @@
     * Checkpoint header：一个`int`，表示一个checkpoint对应的对话序号
         * 这是为了便于查找某条对话的上一个checkpoint，避免在遍历链表时反序列化整个checkpoint
     * Checkpoint：即序列化的`GameStateCheckpoint`，和checkpoint header成对出现
-* 可能的节点历史的数量随着选项和小游戏结果的数量增加而指数增长，但是我们只会记录玩家遇到过的节点历史，因此在最坏情况下，存档文件的体积随着游玩时间而线性增长
+* 可能的节点历史的数量随着分支和小游戏结果的数量增加而指数增长，但是我们只会记录玩家遇到过的节点历史，因此在最坏情况下，存档文件的体积随着游玩时间而线性增长
 
 ## Node record
 
@@ -73,7 +73,7 @@
 * 所有`NodeRecord`组成一棵树，通过child-sibling表示法存储
     * 跳转到一个新的节点时，创建一个`NodeRecord`，作为当前`NodeRecord`的child
     * 在剧情分支处，跳转到不同的节点时，创建不同的`NodeRecord`
-        * 如果跳转到同一个节点，即使是不同的选项，也不会创建新的`NodeRecord`
+        * 如果跳转到同一个节点，即使是不同的分支，也不会创建新的`NodeRecord`
 * 同一个节点内也可能会产生多个`NodeRecord`，目前有两种情况：
     * 一条对话的脚本可能在相同的初始状态下产生不同的结果，比如小游戏
         * 这时根据不同的`variablesHash`创建不同的`NodeRecord`
