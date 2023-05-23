@@ -90,11 +90,12 @@
     * Windows参考： https://github.com/sator-imaging/AppWindowUtility
     * Linux/macOS上能实现吗
     * 手机上不出现这个选项
-    * 如果窗口是全屏的，则不管这个选项有没有选中，都不要把窗口显示在最前
+    * 如果窗口是全屏的，则不管这个选项有没有选中，都不要把窗口显示在最前，否则会影响玩家用自己熟悉的方法退出全屏
 
 ## 已知的bug
 
 * 对话框翻页时应该有文本动画
+* `Bookmark.creationTime`是创建时间（写在文件里），而`BookmarkMetadata.modifiedTime`是修改时间（写在文件系统里，不一定能跟着文件走），最新存档的判断可能出问题
 
 ## 已经有人在做的
 
