@@ -21,7 +21,7 @@
 1. 在`ExampleMinigameController`中，用`variables.Get`和`variables.Set`读写变量，`checkpointHelper.GetGlobalVariable`和`checkpointHelper.SetGlobalVariable`读写全局变量
     * 变量名称之前要加`v_`/`gv_`
 2. 在小游戏前/后，在Lua中调用`__Nova.coroutineHelper:StartInterrupt()`/`StopInterrupt()`，就会让`gameState`把小游戏的结果记录在存档中
-    * 调用`StopInterrupt`之后，不能再在同一条对话中根据小游戏结果来修改变量。建议把所有结果的结算放到小游戏的controller中
+    * 如果一段脚本中使用了`wait_fence()`或`StartInterrupt()/StopInterrupt()`，则需要将这段脚本的执行时间标记为`before_checkpoint`，具体语法请参考`test_minigame.txt`。
 
 ## 用其他方式加载小游戏
 
