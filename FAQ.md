@@ -20,10 +20,10 @@
 
 * **快进时画面扭曲的特效怎么改？**
 
-    可以修改`Assets/Nova/Sources/Scripts/UI/FastForwardVFX.cs`，这个component挂在`UI`这个game object上，如果不需要的话可以直接删除它
+    可以修改`Assets/Nova/Sources/Scripts/UI/FastForwardVFX.cs`，这个component挂在`UI`这个game object上，如果不需要的话可以直接删除它。
 
 * **出现`Asset ... not cached when unpreloading`的警告怎么办？**
 
-    先试试清空存档，如果仍然有警告，可以在`Assets/Nova/Sources/Core/AssetLoader.cs`的`Awake`中把对应的cache大小改得大一点
+    先试试清空存档，如果仍然有警告，可以在`Assets/Nova/Sources/Core/AssetLoader.cs`的`Awake`中把对应的cache大小改得大一点。
 
 还有一些理论上不归Nova管，但是使用中可能遇到的问题，请看[关于Unity的杂七杂八的问题](https://github.com/Lunatic-Works/Nova/issues/6)与[关于Lua的杂七杂八的问题](https://github.com/Lunatic-Works/Nova/issues/5)。
