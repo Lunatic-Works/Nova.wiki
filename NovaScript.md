@@ -30,7 +30,9 @@ Nova的脚本格式称为NovaScript，主要由文本和Lua代码块组成。文
 
 ## Lua接口
 
-Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。修改Lua文件之后，打包游戏之前，需要在Unity Editor的上面的菜单中运行`Lua -> Copy Lua Files to Resources`，详见[游戏打包](https://github.com/Lunatic-Works/Nova/wiki/Build)。
+Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
+
+修改Lua文件之后，打包游戏之前，需要在Unity Editor的上面的菜单中运行`Lua -> Copy Lua Files to Resources`，详见[游戏打包](https://github.com/Lunatic-Works/Nova/wiki/Build)。`Assets/Resources/Lua/`文件夹下的`*.lua.bytes`文件是复制（或者编译）后的，不要手动修改。
 
 我们目前使用的Lua运行库为[ToLua#](https://github.com/topameng/tolua)，它使用的Lua语言版本为LuaJIT，与Lua 5.1完全兼容，Lua 5.2的特性只有一部分兼容。
 
