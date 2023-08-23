@@ -23,10 +23,10 @@ Shader proto放在`Assets/Nova/ShaderProtos/`文件夹下，生成的shader放�
 `generate_shaders.py`同时会parse所有shader的property，保存到`Assets/Nova/Sources/Generated/ShaderInfoDatabase.cs`和`Assets/Nova/Lua/shader_info.lua`，用于在C#和Lua代码中读取这些metadata。
 
 Shader variant有如下几种：
-* Default：用于sprite，普通的shader，与背景按照alpha混合
+* Default：用于sprite，普通的shader，与背景按照alpha混合，在输出前会把RGB乘上alpha
 * Multiply：用于sprite，与背景混合时变暗
 * Screen：用于sprite，与背景混合时变亮
-* PP：用于摄像机的post processing stack，没有需要混合的背景，会根据画面缩放来调整模糊半径等参数
+* PP：用于摄像机的post processing stack，没有需要混合的背景，`_MainTex`的RGB已经与alpha相乘，会根据画面缩放来调整模糊半径等参数
 * Premul：用于渲染流程，`_MainTex`的RGB已经与alpha相乘
 
 如果shader proto的第一行是`VARIANTS: 某些variant，用英文逗号分隔`（比如`ShowSecondTexture.shaderproto`），则只会生成那些variant，否则默认生成所有variant。
@@ -34,9 +34,11 @@ Shader variant有如下几种：
 Shader proto中还有一些关键词会被替换，实现详见`generate_shaders.py`：
 * `$VARIANT_NAME$`：Unity的shader名称中的variant部分
 * `$VARIANT_TAGS$`：variant对应的混合模式
-* `$VARIANT_RGB$`：对于Multiply和Screen，在输出颜色之前把alpha应用到RGB通道
+* `$DEF_IADD_RGBA$`：定义宏`IADD_RGBA`，对于PP和Premul，展开成`x.rgb += x.a * y.rgb; x.a += y.a`
+    * 对于其他variant，展开成`x += y`
+* `$VARIANT_RGB$`：对于Default、Multiply和Screen，在输出颜色之前把alpha应用到RGB通道
     * 对于其他variant，什么都不做
-* `$DEF_GSCALE$`：对于PP，定义一个变量`_GScale`，`RenderManager`会将它设为画面的缩放倍数
+* `$DEF_GSCALE$`：对于PP，定义变量`_GScale`，`RenderManager`会将它设为画面的缩放倍数
     * 对于其他variant，什么都不做
 * `$GSCALE$`：对于PP，替换为`_GScale`，用于根据画面缩放来调整模糊半径等参数
     * 对于其他variant，替换为1.0
