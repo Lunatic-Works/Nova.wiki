@@ -108,8 +108,6 @@
     * 不要在`DialogueBoxControllerRestoreData`里存所有历史文本，而是像`LogController`一样只存需要interpolate的文本
     * 对话框可以有多个
     * 用脚本隐藏/显示对话框时有动画
-        * 可以先做一个淡入淡出的动画，再考虑能不能用现有的UI动画系统做别的动画
-        * 目前的对话框透明度只能让背景变透明，我们可以给对话框加一个`CanvasGroup`，使得文字和背景可以一起变透明
 * UI手柄支持
 
 ## 已经有人做完但是还没upstream的
