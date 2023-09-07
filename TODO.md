@@ -17,6 +17,7 @@
 * 动画系统迁移到[unity-tweens](https://github.com/jeffreylanters/unity-tweens)，或者其他更合适的包（不用DOTween是因为它的开源协议与MIT协议不兼容）
 * 多语言支持迁移到Unity的Localization
 * 支持多个scene，把DontDestroyOnLoad的东西放到`NovaController`下面
+* 如果有合适的方法处理Lua AST，让`DialogueEntryPreprocessor`通过AST而不是regex来匹配那些函数
 
 ### 图形
 
