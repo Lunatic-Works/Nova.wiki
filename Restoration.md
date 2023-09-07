@@ -109,6 +109,7 @@
 ## TODO List
 
 * 完成对随机数的支持
+* 对存档数据去重，比如对每个restorable分别去重
 * 固实压缩一条链表内的多条记录
 * 在某些时候清理存档，删除因为随机数、存档升级等原因而不会再被读取的对话
 * `LogEntryRestoreData`使用树状数组可以降低到O(n log n)的存储空间，但需要反序列化O(log n)个checkpoint
