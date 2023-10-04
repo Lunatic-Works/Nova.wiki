@@ -16,7 +16,7 @@
 
     在`Assets/Nova/Lua/dialogue_box.lua`里的`box_style_presets`中修改。
 
-    角色姓名和台词的颜色默认是相同的，如果需要不同，可以修改`DialogueBoxController.AppendDialogue`的代码。目前里面有一句`dialogueText.AddEntry`，其中角色姓名和台词的颜色都是`nowTextColor`。
+    角色名称和台词的颜色默认是相同的，如果需要不同，可以修改`DialogueBoxController.AppendDialogue`的代码。目前里面有一句`dialogueText.AddEntry`，其中角色名称和台词的颜色都是`nowTextColor`。
 
 * **快进时画面扭曲的特效怎么改？**
 

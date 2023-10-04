@@ -40,15 +40,15 @@
 1. 在Unity Editor的Hierarchy中的`Characters`下找到示例角色的game object（如`Ergong`），把它复制一份
 2. 将game object的名字改成你的角色的名字（如`Xiaoming`），这个名字不会用在脚本中，只是为了在Hierarchy中好看
 3. 在Inspector中的`Character Controller` component中：
-    * 将`Lua Global Name`改成你的角色的名字（如`xiaoming`），脚本中使用的都是这个名字，注意大小写
+    * 将`Lua Global Name`改成你的角色的名字（如`小明`），脚本中使用的都是这个名字，注意大小写
     * 将`Image Folder`和`Voice Folder`改成对应的文件夹
 4. 打开`Assets/Nova/Lua/pose.lua`，在`pose` table中为角色定义一些pose，定义时靠右的部件在显示时靠上层，如：
 ```lua
-['xiaoming'] = {
+['小明'] = {
     ['normal'] = 'body+mouth_normal+eye_normal',
 },
 ```
-5. 在脚本中加入显示立绘的代码，如`show(xiaoming, 'normal')`
+5. 在脚本中加入显示立绘的代码，如`show(小明, 'normal')`
 
 ## 关于立绘尺寸的说明
 
