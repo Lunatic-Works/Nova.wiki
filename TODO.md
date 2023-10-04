@@ -86,10 +86,10 @@
     * 手机上不出现
 * macOS/Linux窗口保持最前
 * 目前的`before_checkpoint`和`after_dialogue`代码块没什么用处，我们应该在每个代码块之后等待动画，具体来说，每条对话应该这样执行：
-    1. 执行`before_checkpoint`代码块
+    1. 执行`before_checkpoint`代码块，`anim_hold_end`必须放在这里
     2. 等待对话内动画
     3. 创建checkpoint
-    4. 执行`default`代码块
+    4. 执行`default`代码块，`anim_hold_begin`必须放在这里
     5. 添加文本
     6. 等待对话内动画和文本动画
     7. 等待玩家点击
