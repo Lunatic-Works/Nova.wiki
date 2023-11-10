@@ -23,11 +23,11 @@ Nova可以在对话框中显示头像。头像和立绘一样由许多部件组�
     * `Max Size`：需要大于部件的尺寸
     * `Compression`：设置合适的压缩格式
 12. 再次在Hierarchy中选中`UncroppedStanding`，点击`Generate Metadata`，就会在这个文件夹下生成一些asset，记录裁剪后的部件在原图中的偏移量
-13. 在Hierarchy中退出prefab，选中`UI/MainUI/GameView/GamePanel/GameUI/GameUIPanel/DefaultDialogueBox/DialoguePanel/Avatar`，在Inspector的`Avatar Configs`中设置`Character Controller`和子文件夹名称
+13. 在Hierarchy中退出prefab，选中`UI/MainUI/GameView/GamePanel/GameUI/GameUIPanel/DefaultDialogueBox/DialoguePanel/Avatar`，在Inspector的`Avatar Configs`中设置角色名称、`Character Controller`和子文件夹名称
     * 如果要用到多个对话框，也要在其他对话框里的`Avatar`中设置
 14. 头像部件的组合方式（pose）与立绘是共用的，在`Assets/Nova/Lua/pose.lua`中定义
 15. 在脚本中加入显示头像的代码，如`avatar_show('normal')`
-    * 比如这条对话的角色名称是“王二宫”，就会从`pose.lua`中查找`王二宫`的`normal`这个pose
-    * 如果文本中设置了角色的显示名称和内部名称（如`ch2.txt`中的`？？？//张浅野`），就会按内部名称查找pose
+    * 比如这条对话的角色名称是“王二宫”，就会从`Avatar Configs`中得到“王二宫”对应的`Character Controller`的`Lua Global Name`是`ergong`，然后从`pose.lua`中得到`ergong`的`normal`这个pose
+    * 如果文本中设置了角色的显示名称和内部名称（如`ch2.txt`中的`？？？//张浅野`），就会按内部名称查找`Character Controller`
     * 如果下一条对话的角色名称不同，头像会自动改变为那个角色当前设置的头像（如果那个角色当前没有头像，就是自动消失）
     * 如果下一条对话没有角色名称，头像会自动消失

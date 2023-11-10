@@ -2,7 +2,7 @@
 
 ## 基本格式
 
-Nova的脚本格式称为NovaScript，主要由文本和Lua代码块组成。文件后缀名一般为`.txt`（需要被Unity识别为text asset），用UTF-8编码，建议用支持Lua语法高亮的编辑器来编辑。
+Nova的脚本格式称为NovaScript，主要由文本和Lua代码块组成。文件后缀名一般为`.txt`（需要被Unity识别为text asset），建议用支持Lua语法高亮的编辑器来编辑。
 
 脚本文件一般放在`Assets/Resources/Scenarios/`文件夹下，文件位置在`NovaController.prefab`中由`GameState.scriptPath`设置。
 
@@ -88,7 +88,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
 ## 图像 graphics.lua
 
 * 显示图像 `show(obj, image_name, coord, color, fade)`
-    * `obj`可以为`GameCharacterController`（如`王二宫`）或`SpriteController`（如`bg`）
+    * `obj`可以为`GameCharacterController`（如`ergong`）或`SpriteController`（如`bg`）
         * Controller绑定到Lua的名称在Unity Editor中由`*Controller.luaGlobalName`设置
     * `image_name`是一个字符串
         * 如果`obj`是`GameCharacterController`，`image_name`就是所显示的pose的名称
@@ -298,7 +298,8 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
 ## 自动语音 auto_voice.lua
 
 * 开启自动语音 `auto_voice_on(name, index)`
-    * 如果文本中设置了角色的显示名称和内部名称（如`ch2.txt`中的`？？？//张浅野`），内部名称与角色的Lua变量名相同（`张浅野`），这条对话也会播放自动语音
+    * `name`是文本中的角色名称（如`'王二宫'`），而不是Lua变量名（如`ergong`）
+    * 如果文本中设置了角色的显示名称和内部名称（如`ch2.txt`中的`？？？//张浅野`），而`name`设为内部名称（`'张浅野'`），这条对话也会播放自动语音
     * `index`是语音文件名中的编号
 * 关闭自动语音 `auto_voice_off(name)`
 * 关闭所有角色的自动语音 `auto_voice_off_all()`
