@@ -274,10 +274,8 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
 
 * 显示视频 `video(video_name)`
 * 隐藏视频 `video_hide()`
-* 动画播放视频 `anim:video_play(duration)`
-    * 开始播放视频，然后进行长为`duration`的延时
-    * `duration`可省略，默认为视频的长度
-    * 从显示视频到开始播放视频之间可能会有卡顿（TODO：我们要考虑一下怎么预加载）
+* 开始播放视频 `video_play()`
+* 获取视频长度 `video_duration()`
 * 具体的例子可以参考`Assets/Resources/Scenarios/test_video.txt`
 
 ## 变量 variables.lua
