@@ -110,9 +110,9 @@
     * 不要在`DialogueBoxControllerRestoreData`里存所有历史文本，而是像`LogController`一样只存需要interpolate的文本
     * 对话框可以有多个
     * 用脚本隐藏/显示对话框时有动画
-* UI手柄支持
 
 ## 已经有人做完但是还没upstream的
 
+* UI手柄支持
 * 角色说话时BGM减轻（duck volume）
 * Windows窗口保持最前
