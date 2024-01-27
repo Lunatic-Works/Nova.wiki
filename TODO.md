@@ -114,5 +114,6 @@
 
 * UI手柄支持
 * Log界面用鼠标滚轮滚动时改成平滑滚动
+* 切换语言时重新计算log entry的高度
 * 角色说话时BGM减轻（duck volume）
 * Windows窗口保持最前
