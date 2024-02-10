@@ -43,7 +43,10 @@
         * UI动画：`Transition/`
         * 多语言组件：`I18n/`
     * 其他功能
-        * 自动存档：`AutoSave.cs`
+        * 自动保存数据：`AutoFlush.cs`
+        * 自动存档：`AutoSaveBookmark.cs`
         * 自动语音：`AutoVoice.cs`
-        * 脚本热加载：`ReloadScript.cs`
-        * 文字排版：`TextProxy.cs`
+        * 调试时跳转章节：`DebugJumpHelper.cs`
+        * 随机测试：`MockInput.cs`
+        * 脚本热加载：`ReloadScriptsHelper.cs`
+        * 高级文字排版：`UI/TextProxy.cs`
