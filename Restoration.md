@@ -35,7 +35,7 @@
 
 * 存档文件（`global.nsav`）按固定长度分块（`CheckpointBlock`，默认为4 kB）
     * 这是为了提高存读档的速度，避免每次都把所有东西序列化一遍，而且因为文件系统的随机读写不一定靠谱，我们需要自己做分块
-* 块的更新缓存在内存中（`CheckpointSerializer.cachedBlocks`），只在特定时候回写到硬盘（`CheckpointSerializer.Flush`）
+* 块的更新缓存在内存中（`CheckpointSerializer.cachedBlocks`），只在特定时候写到硬盘（`CheckpointSerializer.Flush`）
 * 块与块之间以单链表连接，一条链表表示一段连续数据
 * 一条链表内有若干条顺序存储、不定长的记录（record）
     * 支持在链表的尾部追加记录，不支持删除（除非清空所有存档）
