@@ -34,7 +34,9 @@
 3. 设置`Pad Width`，就是语音文件名中的编号左边补零之后，整个编号的长度
 4. 在脚本每章的第一条对话中开启或关闭每个角色的自动语音，如`auto_voice_on('王二宫', 001001)`
     * 如果所有角色很多，而每章说话的角色比较少，可以先用`auto_voice_off_all()`关闭所有角色的自动语音，再开启需要的角色
-5. 如果一个角色有很多条语音，也可以按章节放到子文件夹里
-    * 比如王二宫在第一章的语音是`Resources/Voices/Ergong/ch1`文件夹中的`001.ogg, 002.ogg, ...`，第二章则是`Resources/Voices/Ergong/ch2`文件夹中的`001.ogg, 002.ogg, ...`
-    * 在`Auto Voice` component中，把`Pad Width`设为3
-    * 在脚本的第一章中用`auto_voice_on('王二宫', {'ch1/', 001})`，就会把王二宫的`Prefix`改为`ch1/`，之后会播放`ch1/001.ogg, ch1/002.ogg, ...`等文件
+
+也可以把一个角色的语音按章节放到子文件夹里：
+
+1. 比如王二宫在第一章的语音是`Resources/Voices/Ergong/ch1`文件夹中的`001.ogg, 002.ogg, ...`，第二章则是`Resources/Voices/Ergong/ch2`文件夹中的`001.ogg, 002.ogg, ...`
+2. 在`Auto Voice` component中，把`Pad Width`设为3
+3. 在脚本的第一章中用`auto_voice_on('王二宫', {'ch1/', 001})`，就会把王二宫的`Prefix`改为`ch1/`，之后会播放`ch1/001.ogg, ch1/002.ogg, ...`等文件
