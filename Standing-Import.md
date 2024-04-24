@@ -39,7 +39,7 @@
 
 1. 在Unity Editor的Hierarchy中的`Characters`下找到示例角色的game object（如`Ergong`），把它复制一份
 2. 将game object的名字改成你的角色的名字（如`Xiaoming`），这个名字不会用在脚本中，只是为了在Hierarchy中好看
-3. 在Inspector中的`Character Controller` component中：
+3. 在Inspector中的`Game Character Controller` component中：
     * 将`Lua Global Name`改成你的角色的名字（如`xiaoming`），脚本中使用的都是这个名字，注意大小写
     * 这个名字必须符合Lua变量名的要求，只能包含字母、数字、下划线，并且不能以数字开头，不能包含中文、空格、其他符号等等
     * 将`Image Folder`和`Voice Folder`改成对应的文件夹
