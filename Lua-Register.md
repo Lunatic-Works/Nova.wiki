@@ -3,7 +3,7 @@
 要把C#接口绑定到Lua，以`DialogueBoxController`为例：
 
 1. 把代码放在`Assets/Nova/Sources/`文件夹下，并且把class（或者struct、enum）写在namespace Nova中
-    * TODO：支持绑定其他地方的代码
+    * TODO：支持绑定其他namespace下的代码
 2. 在class上面加上`[ExportCustomType]` attribute
     * 实现详见`CustomSettings.customTypeList`
 3. 在Unity Editor的上面的菜单中运行`Lua -> Clear Wrap Files`，然后按提示重新生成Lua接口
