@@ -4,8 +4,10 @@
 
 ## 用`PrefabLoader`加载小游戏
 
-1. 把小游戏做成一个prefab（可以在3D场景中，也可以在UI中），比如`Assets/Resources/Prefabs/ExampleCube.prefab`和`ExampleMinigame.prefab`
+1. 把小游戏做成一个prefab，比如`Assets/Resources/Prefabs/ExampleCube.prefab`和`ExampleMinigame.prefab`
 2. 在Lua中用`show(prefab_loader, prefab_name)`显示prefab，`hide(prefab_loader)`隐藏prefab
+    * 如果要把小游戏加载到3D场景中，则`prefab_loader`设为`__Nova.prefabLoader`，它在Hierarchy的最外面
+    * 如果要把小游戏加载到UI中，则`prefab_loader`设为`__Nova.uiPrefabLoader`，它在Hierarchy的`UI`中
 
 ## 在小游戏中禁止玩家操作Nova本体
 
