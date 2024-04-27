@@ -246,7 +246,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
     * 改变背景一般不会直接用`show`，总是用转场；但是改变立绘时默认有一个渐变，一般不需要转场
 * 第二类转场 `anim:trans2(obj, image_name, shader_layer, times, properties, times2, properties2, color2)`
     * 两类转场的区别：
-        * 第一类转场同时显示转场前后的两张图片；第二类转场一次只显示一张图片，先让前一张图片消失，再让后一张图片出现
+        * 第一类转场同时显示转场前后的两张图片；第二类转场一次只显示一张图片，先让上一张图片消失，再让下一张图片出现
         * 第二类转场前半段和后半段的`times`和`properties`可以分别设置
 * 特效 `vfx(obj, shader_layer, t, properties)`
     * `shader_name`为`nil`或空字符串表示取消特效
