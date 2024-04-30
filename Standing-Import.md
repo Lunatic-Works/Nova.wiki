@@ -43,13 +43,14 @@
     * 将`Lua Global Name`改成你的角色的名字（如`xiaoming`），脚本中使用的都是这个名字，注意大小写
     * 这个名字必须符合Lua变量名的要求，只能包含字母、数字、下划线，并且不能以数字开头，不能包含中文、空格、其他符号等等
     * 将`Image Folder`和`Voice Folder`改成对应的文件夹
-4. 打开`Assets/Nova/Lua/pose.lua`，在`pose` table中为角色定义一些pose，定义时靠右的部件在显示时靠上层，如：
+4. 在`Post Processing` component中更改`Lua Name`，如`ppXiaoming`
+5. 打开`Assets/Nova/Lua/pose.lua`，在`pose` table中为角色定义一些pose，定义时靠右的部件在显示时靠上层，如：
 ```lua
 ['xiaoming'] = {
     ['normal'] = 'body+mouth_normal+eye_normal',
 },
 ```
-5. 在脚本中加入显示立绘的代码，如`show(xiaoming, 'normal')`
+6. 在脚本中加入显示立绘的代码，如`show(xiaoming, 'normal')`
 
 ## 关于立绘尺寸的说明
 
