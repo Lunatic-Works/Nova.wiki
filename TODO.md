@@ -8,6 +8,14 @@
 
 ## 适合新加入的小伙伴做的
 
+### 架构
+
+* 把ToLua打成单独的包
+    * 目前Nova本体依赖ToLua，生成的wrap代码依赖Nova本体，ToLua又依赖生成的wrap代码，所以需要修改生成代码的方式来消除循环依赖
+* 支持给不在namespace Nova下的class生成wrap代码
+* 把Nova打成单独的包
+    * 做一个比较简单的样例工程和一个比较全面的样例工程，目前的样例工程上手还是有点难
+
 ### 底层
 
 * 资源系统迁移到Addressables
@@ -16,7 +24,7 @@
 * 支持加载未打包的文件，以方便制作mod
 * 动画系统迁移到[unity-tweens](https://github.com/jeffreylanters/unity-tweens)，或者其他更合适的包（不用DOTween是因为它的开源协议与MIT协议不兼容）
 * 多语言支持迁移到Unity的Localization
-* 支持多个scene，把DontDestroyOnLoad的东西放到`NovaController`下面
+* 支持多个场景，把DontDestroyOnLoad的东西放到`NovaController`下面
 * 如果有合适的方法处理Lua AST，让`DialogueEntryPreprocessor`通过AST而不是regex来匹配那些函数
 
 ### 图形
@@ -47,8 +55,7 @@
 * 绿色安装模式
     * 在Windows下，可以选择把存档和设置保存在安装文件夹下，并且不往注册表里写东西
 * 没有耳机时禁止播放声音
-* 支持给不在namespace Nova下的class生成Lua wrap files
-* 给ToLua#添加asmdef
+* macOS/Linux上可以设置窗口保持最前
 
 ### 文档
 
@@ -66,8 +73,6 @@
 * 立绘鉴赏
 * 立绘裁剪支持因为max size而缩小后的图片
 * 在脚本中支持类似于`姓名：：表情：：台词`的语法
-* 加载BGM时自动从完整的音乐素材生成loop部分
-* 音乐鉴赏单曲循环改成只循环loop部分
 * 重构`RectTransformAnimationProperty`和`OpacityAnimationProperty`，使其初始值的行为与其他AnimationProperty一致
 * 回跳时不一定停止所有动画
     * 如果回跳之前和之后在同一段持续动画之内，就不停止这段持续动画
@@ -81,7 +86,6 @@
 * 优化存档体积，详见[存档系统的设计](https://github.com/Lunatic-Works/Nova/wiki/Restoration#TODO%20List)
 * 第一次正常关闭log界面时，出现提示：“鼠标滚轮上滚可以打开文本回顾界面”
     * 手机上不出现
-* macOS/Linux窗口保持最前
 * 目前的`before_checkpoint`和`after_dialogue`代码块没什么用处，我们应该在每个代码块之后等待动画，具体来说，每条对话应该这样执行：
     1. 执行`before_checkpoint`代码块，`anim_hold_end`必须放在这里
     2. 等待对话内动画，若玩家点击则直接终止
@@ -112,5 +116,7 @@
 
 * UI手柄支持
 * 角色说话时BGM减轻（duck volume）
-* Windows窗口保持最前
+* Windows上可以设置窗口保持最前
 * 有多个通知框时，把通知框消失和向上移动的动画做得好看一点
+* 音乐循环不需要分成head和loop两个文件
+* 音乐鉴赏单曲循环改成只循环loop部分
