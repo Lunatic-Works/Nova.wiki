@@ -26,7 +26,7 @@
         * 时间轴：`TimelineController.cs`
         * 视频：`VideoController.cs`
     * 渲染流程：`Graphics/`
-        * 包括立绘合成、多个摄像机的画面合成、画面缩放
+        * 包括立绘合成、多个摄像机的画面合成、窗口缩放
     * 立绘裁剪：`StandingCropping/`
     * UI：`UI/`
         * 对话框：`Views/DialogueBoxController.cs`、`Dialogue/`
