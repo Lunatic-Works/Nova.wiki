@@ -11,7 +11,7 @@
 ### 架构
 
 * 把ToLua打成单独的包
-    * 目前Nova本体依赖ToLua，生成的wrap代码依赖Nova本体，ToLua又依赖生成的wrap代码，所以需要修改生成代码的方式来消除循环依赖
+    * 目前Nova本体依赖ToLua，生成的wrap代码依赖Nova本体，ToLua又依赖生成的wrap代码，所以需要修改生成代码的方式，让生成的wrap代码自己注册到ToLua，消除循环依赖
 * 支持给不在namespace Nova下的class生成wrap代码
 * 把Nova打成单独的包
     * 做一个比较简单的样例工程和一个比较全面的样例工程，目前的样例工程上手还是有点难
