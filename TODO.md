@@ -37,6 +37,7 @@
 ### 音频
 
 * 解决蓝牙耳机延迟的问题，特别是Android/iOS上
+    * 可能要加一个设置来调节DSP buffer size
 
 ### UI/UX
 
