@@ -34,6 +34,10 @@
     * 有人知道有什么开源的框架可以用吗，比如Project AZUSA或者Inochi2D
 * 在手机和低端设备上自动降低分辨率和帧率（目前`QualityManager.cs`里写了一句话）
 
+### 音频
+
+* 解决蓝牙耳机延迟的问题，特别是Android/iOS上
+
 ### UI/UX
 
 * 在Windows/macOS/Linux上统一鼠标/触摸板/键盘上下键的滚动速度
