@@ -29,7 +29,8 @@
 
 ### 图形
 
-* 用texture streaming来加载图片，以减少内存占用
+* 用[bc7enc_rdo](https://github.com/richgel999/bc7enc_rdo)压缩图片
+* 用texture streaming加载图片，以减少内存占用
 * 支持Live2D/E-mote
     * 有人知道有什么开源的框架可以用吗，比如Project AZUSA或者Inochi2D
 * 在手机和低端设备上自动降低分辨率和帧率（目前`QualityManager.cs`里写了一句话）
