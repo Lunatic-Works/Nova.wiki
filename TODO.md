@@ -30,6 +30,7 @@
 ### 图形
 
 * 用[bc7enc_rdo](https://github.com/richgel999/bc7enc_rdo)压缩图片
+* 控制sprite生成的mesh的顶点数，比如用[Unity-SpriteAssist](https://github.com/sr4dev/Unity-SpriteAssist)
 * 用texture streaming加载图片，以减少内存占用
 * 支持Live2D/E-mote
     * 有人知道有什么开源的框架可以用吗，比如Project AZUSA或者Inochi2D
