@@ -31,7 +31,7 @@
     * UI：`UI/`
         * 对话框：`Views/DialogueBoxController.cs`、`Dialogue/`
         * 选项：`Dialogue/ChoicesController.cs`
-        * 鼠标菜单：`ButtonRing/`
+        * 环形菜单：`ButtonRing/`
         * 文本回顾界面：`Views/LogController.cs`
         * 存档/读档界面：`Views/SaveViewController.cs`
         * 图片鉴赏界面：`Views/ImageGalleryController.cs`、`ImageGallery/`

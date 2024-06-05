@@ -12,10 +12,10 @@
 ## 在小游戏中禁止玩家操作Nova本体
 
 1. `DialogueEntry.WrapCoroutine`会把脚本中的每个代码块包装在`__Nova.coroutineHelper:AcquireActionPause()`/`ReleaseActionPause()`中。当`Gamestate.actionPauseLock`被acquire时，Nova本体不会推进对话
-2. 在小游戏前/后，在Lua中调用`input_off()`/`input_on()`，就会禁用/启用鼠标菜单和快捷键
+2. 在小游戏前/后，在Lua中调用`input_off()`/`input_on()`，就会禁用/启用环形菜单和快捷键
     * 其实是调用`InputManager.DisableInput`/`EnableInput`
     * 如果玩家点窗口的叉退出游戏，会出现“要退出游戏吗”的警告框，这时玩家仍然能点击警告框
-    * 如果不禁用鼠标菜单和快捷键，允许玩家在小游戏中存档/读档，理论上也是可以的，但是存档中只能保存小游戏开始前的状态，而不能保存小游戏进行到一半的状态
+    * 如果不禁用环形菜单和快捷键，允许玩家在小游戏中存档/读档，理论上也是可以的，但是存档中只能保存小游戏开始前的状态，而不能保存小游戏进行到一半的状态
 3. 在Lua中调用`wait_fence()`，就会让Nova本体等待小游戏结束。小游戏结束后，在`ExampleMinigameController`中调用`gameState.SignalFence(true)`，就会让Nova本体继续运行
 
 ## 在小游戏与Nova本体之间传递变量
