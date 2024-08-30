@@ -21,7 +21,6 @@
 * 资源系统迁移到Addressables
     * `AssetLoader.Load`从Addressables里读东西
     * [linsyking/Nova-WXM](https://github.com/linsyking/Nova-WXM)实现了一部分
-* 把立绘差分打成atlas
 * 支持加载未打包的文件，以方便制作mod
 * 动画系统迁移到[unity-tweens](https://github.com/jeffreylanters/unity-tweens)，或者其他更合适的包（不用DOTween是因为它的开源协议与MIT协议不兼容）
 * 多语言支持迁移到Unity的Localization
@@ -138,3 +137,4 @@
 * 有多个通知框时，把通知框消失和向上移动的动画做得好看一点
 * 音乐循环不需要分成head和loop两个文件
 * 音乐鉴赏单曲循环改成只循环loop部分
+* 把立绘差分打成atlas（目前来看对性能没有显著的改进）
