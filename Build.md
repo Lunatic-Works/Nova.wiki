@@ -15,3 +15,5 @@
 Build Settings里的`Compression Method`设为LZ4HC可以减小打包的体积，但是可能会影响Steam等平台的增量更新功能。（TODO：以后我们会支持Addressables）
 
 如果你要把制作组Lunatic Works和示例作品Colorless的名字改成自己的名字，详见[游戏命名时的注意事项](https://github.com/Lunatic-Works/Nova/wiki/Rename)。
+
+`Tools/Build/build_all.py`可以自动完成多个平台的打包。
