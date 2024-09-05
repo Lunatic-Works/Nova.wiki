@@ -50,6 +50,8 @@
 
 * 解决蓝牙耳机延迟的问题，特别是Android/iOS上
     * 可能要加一个设置来调节DSP buffer size
+* 在Android/iOS上后台播放BGM
+    * 参考 https://github.com/FaizanDurrani/UnityBackgroundAudio
 
 ### UI/UX
 
