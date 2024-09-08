@@ -309,6 +309,10 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
 
 ## 头像 avatar.lua
 
-TODO
-
+* 显示头像 `avatar(pose, color)`
+    * `pose`是当前角色的一个pose名称，当前角色由文本中的角色名称在`AvatarConfigs`中查找得到，pose名称在`pose.lua`中设置
+* 隐藏头像 `avatar_hide(name)`
+    * `name`是文本中的角色名称（如`'王二宫'`），而不是Lua变量名（如`ergong`）
+    * `name`可省略，默认为当前角色
+* 清空所有头像 `avatar_clear()`
 * 具体的例子可以参考`Assets/Resources/Scenarios/test_avatar.txt`

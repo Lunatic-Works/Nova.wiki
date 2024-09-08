@@ -6,7 +6,7 @@
 
 * **对话框的字体改了没用怎么办？**
 
-    我们需要给每种语言定义对应的字体（就算只有一种语言也要定义，否则要改的地方更多），以及给每种字体定义描边等效果。在Unity Editor的Hierarchy里选中`UI`，在Inspector中的`I8nFontConfig`中做相应的修改，详见[字体](https://github.com/Lunatic-Works/Nova/wiki/Font-Asset)。
+    我们需要给每种语言定义对应的字体（就算只有一种语言也要定义，否则要改的地方更多），以及给每种字体定义描边等效果。在Unity Editor的Hierarchy里选中`UI`，在Inspector中的`I18nFontConfig`中做相应的修改，详见[字体](https://github.com/Lunatic-Works/Nova/wiki/Font-Asset)。
 
 * **对话框的文字大小改了没用怎么办？**
 

@@ -22,7 +22,7 @@
 8. 在Hierarchy中选中各个`Layer`，在Inspector中检查黄色的裁剪框是否合适
     * 如果不合适，可以手动修改`Crop Rect`
     * 也可以调节`Auto Crop Padding`和`Auto Crop Alpha`，再点击`Auto Crop`重新自动裁剪
-9. 在Hierarchy中选中`UncroppedSprites`，在Inspector中将`Output Directory`设为`Assets/Resources/Standings/<角色名称>`
+9. 在Hierarchy中选中`UncroppedSprites`，在Inspector中将`outputDirectory`设为`Assets/Resources/Standings/<角色名称>`
 10. 点击`Write Cropped Textures`，就会把裁剪后的部件保存到这个文件夹
     * 如果文件夹不存在，会自动创建
 11. 在Project中选中所有裁剪后的部件，在Inspector中设置导入格式：
@@ -40,11 +40,11 @@
 
 1. 在Unity Editor的Hierarchy中的`Characters`下找到示例角色的game object（如`Ergong`），把它复制一份
 2. 将game object的名字改成你的角色的名字（如`Xiaoming`），这个名字不会用在脚本中，只是为了在Hierarchy中好看
-3. 在Inspector中的`Game Character Controller` component中：
-    * 将`Lua Global Name`改成你的角色的名字（如`xiaoming`），脚本中使用的都是这个名字，注意大小写
+3. 在Inspector中的`GameCharacterController` component中：
+    * 将`luaGlobalName`改成你的角色的名字（如`xiaoming`），脚本中使用的都是这个名字，注意大小写
     * 这个名字必须符合Lua变量名的要求，只能包含字母、数字、下划线，并且不能以数字开头，不能包含中文、空格、其他符号等等
-    * 将`Image Folder`和`Voice Folder`改成对应的文件夹
-4. 在`Post Processing` component中更改`Lua Name`，如`ppXiaoming`
+    * 将`imageFolder`和`voiceFolder`改成对应的文件夹
+4. 在`PostProcessing` component中更改`luaName`，如`ppXiaoming`
 5. 打开`Assets/Nova/Lua/pose.lua`，在`pose` table中为角色定义一些pose，定义时靠右的部件在显示时靠上层，如：
 ```lua
 ['xiaoming'] = {
