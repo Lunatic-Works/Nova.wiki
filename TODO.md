@@ -33,6 +33,7 @@
         * Windows、Linux、Android已经搞定了
         * 如果搞起来太麻烦，就统一换成原版Lua
     * macOS需要支持Intel和苹果芯片，并且最好能从Windows或Linux上交叉编译
+* 适配鸿蒙系统
 
 ### 图形
 
@@ -44,7 +45,6 @@
 * 在手机和低端设备上自动降低分辨率和帧率（目前`QualityManager.cs`里写了一句话）
 * 动态降低帧率
     * 如果没有动画正在播放，就把帧率降低到10 FPS左右（UI的响应仍然依赖于这个帧率），可以写在`QualityManager.cs`之类的地方
-* 适配Steam Deck
 
 ### 音频
 
