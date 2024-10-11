@@ -118,7 +118,6 @@
 ## 已知的bug
 
 * 对话框翻页时应该有文本动画
-* `Bookmark.creationTime`是创建时间（写在文件里），而`BookmarkMetadata.modifiedTime`是修改时间（写在文件系统里，不一定能跟着文件走），最新存档的判断可能出问题
 * 某些情况下，读取一个损坏的存档/`globalSaveIdentifier`不兼容的存档会使得`global.nsav`的文件体积变得很大
 * 播放视频时，如果玩家试图关闭游戏窗口，退出游戏的警告框会被视频挡住
 
