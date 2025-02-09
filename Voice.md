@@ -4,7 +4,7 @@
 
 1. 按[角色创建](https://github.com/Lunatic-Works/Nova/wiki/Standing-Import#角色创建)中的说明创建角色的game object
 2. 在角色的game object的`GameCharacterController` component中，将`voiceFolder`设成角色语音所在的文件夹
-3. 在`AudioVolumeController` component中：
+3. 在`AudioVolumeReader` component中：
     * 如果不需要给每个角色分别设置音量，就把`secondaryConfigKeyName`留空
     * 如果需要：
         1. 把`secondaryConfigKeyName`改成对应的名字（如`XiaomingVoice`）
