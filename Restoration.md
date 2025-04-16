@@ -55,8 +55,8 @@
 * Reached链表：包含两种记录
     * `ReachedDialogueData`：一条已读对话的信息，包括该对话的语音信息（`voices`）、文本是否需要插值（`needInterpolate`）
         * 用于在快进时判断是否已读，以及在读档时恢复log界面
-        * 这些信息是全局的，不依赖于变量
-    * `ReachedEndData`：一个已读结局的名称，同样是全局的
+        * 这些信息不依赖于节点历史与变量
+    * `ReachedEndData`：一个已读结局的名称
 * Checkpoint链表：包含三种记录，存储游戏历史中的所有状态
     * `NodeRecord`：表示节点历史中的一段
     * Checkpoint header：一个`int`，表示一个checkpoint对应的对话序号
