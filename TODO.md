@@ -10,7 +10,7 @@
 
 ### 架构
 
-* 把ToLua换成纯C#的Lua runtime，以方便跨平台
+* 把ToLua换成纯C#的Lua runtime，比如[Lua-CSharp](https://github.com/nuskey8/Lua-CSharp)，以方便跨平台
 * 把ToLua打成单独的包
     * 目前Nova本体依赖ToLua，生成的wrap代码依赖Nova本体，ToLua又依赖生成的wrap代码，所以需要修改生成代码的方式，让生成的wrap代码自己注册到ToLua，消除循环依赖
 * 支持给不在namespace Nova下的class生成wrap代码
@@ -23,7 +23,7 @@
     * `AssetLoader.Load`从Addressables里读东西
     * [linsyking/Nova-WXM](https://github.com/linsyking/Nova-WXM)实现了一部分
 * 支持加载未打包的文件，以方便制作mod
-* 动画系统迁移到[unity-tweens](https://github.com/jeffreylanters/unity-tweens)，或者其他更合适的包（不用DOTween是因为它的开源协议与MIT协议不兼容）
+* 动画系统迁移到单独的包，比如[unity-tweens](https://github.com/jeffreylanters/unity-tweens)（不用DOTween是因为它的开源协议与MIT协议不兼容）
 * 多语言支持迁移到Unity的Localization
 * 支持多个场景，把DontDestroyOnLoad的东西放到`NovaController`下面
 * 如果有合适的方法处理Lua AST，让`DialogueEntryPreprocessor`通过AST而不是regex来匹配那些函数
@@ -39,7 +39,7 @@
 ### 图形
 
 * 用[bc7enc_rdo](https://github.com/richgel999/bc7enc_rdo)压缩图片
-* 控制sprite生成的mesh的顶点数，比如用[Unity-SpriteAssist](https://github.com/sr4dev/Unity-SpriteAssist)
+* 控制sprite生成的mesh的顶点数，比如[Unity-SpriteAssist](https://github.com/sr4dev/Unity-SpriteAssist)
 * 用texture streaming加载图片，以减少内存占用
 * 支持Live2D/E-mote
     * 需要一个开源的框架，比如Inochi2D或者Project AZUSA
@@ -120,6 +120,7 @@
 
 * 对话框翻页时应该有文本动画
 * 播放视频时，如果玩家试图关闭游戏窗口，退出游戏的警告框会被视频挡住
+* 存档升级时，每个`NodeRecord`的第一个checkpoint必须保持不变
 
 ## 已经有人在做的
 
