@@ -23,7 +23,7 @@
     * `AssetLoader.Load`从Addressables里读东西
     * [linsyking/Nova-WXM](https://github.com/linsyking/Nova-WXM)实现了一部分
 * 支持加载未打包的文件，以方便制作mod
-* 动画系统迁移到单独的包，比如[unity-tweens](https://github.com/jeffreylanters/unity-tweens)（不用DOTween是因为它的开源协议与MIT协议不兼容）
+* 动画系统迁移到单独的包，比如[LitMotion](https://github.com/annulusgames/LitMotion)或者[unity-tweens](https://github.com/jeffreylanters/unity-tweens)（不用DOTween是因为它的开源协议与MIT协议不兼容）
 * 多语言支持迁移到Unity的Localization
 * 支持多个场景，把DontDestroyOnLoad的东西放到`NovaController`下面
 * 如果有合适的方法处理Lua AST，让`DialogueEntryPreprocessor`通过AST而不是regex来匹配那些函数
