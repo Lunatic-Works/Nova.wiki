@@ -6,7 +6,7 @@ Nova的脚本格式称为NovaScript，主要由文本和Lua代码块组成。文
 
 脚本文件一般放在`Assets/Resources/Scenarios/`文件夹下，文件位置在`NovaController.prefab`中由`GameState.scriptPath`设置。
 
-一部作品的脚本由许多节点（node）组成。脚本可以被拆分为多个文件，一个文件中可以有多个节点。脚本解析的结果与读取文件的顺序无关。
+一部作品的脚本由许多节点（node）组成。脚本可以拆分为多个文件，一个文件中可以有多个节点。脚本解析的结果与读取文件的顺序无关。
 
 每个节点的开头和结尾处各有一个提前代码块（eager execution block），语法为`@<| ... |>`。它用来定义节点的metadata，比如名称和下个节点，在游戏开始之前执行。
 
