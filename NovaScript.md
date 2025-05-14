@@ -119,7 +119,8 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
 * 播放音效 `sound(audio_name, volume, pos, use_3d)`
     * `audio_name`是音效的名称，文件位置由`SoundController.audioFolder`设置
     * `volume`范围为0..1
-        * 实际的音量为脚本中的音量与设置中的音量的乘积
+        * 这个“音量”会与设置中的音量相乘
+        * 当这个“音量”线性变化且不太接近0时，实际的音量分贝值近似呈线性变化，所以玩家的耳朵感受到的音量近似呈线性变化，而实际的音量振幅（`AudioSource.volume`）近似呈指数变化；当这个“音量”过渡到0时，实际的音量振幅过渡到0，详见`Utils.LogToLinearVolume`
     * `pos`是音效的位置，格式为`{x, y, z}`
         * 音效素材一般不需要做出“在左边还是在右边”的立体声效果，而是由Unity实现
         * 但是音效一边播放一遍移动的效果可以做到素材里，比如一辆车从左开到右
