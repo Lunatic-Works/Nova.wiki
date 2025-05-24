@@ -80,8 +80,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
 * 设置调试节点`is_debug()`
     * 调试节点正常情况下不会出现在章节选择界面中，当按Ctrl键解锁所有章节时才会出现
     * 在模拟测试中也可以设置是否解锁调试节点
-* 设置结局 `is_end(name)`
-    * `name`是一个字符串，表示程序内部使用的结局名称，目前没什么用
+* 设置结局 `is_end()`
 * 每个节点开头的提前代码块必须有`label`，可以有`is_start`等；结尾的提前代码块必须有`jump_to, branch, is_end`之一
 * 具体的例子可以参考`Assets/Resources/Scenarios/tut01.txt`
 
