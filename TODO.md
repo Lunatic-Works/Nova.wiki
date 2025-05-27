@@ -28,7 +28,7 @@
 * 支持多个场景，把DontDestroyOnLoad的东西放到`NovaController`下面
 * 如果有合适的方法处理Lua AST，让`DialogueEntryPreprocessor`通过AST而不是regex来匹配那些函数
 * 在各个平台上重新编译ToLua runtime
-    * 详见 https://github.com/Lunatic-Works/tolua_runtime/tree/new
+    * 详见 https://github.com/Lunatic-Works/tolua_runtime
     * 需要跟上LuaJIT的最新版本
     * 以前macOS、iOS、WebGL由于不支持JIT，所以用的不是LuaJIT而是原版Lua，造成Lua脚本的某些行为不一致。但是LuaJIT其实有一个关闭JIT的模式，现在应该有办法统一用LuaJIT
         * Windows、Linux、Android已经搞定了
