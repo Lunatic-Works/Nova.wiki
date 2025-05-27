@@ -10,7 +10,7 @@
 
 ### 架构
 
-* 把ToLua换成纯C#的Lua runtime，比如[Lua-CSharp](https://github.com/nuskey8/Lua-CSharp)，以方便跨平台
+* 把ToLua换成纯C#的Lua runtime，比如[MoonSharp](https://github.com/moonsharp-devs/moonsharp)，以方便跨平台
 * 把ToLua打成单独的包
     * 目前Nova本体依赖ToLua，生成的wrap代码依赖Nova本体，ToLua又依赖生成的wrap代码，所以需要修改生成代码的方式，让生成的wrap代码自己注册到ToLua，消除循环依赖
 * 支持给不在namespace Nova下的class生成wrap代码
