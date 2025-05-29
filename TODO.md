@@ -8,12 +8,13 @@
 
 ## 适合新加入的小伙伴做的
 
-### 架构
+### Lua runtime
 
-* 把ToLua换成纯C#的Lua runtime，比如[MoonSharp](https://github.com/moonsharp-devs/moonsharp)，以方便跨平台
+* 把ToLua换成纯C#的Lua runtime，比如[MoonSharp](https://github.com/moonsharp-devs/moonsharp)或者[Lua-CSharp](https://github.com/nuskey8/Lua-CSharp)，以方便跨平台
+    * 把C# class绑定到Lua的代码可以复用ToLua的一部分，其他Lua runtime提供的绑定代码似乎不如ToLua那么全面
 * 把ToLua打成单独的包
-    * 目前Nova本体依赖ToLua，生成的wrap代码依赖Nova本体，ToLua又依赖生成的wrap代码，所以需要修改生成代码的方式，让生成的wrap代码自己注册到ToLua，消除循环依赖
-* 支持给不在namespace Nova下的class生成wrap代码
+    * 目前Nova本体依赖ToLua，生成的绑定代码依赖Nova本体，ToLua又依赖生成的绑定代码，所以需要修改生成代码的方式，让生成的绑定代码自己注册到ToLua，消除循环依赖
+* 支持给不在namespace Nova下的class生成绑定代码
 * 把Nova打成单独的包
     * 做一个比较简单的样例工程和一个比较全面的样例工程，目前的样例工程上手还是有点难
 
@@ -29,7 +30,6 @@
 * 如果有合适的方法处理Lua AST，让`DialogueEntryPreprocessor`通过AST而不是regex来匹配那些函数
 * 在各个平台上重新编译ToLua runtime
     * 详见 https://github.com/Lunatic-Works/tolua_runtime
-    * 需要跟上LuaJIT的最新版本
     * 以前macOS、iOS、WebGL由于不支持JIT，所以用的不是LuaJIT而是原版Lua，造成Lua脚本的某些行为不一致。但是LuaJIT其实有一个关闭JIT的模式，现在应该有办法统一用LuaJIT
         * Windows、Linux、Android已经搞定了
         * 如果搞起来太麻烦，就统一换成原版Lua
@@ -61,6 +61,8 @@
 ### 比较独立的功能
 
 * 每隔5分钟，如果有新的进度，则自动存档一次
+* 自动/快速存档时，先根据`nodeOffset`和`dialogueIndex`找其他自动/快速存档中有没有相同的，如果有则覆盖这个存档（相当于把存档时间改成现在），没有则按LRU覆盖
+    * 这样就不用担心玩家在一个地方刷自动/快速存档把其他存档位都刷掉，而且`AutoSaveBookmark.cs`里不用记录`lastSaved`
 * 给存档加个锁，如果游戏的其他实例（比如Unity Editor里的版本和build出来的版本）已经在运行，则不能运行新的实例
 * 选过的选项变色
 * 图片/音乐鉴赏的配置文件支持纯文本导入/导出
