@@ -17,6 +17,9 @@
 * 支持给不在namespace Nova下的class生成绑定代码
 * 把Nova打成单独的包
     * 做一个比较简单的样例工程和一个比较全面的样例工程，目前的样例工程上手还是有点难
+* 把ToLua runtime native plugin编译到WebGL
+    * 详见 https://github.com/Lunatic-Works/tolua_runtime
+* 把ToLua runtime native plugin编译到鸿蒙系统
 
 ### 底层
 
@@ -28,13 +31,6 @@
 * 多语言支持迁移到Unity的Localization
 * 支持多个场景，把DontDestroyOnLoad的东西放到`NovaController`下面
 * 如果有合适的方法处理Lua AST，让`DialogueEntryPreprocessor`通过AST而不是regex来匹配那些函数
-* 在各个平台上重新编译ToLua runtime
-    * 详见 https://github.com/Lunatic-Works/tolua_runtime
-    * 以前macOS、iOS、WebGL由于不支持JIT，所以用的不是LuaJIT而是原版Lua，造成Lua脚本的某些行为不一致。但是LuaJIT其实有一个关闭JIT的模式，现在应该有办法统一用LuaJIT
-        * Windows、Linux、Android已经搞定了
-        * 如果搞起来太麻烦，就统一换成原版Lua
-    * macOS需要支持Intel和苹果芯片，并且最好能从Windows或Linux上交叉编译
-* 适配鸿蒙系统
 
 ### 图形
 
