@@ -17,9 +17,9 @@
 * 支持给不在namespace Nova下的class生成绑定代码
 * 把Nova打成单独的包
     * 做一个比较简单的样例工程和一个比较全面的样例工程，目前的样例工程上手还是有点难
-* 把ToLua runtime native plugin编译到WebGL
+* 把ToLua native plugin编译到WebGL
     * 详见 https://github.com/Lunatic-Works/tolua_runtime
-* 把ToLua runtime native plugin编译到鸿蒙系统
+* 把ToLua native plugin编译到鸿蒙系统
 
 ### 底层
 
