@@ -78,8 +78,8 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
     * 同时会设置`is_chapter()`
     * 在标题界面点击“开始游戏”时，如果只有一个开始节点已经解锁，就会跳过章节选择界面，直接进入游戏
 * 设置调试节点`is_debug()`
-    * 调试节点正常情况下不会出现在章节选择界面中，当按Ctrl键解锁所有章节时才会出现
-    * 在模拟测试中也可以设置是否解锁调试节点
+    * 调试节点正常情况下不会出现在章节选择界面中，当[按Ctrl解锁所有章节](https://github.com/Lunatic-Works/Nova/wiki/Cheat)时才会出现
+    * 在[模拟测试](https://github.com/Lunatic-Works/Nova/wiki/Mock-Test)中也可以设置是否解锁调试节点
 * 设置结局 `is_end()`
 * 每个节点开头的提前代码块必须有`label`，可以有`is_start`等；结尾的提前代码块必须有`jump_to, branch, is_end`之一
 * 具体的例子可以参考`Assets/Resources/Scenarios/tut01.txt`
