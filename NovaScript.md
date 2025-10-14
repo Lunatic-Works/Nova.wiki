@@ -124,8 +124,9 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
     * `pos`是音效的位置，格式为`{x, y, z}`
         * 音效素材一般不需要做出“在左边还是在右边”的立体声效果，而是由Unity实现
         * 但是音效一边播放一遍移动的效果可以做到素材里，比如一辆车从左开到右
-    * `use_3d`是一个boolean，表示是否启用音源的3D效果，如多普勒效应和双耳相位差
-        * 即使不启用3D效果，声音仍然会越近越响
+    * `use_3d`是一个boolean，表示是否启用3D效果
+        * 启用3D效果时，音量与`pos`到`AudioListener`（默认在`GameCamera` game object上）的距离有关，越近就越响
+        * 3D效果还包括多普勒效应、双耳相位差
     * `volume, pos, use_3d`可省略，默认`volume`为1，`position`为摄像机的位置，`use_3d`为false
 * 播放语音 `say(obj, audio_name, delay, override_auto_voice)`
     * `obj`为`GameCharacterController`
