@@ -69,7 +69,7 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
     * `cond`是一个函数，没有参数，返回一个boolean
         * 如果`cond`是字符串，就会把它parse成表达式，然后转换成返回这个表达式的函数
         * 这个函数必须没有副作用
-        * 这个函数必须返回boolean，我们不会进行类型转换，因为Lua会把任何数字和字符串转换为true
+        * 这个函数必须返回boolean，我们不会进行类型转换，因为Lua会把任何数值和字符串转换为true
     * 具体的例子可以参考`Assets/Resources/Scenarios/test_branch.txt`
 * 设置章节 `is_chapter()`
     * 跳到上一个/下一个章节时会在这个节点停止，但是这个节点不一定显示在章节选择界面
