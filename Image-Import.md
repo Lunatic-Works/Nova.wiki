@@ -8,7 +8,7 @@
     * 如果选中的图片的文件名有共同的前缀，就会根据这个前缀给asset命名
     * 如果同名的asset已经存在，就会更新里面的内容
 4. 再在文件夹的空白处点右键，选择`Nova -> Create List for All Image Groups`，就会更新`ImageGroupList.asset`中的内容
-    * 更新后，列表的顺序一般会改变。如果每次只修改少量项目，建议手动修改
+    * 更新后，列表的顺序一般会改变。如果每次只修改少量条目，建议手动修改
 5. 在Hierarchy中选中`UI/MainUI/ImageGalleryView`，在Inspector中将`ImageGalleryController` component的`imageGroupList`设为这个asset
 6. 在Project中选中`ImageGroupList.asset`，在Inspector中拖动`imageGroups`列表里的条目，设置图片鉴赏界面显示的顺序
 7. 在Project中依次选中每个image group asset：

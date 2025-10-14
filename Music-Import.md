@@ -7,7 +7,7 @@
     * 如果同名的asset已经存在，就会更新里面的内容
     * TODO：自动识别循环位置
 4. 再在空白处点右键，选择`Nova -> Create List for All Music Entries`，就会更新`MusicList.asset`中的内容
-    * 更新后，列表的顺序一般会改变。如果每次只修改少量项目，建议手动修改
+    * 更新后，列表的顺序一般会改变。如果每次只修改少量条目，建议手动修改
 5. 在Hierarchy中选中`UI/MainUI/MusicGalleryView`，在Inspector中将`MusicGalleryController` component的`musicList`设为这个asset
 6. 在Project中选中`MusicList.asset`，在Inspector中拖动`musicEntries`列表里的条目，设置音乐鉴赏界面显示的顺序
 7. 在Project中依次选中每个music entry asset，在Inspector中的`displayNames`中，设置每种语言下显示的名称
