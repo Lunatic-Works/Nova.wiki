@@ -40,9 +40,9 @@ Nova提供的Lua文件放在`Assets/Nova/Lua/`文件夹下。
 
 ## 调试
 
-在Unity Editor中运行游戏时，修改Lua文件或脚本之后，按R可以重新加载脚本，而不用重新运行游戏。
+在Unity Editor中运行游戏时，修改Lua文件或脚本之后，按R可以重新加载脚本，并更新所有存档，而不用重启游戏。
 
-但是由于一些缓存机制，重新加载的脚本可能会出现错误，这时需要在Unity Editor的上面的菜单中运行`Nova -> Clear Save Data`来清空存档。
+如果重新加载脚本时出现错误，则需要退出游戏，然后在Unity Editor的上面的菜单中运行`Nova -> Clear Save Data`来清空存档。
 
 如果一开始游戏，Unity Editor就闪退，也可以试试清空存档。
 
