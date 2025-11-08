@@ -38,7 +38,7 @@
 * 控制sprite生成的mesh的顶点数，比如[Unity-SpriteAssist](https://github.com/sr4dev/Unity-SpriteAssist)
 * 用texture streaming加载图片，以减少内存占用
 * 支持Live2D/E-mote
-    * 需要一个开源的框架，比如Inochi2D或者Project AZUSA
+    * 需要一个开源的框架，比如Inochi2D/Project AZUSA/Duik
 * 在手机和低端设备上自动降低分辨率和帧率（目前`QualityManager.cs`里写了一句话）
 * 动态降低帧率
     * 如果没有动画正在播放，就把帧率降低到10 FPS左右（UI的响应仍然依赖于这个帧率），可以写在`QualityManager.cs`之类的地方
