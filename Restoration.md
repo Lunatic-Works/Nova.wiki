@@ -6,7 +6,7 @@
 * 在对话中设置变量，根据变量跳转剧情分支，在读档时恢复变量
 * 在小游戏中设置变量，此时变量取决于玩家的输入
 * 在章节选择界面中从任一个开始节点开始游戏
-* 在文本回顾界面、流程图界面中跳转到一条已经到达过的对话
+* 在文本回顾界面、流程图界面中跳转到任一条已经到达过的对话
 * 读档、回跳时，恢复文本回顾界面的内容
 * 根据变量改变文本（插值）
 * 存档占用的硬盘空间足够小
@@ -52,11 +52,12 @@
 
 * Global save header：只包含一条记录（`GlobalSave`），存储存档版本、下面两条链表的metadata、全局变量等信息
     * 这些信息需要更新，由于整条链表只有一条记录，即使不是定长的也可以更新
-* Reached链表：包含两种记录
+* Reached链表：包含三种记录
     * `ReachedDialogueData`：一条已读对话的信息，包括该对话的语音信息（`voices`）、文本是否需要插值（`needInterpolate`）
         * 用于在快进时判断是否已读，以及在读档时恢复log界面
         * 这些信息不依赖于节点历史与变量
     * `ReachedEndData`：一个已读结局的名称
+    * `NodeUpgradeMaker`：表示某个节点经历过脚本升级，读取时会忽略这条记录之前该节点的`ReachedDialogueData`
 * Checkpoint链表：包含三种记录，存储游戏历史中的所有状态
     * `NodeRecord`：表示节点历史中的一段
     * Checkpoint header：一个`int`，表示一个checkpoint对应的对话序号
@@ -76,7 +77,7 @@
         * 如果跳转到同一个节点，即使是不同的分支，也不会创建新的`NodeRecord`
 * 同一个节点内也可能会产生多个`NodeRecord`，目前有两种情况：
     * 一条对话的脚本可能在相同的初始状态下产生不同的结果，比如小游戏
-        * 这时根据不同的`variablesHash`创建不同的`NodeRecord`
+        * 此时根据不同的`variablesHash`创建不同的`NodeRecord`
     * 当前`NodeRecord`所覆盖的checkpoint范围不处于链表末尾，但是需要添加新的checkpoint
     * 这两种情况都会调用`GameState.AppendSameNode`增加一个新的`NodeRecord`，作为当前`NodeRecord`的child
 * 一个时刻的全部节点历史由树根到当前`NodeRecord`的路径所覆盖，`GameState.GetDialogueHistory`返回这个迭代器
@@ -87,19 +88,22 @@
 * 每个有状态的前端组件实现`IRestorable`，它的状态表示成`IRestoreData`
 * 一个checkpoint（`GameStateCheckpoint`）包括一个时刻（一条对话的default代码块执行*前*）的局部变量和所有前端组件的状态，不包括全局变量
 * 并不是每条对话都会创建checkpoint，读档时会先恢复到之前最近的checkpoint，然后重新执行到那条对话为止的脚本
-    * 默认情况下，每经过一定对话数量（`GameState.maxStepNumFromLastCheckpoint`），创建一个checkpoint
+    * 默认情况下，每经过一定对话数量（`GameState.maxStepsFromLastCheckpoint`），创建一个checkpoint
     * 某些情况下会强制创建checkpoint（`NodeRecord`开始、小游戏），或禁用checkpoint（持续动画）
-* 读档时，需要提供`nodeRecord`（或`nodeOffset`，即`NodeRecord`在存档文件中的offset）、`checkpointOffset`（checkpoint header在存档文件中的offset）、`dialogueIndex`
-    * Checkpoint和对话必须是`nodeRecord`所覆盖的
+* 读档时，需要提供`nodeRecord`（或`nodeOffset`，即`NodeRecord`在存档文件中的offset）和`dialogueIndex`
+    * 对话必须是`nodeRecord`所覆盖的
+    * 读档时会从`nodeRecord`开始扫描checkpoint header，找到不晚于`dialogueIndex`的最后一个checkpoint，因此书签和log条目不需要保存`checkpointOffset`
 
 ## 书签
 
-* 存档/读档界面中的每个存档称为书签（`Bookmark`），记录`nodeOffset`、`checkpointOffset`、`dialogueIndex`
+* 存档/读档界面中的每个存档称为书签（`Bookmark`），记录`nodeOffset`和`dialogueIndex`
+    * 书签还存储`globalSaveIdentifier`，用于避免在全局存档重置后读取旧书签
+    * 书签还存储存档界面展示用的说明和截图
 * 自动存档、快速存档与手动存档的格式是一样的
 
 ## 文本回顾界面
 
-* `LogEntry`：记录一条历史对话的`nodeOffset`、`checkpointOffset`、`dialogueIndex`
+* `LogEntry`：记录一条历史对话的`nodeOffset`和`dialogueIndex`
     * 在log界面中回跳时，提供这些信息就能恢复该历史对话
 * `LogEntryRestoreData`：记录一条历史对话插值后的文本
     * 不需要插值的文本通过`FlowChartGraph`得到
@@ -115,4 +119,4 @@
     * 可以用预计算的字典来压缩
     * 可以用上zstd seekable format
 * 在某些时候清理存档，删除因为随机数、存档升级等原因而不会再被读取的对话
-* `LogEntryRestoreData`使用树状数组可以降低到O(n log n)的存储空间，但需要反序列化O(log n)个checkpoint
+* `LogEntryRestoreData`使用树状数组可以降低到`O(n log n)`的存储空间，但需要反序列化`O(log n)`个checkpoint
